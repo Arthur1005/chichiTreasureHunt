@@ -1,11 +1,21 @@
 # Player two
 
-A pixel treasure hunt in one file. Walk a nine-screen world, clear five stops, collect five letters, find the last number in real life, then enter the password at the gate.
+A pixel treasure hunt through Melbourne CBD, in one file. The map is the real city grid. Her character follows her phone, a stop unlocks when she is close, and each solved stop gives one letter of the final password and the clue to the next place.
 
-Open `index.html` in a browser to play. There is nothing to install or build.
+## Playing
+
+Phone location only works over `https://` (such as GitHub Pages) or on `localhost`. Opening the file directly still works with **Practice walk**, which uses the buttons instead.
+
+The location is only used on the phone. It isn't sent or stored anywhere else.
 
 ## Changing the hunt
 
-All the words, clues, codes and the final password are in the `HUNT` block near the top of the script in `index.html`. Everything there now is sample content.
+Everything is in the `HUNT` block near the top of the script in `index.html`. All of it is sample content for now.
 
-This repository is public, so anything in that block can be read by anyone who finds it. Don't commit the real answers or messages in plain text.
+- `stops`: name, `lat`/`lon`, the clue that leads there, the task and the letter it gives
+- `radius`: how close she must be, in metres
+- `practice`: set to `false` for the real day, so she can't walk there with the buttons
+
+This repository is public, so don't commit the real clues, answers or gift location in plain text.
+
+Street and landmark positions: City of Melbourne open data.
