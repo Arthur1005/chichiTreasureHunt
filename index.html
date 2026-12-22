@@ -83,9 +83,10 @@ const HUNT={
    task:{ask:"Ask your best friend for the secret word.",answer:"BESTIE"},              // SAMPLE
    gift:{shape:"bag"},code:"07"},
   {name:"QV",lat:-37.81069,lon:144.96571,                  // SAMPLE spot: record the real one under the canopy
-   go:"Head back to Swanston and Lonsdale. Look up for a sky full of red dots.",
-   near:"Find the canopy covered in red dots at QV and stand right underneath it.",
-   task:{ask:"What colour are the dots?",answer:"RED"},                                 // SAMPLE
+   view:"qv",              // close-up: looking up into the canopy
+   go:"Head to QV, on Swanston and Lonsdale. Find a red sky full of round windows.",
+   near:"Find the red canopy with the round windows and stand right underneath it. Look up!",
+   task:{ask:"What colour is the canopy?",answer:"RED"},                                // SAMPLE
    gift:{shape:"flower"},code:"19"},
   {name:"FLAGSTAFF GARDENS",lat:-37.81112,lon:144.95470,   // SAMPLE spot
    go:"Walk west along La Trobe Street to the oldest park in the city.",
@@ -238,7 +239,7 @@ const LM=[
 ['AUSTRALIA 108',32,75,3,3,'The tallest home in town. Spot the gold star.',(x,y)=>{const top=y-92;F(K,x+9,top,30,140);F('#3b3a5c',x+10,top+1,28,138);F('#4e4d78',x+10,top+1,10,138);for(let i=x+13;i<x+37;i+=5)F('#c9a24a',i,top+1,1,138);wins('#8f9ad1',x+11,top+4,26,134,5,4,3,2);for(let j=0;j<16;j++){const w=15+Math.sin(j/15*Math.PI)*9;F(K,x+24-w-1,top+26+j,w*2+2,1);F(j%3?'#f2c14e':'#ffe08a',x+24-w,top+26+j,w*2,1)}F('#2b2a45',x+10,top-6,28,7);F('#c9a24a',x+23,top-12,2,7);F('#e23d5b',x+23,top-13,2,1);F(K,x+3,y+30,42,18);F('#5d5b88',x+4,y+31,40,16);wins('#ffe9a8',x+7,y+34,36,10,8,11,6,10)}],
 ['WEST SIDE PLACE',1,25,5,5,'Tall dark towers on Spencer Street.',(x,y)=>{for(const[a,w,h,t]of[[2,34,150,'#3d4a6b'],[42,34,128,'#4a587c']]){const b=y+80,top=b-h;F(K,x+a,top,w,h);F(t,x+a+1,top+1,w-2,h-1);F('#6c7ca6',x+a+1,top+1,8,h-1);wins('#9fb4dc',x+a+3,top+6,w-6,h-24,4,5,2,2);F('#c9a24a',x+a+1,top+1,w-2,3)}F(K,x,y+64,80,16);F('#5b4a78',x+1,y+65,78,15);wins('#ffe9a8',x+4,y+68,74,10,9,11,7,10)}],
 ['AURORA + KAROMI',47,17,3,3,'Your best friend works downstairs, in Karomi Cafe.',(x,y)=>{const top=y-70;F(K,x+6,top,36,118);F('#e9ecf2',x+7,top+1,34,116);F('#c9cfdc',x+30,top+1,11,116);for(let j=top+6;j<y+30;j+=5)F('#8fa0c0',x+9,j,20,2),F('#7d8db0',x+31,j,8,2);F('#2b2a45',x+7,top+1,34,4);F(K,x,y+30,48,18);F('#f3e2c4',x+1,y+31,46,16);for(let i=0;i<12;i++)F(i%2?'#3f8f5b':'#fffaf0',x+i*4,y+30,4,5);F('#ffe9a8',x+4,y+37,22,10);F(K,x+30,y+36,9,11);F('#7a4a2c',x+31,y+37,7,10);F('#fffaf0',x+8,y+40,6,5);F('#fffaf0',x+14,y+41,2,3);F('#b5523f',x+9,y+41,4,1)}],
-['QV',54,26,7,3,'Look up: a sky full of red dots.',(x,y)=>{F(K,x,y+6,112,42);F('#d9d2c6',x+1,y+7,110,40);wins('#8fa0b8',x+4,y+10,104,14,6,7,4,4);F(K,x+20,y+26,72,8);F('#fffaf0',x+21,y+27,70,6);for(let i=0;i<12;i++)for(let j=0;j<2;j++)D('#e23d5b',x+25+i*6+j*3,y+29+j*2,1);F('#4a4a72',x+1,y+38,110,9);wins('#ffe9a8',x+4,y+39,106,7,10,8,8,7);F(K,x+24,y+34,2,13);F(K,x+86,y+34,2,13)}],
+['QV',54,26,7,3,'Look up: a red canopy full of round windows.',(x,y)=>{F(K,x,y+6,112,42);F('#d9d2c6',x+1,y+7,110,40);wins('#8fa0b8',x+4,y+10,104,14,6,7,4,4);F(K,x+20,y+24,72,12);F('#e01e2a',x+21,y+25,70,10);for(let i=0;i<9;i++)D('#e9f2f7',x+26+i*8,y+29+(i%2)*2,i%3?1:2);F('#4a4a72',x+1,y+38,110,9);wins('#ffe9a8',x+4,y+39,106,7,10,8,8,7);F(K,x+24,y+36,2,11);F(K,x+86,y+36,2,11)}],
 ['EUREKA TOWER',36,66,3,6,'The gold top is real gold.',(x,y)=>{F(K,x+4,y-18,40,114);F('#4a78c0',x+5,y-17,38,112);F('#ffcf3f',x+5,y-17,38,22);F('#e0a92a',x+30,y-17,13,22);F('#3a5fa3',x+30,y+5,13,90);wins('#a9cdf0',x+8,y+10,20,78,6,6,4,3);wins('#7fa6da',x+32,y+10,10,78,5,6,3,3);F('#e23d5b',x+24,y-10,3,30);wins('#b98a1a',x+8,y-13,20,14,6,5,4,1)}],
 ['HAMER HALL',47,68,5,3,'A big round room for music.',(x,y)=>{F(K,x+2,y+12,74,36);F('#d6b98a',x+3,y+13,72,34);F('#ecd3a6',x+3,y+13,20,34);F(K,x+2,y+10,74,4);F('#f3e2bd',x+4,y+11,70,2);wins('#8a6a55',x+7,y+18,66,16,7,18,3,14);F('#5a3550',x+4,y+38,70,9);wins('#ffe27a',x+7,y+40,64,5,8,6,6,5)}],
 ['ARTS CENTRE SPIRE',47,73,5,5,'A ballerina skirt made of steel.',(x,y)=>{F(K,x+4,y+60,72,18);F('#cbb98f',x+5,y+61,70,16);wins('#6d5878',x+9,y+65,64,9,9,10,6,8);for(let j=0;j<84;j++){const w=j<50?1+j*.14:8+((j-50)**1.55)*.13;for(const s of[-1,1])F('#fffaf0',x+40+s*w-(s<0?1:0),y-20+j,2,1);if(j%7===0)F('#cfd8ea',x+40-w,y-20+j,w*2,1);if(j>50)for(let q=1;q<4;q++)F('#cfd8ea',x+40-w+w*2*q/4,y-20+j,1,1)}F('#e23d5b',x+39,y-24,2,5)}],
@@ -361,7 +362,8 @@ const dance=n=>open(done=>{const Q=['up','right','down','left'],seq=Array.from({
 
 /* indoor maps: she walks with the D-pad, since GPS can't see inside */
 const FRIEND={k:'#2b1a3d',h:'#1d1d2b',s:'#f2c8a0',r:'#3f8f5b',w:'#fffaf0',b:'#4a4360'};
-const INSIDE={melbcentral:{name:'MELB CENTRAL',title:'UNDER THE CLOCK',scene:()=>clockScene(),goal:'Walk to the clock.',spot:[7,3],start:[4,6],look:['You are under the clock!','Look closely. Walk around it if you need to.'],
+const INSIDE={qv:{title:'UNDER THE CANOPY',scene:()=>qvScene()},
+ melbcentral:{name:'MELB CENTRAL',title:'UNDER THE CLOCK',scene:()=>clockScene(),goal:'Walk to the clock.',spot:[7,3],start:[4,6],look:['You are under the clock!','Look closely. Walk around it if you need to.'],
  m:['SSSSSSSSSS','S........S','S...TT.K.S','S...TT...S','S........S','SEE.....bS','SEE.....bS','SSSS..SSSS'],
  draw(){const fl='#efe6d6';R(fl,0,16,160,128);for(let y=0;y<8;y++)for(let x=0;x<10;x++){const X=x*16,Y=16+y*16;if((x+y)%2)R('#e4d8c3',X,Y,16,16)}
   for(let i=0;i<16;i++){const q=i/16*6.283;for(let r=20;r<90;r+=3)R('#f9f3e6',80+Math.cos(q)*r,64+Math.sin(q)*r*.8,2,1)}
@@ -397,6 +399,12 @@ const clockScene=()=>{R('#cfe6ee',0,16,160,128);for(let i=0;i<9;i++){const x=i*2
  const d=new Date(),h=(d.getHours()%12+d.getMinutes()/60)/12*6.283-1.571,m=d.getMinutes()/60*6.283-1.571;for(let r=0;r<13;r++)R(K,cx+Math.cos(h)*r,cy+Math.sin(h)*r,2,2);for(let r=0;r<20;r++)R(RED,cx+Math.cos(m)*r,cy+Math.sin(m)*r,1,1);D(K,cx,cy,2);
  R('#fff',cx-18,cy-20,6,2);R('#fff',cx-20,cy-17,2,4);
  R(K,0,130,160,14);R('#8a7fa0',0,131,160,13);for(let i=0;i<160;i+=10)R('#6d6a8c',i,131,2,13)};
+const qvScene=()=>{R('#a8121c',0,16,160,128);
+ for(const[pts,c]of[[[[0,16],[160,16],[100,72],[60,72]],'#e01e2a'],[[[0,16],[60,72],[66,144],[0,144]],'#c8161f'],[[[160,16],[100,72],[94,144],[160,144]],'#d41a24'],[[[60,72],[100,72],[94,144],[66,144]],'#b5121b']]){g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill()}
+ g.strokeStyle='#7a0c12';g.lineWidth=1;for(const[a,b,x,y]of[[0,16,60,72],[160,16,100,72],[60,72,66,144],[100,72,94,144]]){g.beginPath();g.moveTo(a,b);g.lineTo(x,y);g.stroke()}
+ const ov=(x,y,rx,ry)=>{for(let j=-ry-1;j<=ry+1;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+1))**2))+1);R('#7a0c12',x-w,y+j,w*2,1)}for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/ry)**2)));R(j<0?'#e9f2f7':'#d6e4ee',x-w,y+j,w*2,1)}};
+ for(const o of[[56,30,9,7],[96,28,9,7],[44,44,7,8],[112,44,8,8],[78,48,7,11],[30,84,20,16],[132,86,18,16],[64,84,6,5],[96,84,5,5],[58,100,5,4],[100,100,4,4],[26,116,12,8],[52,122,10,7],[110,118,8,8],[140,120,12,9]])ov(...o);
+ g.strokeStyle='#2b2147';g.beginPath();g.moveTo(34,16);g.lineTo(160,124);g.stroke();for(const[x,y]of[[34,17],[70,48],[127,97]]){D('#2b2147',x,y+2,4);D('#fff3b0',x,y+2,3);R('#fff',x-1,y,2,2)}};
 const indoor=id=>open(done=>{const I=INSIDE[id];let x=I.start[0],y=I.start[1],d='up',mv=null;live.textContent=I.name+'. '+I.goal+' B to go back outside.';
  const solid=(a,b)=>{const t=I.m[b]?.[a];return!t||t!=='.'};
  const go=k=>{if(mv||!V[k])return;const[dx,dy]=V[k];d=k;if(I.m[y+dy]?.[x+dx]==='.'&&y+dy===7)return done(null);if(!solid(x+dx,y+dy))mv={dx,dy,t:0}};
@@ -476,7 +484,7 @@ const frame=()=>{T++;let st=0,px,py;
  spr(S.d==='up'?up:S.d==='down'?down:side,HER,Math.round(px-cx),Math.round(py-cy)-2-(st?1:0),S.d==='left',st);
  const inter=(S.open&&!stop()?.inside||S.near&&!S.open&&stop()?.inside)&&!ui;if(inter&&T%40<28){R(K,Math.round(px-cx)-1,Math.round(py-cy)-16,18,12);R('#ffcf3f',Math.round(px-cx),Math.round(py-cy)-15,16,10);txt('A',Math.round(px-cx)+4,Math.round(py-cy)-14,INK)}
  g.restore();
- const IN=S.open&&INSIDE[stop()?.inside];if(IN?.scene){IN.scene();R(INK,0,0,160,16);txt(IN.title,4,4,'#fffaf0');if(!ui&&!busy&&T%50<34){R(K,40,116,80,13);mid('PRESS A',119,'#fffaf0')}if(T%20===0&&!ui&&!busy)check();ui?.draw();return}
+ const IN=S.open&&(INSIDE[stop()?.inside]||INSIDE[stop()?.view]);if(IN?.scene){IN.scene();R(INK,0,0,160,16);txt(IN.title,4,4,'#fffaf0');if(!ui&&!busy&&T%50<34){R(K,40,116,80,13);mid('PRESS A',119,'#fffaf0')}if(T%20===0&&!ui&&!busy)check();ui?.draw();return}
  R(INK,0,0,160,16);txt(place().slice(0,14),4,4,'#fffaf0');if(S.met&&stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt('WON',136,4,'#ffcf3f');
  if(S.gps&&!ui){const m=geoErr==='denied'?'LOCATION IS OFF':geoErr?'NO SIGNAL YET':!fix?'FINDING YOU...':!fix.in?Math.round(fix.far/1000)+' KM FROM CITY':'';if(m){R(INK,0,132,160,12);mid(m,134,'#ffcf3f')}}
  if(T%20===0&&!ui&&!busy)check();
