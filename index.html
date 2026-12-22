@@ -73,7 +73,7 @@ const HUNT={
    go:"Cross the river and head north up Swanston Street, to the glass cone that hides an old brick tower.",
    near:"Press A to go inside. Find the giant pocket watch hanging under the cone, and stand right beneath it.",
    inside:"melbcentral",   // she goes in and walks to the clock on an indoor map
-   task:{ask:"What song does the clock play on the hour?",answer:"WALTZING MATILDA"},   // SAMPLE
+   task:{ask:"How many koalas are on the back of the clock?",answer:"3"},
    gift:{shape:"box"},code:"12"},                                                       // SAMPLE code
   {name:"KAROMI CAFE",lat:-37.8074888,lon:144.9672288,     // 19 MacKenzie St
    go:"Your best friend works here. Walk east to MacKenzie Street, just past the old gaol.",
@@ -358,7 +358,7 @@ const dance=n=>open(done=>{const Q=['up','right','down','left'],seq=Array.from({
 
 
 /* indoor maps: she walks with the D-pad, since GPS can't see inside */
-const INSIDE={melbcentral:{name:'MELB CENTRAL',spot:[7,3],start:[4,6],look:'You are under the clock!',
+const INSIDE={melbcentral:{name:'MELB CENTRAL',spot:[7,3],start:[4,6],look:['You are under the clock!','Look closely. Walk around it if you need to.'],
  m:['SSSSSSSSSS','S........S','S...TT.K.S','S...TT...S','S........S','SEE.....bS','SEE.....bS','SSSS..SSSS'],
  draw(){const fl='#efe6d6';R(fl,0,16,160,128);for(let y=0;y<8;y++)for(let x=0;x<10;x++){const X=x*16,Y=16+y*16;if((x+y)%2)R('#e4d8c3',X,Y,16,16)}
   for(let i=0;i<16;i++){const q=i/16*6.283;for(let r=20;r<90;r+=3)R('#f9f3e6',80+Math.cos(q)*r,64+Math.sin(q)*r*.8,2,1)}
@@ -371,6 +371,15 @@ const INSIDE={melbcentral:{name:'MELB CENTRAL',spot:[7,3],start:[4,6],look:'You 
   R(K,128,96,16,32);R('#c98a5a',129,97,14,30);R('#e8b07a',130,98,4,28);
   D('#00000022',80,88,20);D(K,80,64,17);D('#a54a3a',80,64,16);for(let j=-14;j<15;j+=4)R('#8c3a35',66,64+j,28,1);D('#7a2f2a',80,64,8);D('#5a2420',80,64,5);
   R('#c9a24a',119,18,1,22);D(K,120,47,9);D('#ffcf3f',120,47,8);D('#fffaf0',120,47,6);R(K,120,42,1,5);R(K,120,47,4,1);R('#e0a92a',118,37,5,2);R('#ff6f86',108,40,3,2);R('#9be15d',130,42,3,2)}}};
+const clockScene=()=>{R('#cfe6ee',0,16,160,128);for(let i=0;i<9;i++){const x=i*20-10;for(let j=0;j<20;j++)R('#b4d6e2',x+j*.9,16+j*6,1,6);R('#e6f4f7',x+4,18,8,1)}
+ R(K,58,16,44,128);R('#a54a3a',59,16,42,128);for(let j=0;j<128;j+=6)R('#8c3a35',59,16+j,42,1);for(let j=0;j<128;j+=12)for(let i=0;i<42;i+=10)R('#8c3a35',59+i+(j%24?5:0),16+j,1,6);R('#5a2420',74,26,12,16);D('#5a2420',80,26,6);
+ R('#c9a24a',79,16,2,24);for(let j=0;j<5;j++)R('#e0b85a',78,18+j*5,4,2);
+ const cx=80,cy=62;D(K,cx,cy-36,6);D('#e0a92a',cx,cy-36,5);R(K,cx-3,cy-33,6,4);R('#c9902a',cx-2,cy-33,4,4);
+ D(K,cx,cy,35);D('#e0a92a',cx,cy,34);D('#ffd35a',cx-3,cy-3,30);D('#c9902a',cx,cy,28);D('#fffaf0',cx,cy,26);
+ for(let i=0;i<12;i++){const q=i/12*6.283-1.571,a=cx+Math.cos(q)*22,b=cy+Math.sin(q)*22;R(K,a-1,b-1,i%3?2:3,i%3?2:3)}
+ const d=new Date(),h=(d.getHours()%12+d.getMinutes()/60)/12*6.283-1.571,m=d.getMinutes()/60*6.283-1.571;for(let r=0;r<13;r++)R(K,cx+Math.cos(h)*r,cy+Math.sin(h)*r,2,2);for(let r=0;r<20;r++)R(RED,cx+Math.cos(m)*r,cy+Math.sin(m)*r,1,1);D(K,cx,cy,2);
+ R('#fff',cx-18,cy-20,6,2);R('#fff',cx-20,cy-17,2,4);
+ R(K,0,130,160,14);R('#8a7fa0',0,131,160,13);for(let i=0;i<160;i+=10)R('#6d6a8c',i,131,2,13)};
 const indoor=id=>open(done=>{const I=INSIDE[id];let x=I.start[0],y=I.start[1],d='up',mv=null;live.textContent=I.name+'. Walk to the clock. B to go back outside.';
  const solid=(a,b)=>{const t=I.m[b]?.[a];return!t||'STKEb'.includes(t)};
  const go=k=>{if(mv||!V[k])return;const[dx,dy]=V[k];d=k;if(I.m[y+dy]?.[x+dx]==='.'&&y+dy===7)return done(null);if(!solid(x+dx,y+dy))mv={dx,dy,t:0}};
@@ -448,8 +457,9 @@ const frame=()=>{T++;let st=0,px,py;
  if(S.open&&stop()){const[a,b]=toTile(stop().lat,stop().lon),n=nearest(a,b);if(n){const x=n[0]*16-cx,y=n[1]*16-cy-(calm?0:Math.abs(Math.sin(T/12))*4);R(K,x+1,y+3,14,12);R('#e23d5b',x+2,y+4,12,4);R('#b5523f',x+2,y+9,12,5);R('#ffcf3f',x+6,y+6,4,5);if(T%30<15){R('#fff',x-2,y,2,2);R('#fff',x+15,y+2,2,2)}}}
  if(S.gps&&fix?.in){const r=8+(calm?4:(T/6)%12);g.globalAlpha=.35;D('#ff6f86',px-cx+8|0,py-cy+13|0,r|0);g.globalAlpha=1}
  spr(S.d==='up'?up:S.d==='down'?down:side,HER,Math.round(px-cx),Math.round(py-cy)-2-(st?1:0),S.d==='left',st);
- const inter=(S.open||S.near&&stop()?.inside)&&!ui;if(inter&&T%40<28){R(K,Math.round(px-cx)-1,Math.round(py-cy)-16,18,12);R('#ffcf3f',Math.round(px-cx),Math.round(py-cy)-15,16,10);txt('A',Math.round(px-cx)+4,Math.round(py-cy)-14,INK)}
+ const inter=(S.open&&!stop()?.inside||S.near&&!S.open&&stop()?.inside)&&!ui;if(inter&&T%40<28){R(K,Math.round(px-cx)-1,Math.round(py-cy)-16,18,12);R('#ffcf3f',Math.round(px-cx),Math.round(py-cy)-15,16,10);txt('A',Math.round(px-cx)+4,Math.round(py-cy)-14,INK)}
  g.restore();
+ if(S.open&&stop()?.inside==='melbcentral'){clockScene();R(INK,0,0,160,16);txt('UNDER THE CLOCK',4,4,'#fffaf0');if(!ui&&!busy&&T%50<34){R(K,40,116,80,13);mid('PRESS A',119,'#fffaf0')}if(T%20===0&&!ui&&!busy)check();ui?.draw();return}
  R(INK,0,0,160,16);txt(place().slice(0,14),4,4,'#fffaf0');if(S.met&&stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt('WON',136,4,'#ffcf3f');
  if(S.gps&&!ui){const m=geoErr==='denied'?'LOCATION IS OFF':geoErr?'NO SIGNAL YET':!fix?'FINDING YOU...':!fix.in?Math.round(fix.far/1000)+' KM FROM CITY':'';if(m){R(INK,0,132,160,12);mid(m,134,'#ffcf3f')}}
  if(T%20===0&&!ui&&!busy)check();
