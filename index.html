@@ -75,9 +75,10 @@ const HUNT={
    inside:"melbcentral",   // she goes in and walks to the clock on an indoor map
    task:{ask:"How many koalas are on the back of the clock?",answer:"3"},
    gift:{shape:"box"},code:"12"},                                                       // SAMPLE code
-  {name:"KAROMI CAFE",lat:-37.8074888,lon:144.9672288,     // 19 MacKenzie St
-   go:"Your best friend works here. Walk east to MacKenzie Street, just past the old gaol.",
-   near:"Look for the little cafe in the lobby of the Conservatory apartments. Go and say hi!",
+  {name:"KAROMI CAFE",lat:-37.8097568,lon:144.9627921,     // downstairs in Aurora, 224 La Trobe St. SAMPLE spot
+   nearR:40,               // it's right across the road from the clock, so the near clue waits until she's closer
+   go:"Your best friend works here. Head out to La Trobe Street and look up at the tall Aurora tower.",
+   near:"Go downstairs in the Aurora building and find the cafe. Go and say hi!",
    task:{ask:"Ask your best friend for the secret word.",answer:"BESTIE"},              // SAMPLE
    gift:{shape:"bag"},code:"07"},
   {name:"QV",lat:-37.81069,lon:144.96571,                  // SAMPLE spot: record the real one under the canopy
@@ -235,7 +236,7 @@ const LM=[
 ['CROWN',10,69,6,3,'Fire shoots up along the river at night.',(x,y)=>{F(K,x,y+20,96,28);F('#c9b2d8',x+1,y+21,94,26);F(K,x+30,y-6,36,54);F('#ddc8ea',x+31,y-5,34,52);wins('#7d6a94',x+34,y,28,30,5,6,3,3);wins('#7d6a94',x+4,y+26,24,10,6,7,4,4);wins('#7d6a94',x+70,y+26,24,10,6,7,4,4);F('#ffcf3f',x+1,y+38,94,3)}],
 ['AUSTRALIA 108',32,75,3,3,'The tallest home in town. Spot the gold star.',(x,y)=>{const top=y-92;F(K,x+9,top,30,140);F('#3b3a5c',x+10,top+1,28,138);F('#4e4d78',x+10,top+1,10,138);for(let i=x+13;i<x+37;i+=5)F('#c9a24a',i,top+1,1,138);wins('#8f9ad1',x+11,top+4,26,134,5,4,3,2);for(let j=0;j<16;j++){const w=15+Math.sin(j/15*Math.PI)*9;F(K,x+24-w-1,top+26+j,w*2+2,1);F(j%3?'#f2c14e':'#ffe08a',x+24-w,top+26+j,w*2,1)}F('#2b2a45',x+10,top-6,28,7);F('#c9a24a',x+23,top-12,2,7);F('#e23d5b',x+23,top-13,2,1);F(K,x+3,y+30,42,18);F('#5d5b88',x+4,y+31,40,16);wins('#ffe9a8',x+7,y+34,36,10,8,11,6,10)}],
 ['WEST SIDE PLACE',1,25,5,5,'Tall dark towers on Spencer Street.',(x,y)=>{for(const[a,w,h,t]of[[2,34,150,'#3d4a6b'],[42,34,128,'#4a587c']]){const b=y+80,top=b-h;F(K,x+a,top,w,h);F(t,x+a+1,top+1,w-2,h-1);F('#6c7ca6',x+a+1,top+1,8,h-1);wins('#9fb4dc',x+a+3,top+6,w-6,h-24,4,5,2,2);F('#c9a24a',x+a+1,top+1,w-2,3)}F(K,x,y+64,80,16);F('#5b4a78',x+1,y+65,78,15);wins('#ffe9a8',x+4,y+68,74,10,9,11,7,10)}],
-['KAROMI CAFE',66,17,2,3,'Your best friend works here.',(x,y)=>{F(K,x,y+6,32,42);F('#f3e2c4',x+1,y+7,30,40);wins('#8fa6c8',x+4,y+10,26,14,7,8,4,5);F('#3f8f5b',x,y+30,32,5);for(let i=0;i<8;i++)F(i%2?'#3f8f5b':'#fffaf0',x+i*4,y+30,4,5);F('#ffe9a8',x+3,y+36,18,11);F(K,x+23,y+36,7,11);F('#7a4a2c',x+24,y+37,5,10);F('#fffaf0',x+5,y+39,6,5);F('#fffaf0',x+11,y+40,2,3);F('#b5523f',x+6,y+40,4,1)}],
+['AURORA + KAROMI',47,17,3,3,'Your best friend works downstairs, in Karomi Cafe.',(x,y)=>{const top=y-70;F(K,x+6,top,36,118);F('#e9ecf2',x+7,top+1,34,116);F('#c9cfdc',x+30,top+1,11,116);for(let j=top+6;j<y+30;j+=5)F('#8fa0c0',x+9,j,20,2),F('#7d8db0',x+31,j,8,2);F('#2b2a45',x+7,top+1,34,4);F(K,x,y+30,48,18);F('#f3e2c4',x+1,y+31,46,16);for(let i=0;i<12;i++)F(i%2?'#3f8f5b':'#fffaf0',x+i*4,y+30,4,5);F('#ffe9a8',x+4,y+37,22,10);F(K,x+30,y+36,9,11);F('#7a4a2c',x+31,y+37,7,10);F('#fffaf0',x+8,y+40,6,5);F('#fffaf0',x+14,y+41,2,3);F('#b5523f',x+9,y+41,4,1)}],
 ['QV',54,26,7,3,'Look up: a sky full of red dots.',(x,y)=>{F(K,x,y+6,112,42);F('#d9d2c6',x+1,y+7,110,40);wins('#8fa0b8',x+4,y+10,104,14,6,7,4,4);F(K,x+20,y+26,72,8);F('#fffaf0',x+21,y+27,70,6);for(let i=0;i<12;i++)for(let j=0;j<2;j++)D('#e23d5b',x+25+i*6+j*3,y+29+j*2,1);F('#4a4a72',x+1,y+38,110,9);wins('#ffe9a8',x+4,y+39,106,7,10,8,8,7);F(K,x+24,y+34,2,13);F(K,x+86,y+34,2,13)}],
 ['EUREKA TOWER',36,66,3,6,'The gold top is real gold.',(x,y)=>{F(K,x+4,y-18,40,114);F('#4a78c0',x+5,y-17,38,112);F('#ffcf3f',x+5,y-17,38,22);F('#e0a92a',x+30,y-17,13,22);F('#3a5fa3',x+30,y+5,13,90);wins('#a9cdf0',x+8,y+10,20,78,6,6,4,3);wins('#7fa6da',x+32,y+10,10,78,5,6,3,3);F('#e23d5b',x+24,y-10,3,30);wins('#b98a1a',x+8,y-13,20,14,6,5,4,1)}],
 ['HAMER HALL',47,68,5,3,'A big round room for music.',(x,y)=>{F(K,x+2,y+12,74,36);F('#d6b98a',x+3,y+13,72,34);F('#ecd3a6',x+3,y+13,20,34);F(K,x+2,y+10,74,4);F('#f3e2bd',x+4,y+11,70,2);wins('#8a6a55',x+7,y+18,66,16,7,18,3,14);F('#5a3550',x+4,y+38,70,9);wins('#ffe27a',x+7,y+40,64,5,8,6,6,5)}],
@@ -322,7 +323,7 @@ const spotR=()=>S.gps?HUNT.spot:Math.max(HUNT.spot,40);
 const heat=()=>{const d=away();return S.near?4:d<250?3:d<500?2:d<1000?1:0};
 const buzz=()=>{try{navigator.vibrate?.([120,60,120])}catch{}tune([523,784,1047])};
 const check=()=>{if(!stop()||!S.met||S.open)return;const p=where();if(!p||S.gps&&p[2]>150)return;const d=away();
- if(!S.near&&d<=HUNT.near+Math.min(30,p[2])){S.near=1;save();buzz();run(()=>say(["You're close!",stop().near]))}
+ if(!S.near&&d<=(stop().nearR||HUNT.near)+Math.min(30,p[2])){S.near=1;save();buzz();run(()=>say(["You're close!",stop().near]))}
  else if(S.near&&!stop().inside&&d<=spotR()){S.open=1;save();buzz();run(()=>say(stop().final?["This is the spot!","Press A to enter your codes."]:["This is the spot!","Press A when you're ready."]))}};
 
 /* where am I, in words */
