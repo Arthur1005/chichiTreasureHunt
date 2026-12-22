@@ -102,6 +102,7 @@ const HUNT={
    near:"Find the entrance on Spencer Street.",                                         // SAMPLE
    final:true}],
  finalAsk:"Enter all four codes, in order.",
+ prizeX:null,          // where the gift is on the floor plan, e.g. {x:500,y:340} (plan is 677 wide, 1006 tall). null = no X yet
  prize:["Happy birthday!","Your treasure map is hidden right here. Look under the ... (SAMPLE: write where to look)"]
 };
 const cv=document.getElementById('c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -451,8 +452,21 @@ const SIL={
  ring:c=>{for(let a=0;a<40;a++){const q=a/40*6.283;R(c,8+Math.cos(q)*5,10+Math.sin(q)*4.5,2,2)}R(c,6,1,4,2);R(c,5,3,6,1);R(c,6,4,4,1);R(c,7,5,2,1)}};
 const sil=(s,x,y,k,c,glow)=>{const f=SIL[s]||SIL.box;g.save();g.translate(x,y);g.scale(k,k);if(glow)for(const[a,b]of[[-.5,0],[.5,0],[0,-.5],[0,.5]]){g.save();g.translate(a,b);f(glow);g.restore()}f(c);g.restore()};
 const giftScreen=s=>open(done=>{const t0=T;return{draw(){R(INK,0,0,160,144);for(let i=0;i<14;i++){const q=i/14*6.283+(calm?0:T/90);R('#5a4480',80+Math.cos(q)*52,58+Math.sin(q)*36,3,3)}mid('YOU UNLOCKED',6,'#ffcf3f');mid('A BIRTHDAY GIFT!',18,'#fffaf0');sil(s.gift?.shape,48,28,4,'#1a1030','#ffcf3f');if(T%40<20){R('#fff',44,34,2,2);R('#fff',114,70,2,2)}box(0,104,160,40);txt('YOUR CODE:',8,113,INK);g.save();g.translate(96,110);g.scale(2,2);txt(s.code,0,0,RED);g.restore();txt('Keep it safe!',8,128,INK)},key(k){if(T-t0>30&&(k==='a'||k==='b'))done()}}});
+/* the apartment floor plan, as the final treasure map. Plan units: 677 x 1006 */
+const planScene=()=>{R('#f6e3b4',0,16,160,128);for(let i=0;i<30;i++)R('#e8cf98',(i*53)%160,16+(i*37)%128,3,1);
+ const s=124/1006,X=80-677*s/2,Y=18,P=(x,y,w,h,col)=>R(col,X+x*s,Y+y*s,Math.max(1,w*s),Math.max(1,h*s)),O=(x,y,r,col)=>D(col,X+x*s|0,Y+y*s|0,Math.max(1,r*s|0));
+ P(10,0,650,1000,K);P(40,45,580,905,'#e9cfa0');for(let i=60;i<610;i+=42)P(i,45,2,905,'#dcbd88');
+ P(350,45,290,345,'#f4c9cf');P(560,400,70,200,'#e0d6c6');P(400,610,225,235,'#cfe6ee');for(let i=410;i<620;i+=30)P(i,610,1,235,'#b8d6e2');for(let j=620;j<845;j+=30)P(400,j,225,1,'#b8d6e2');
+ P(345,45,10,350,K);P(345,385,295,10,K);P(395,600,10,250,K);P(395,600,245,10,K);P(395,840,200,10,K);P(10,350,30,180,K);P(40,530,70,80,K);P(640,45,20,560,K);P(10,880,120,120,K);P(130,950,470,50,K);
+ for(let i=0;i<6;i++)P(40+i*100,0,90,40,'#8fc4e0');P(10,40,650,6,K);
+ P(415,120,195,150,'#fffaf0');P(415,120,195,30,'#ff6f86');P(430,125,60,20,'#fffaf0');P(530,125,60,20,'#fffaf0');P(380,330,255,50,'#b5838d');for(let i=390;i<630;i+=20)P(i,335,2,40,'#8a5a66');
+ O(180,235,95,'#c7a7d8');O(180,210,40,'#fffaf0');O(200,260,30,'#fffaf0');P(265,150,65,170,'#5b9e8f');P(270,155,55,75,'#76b8a8');P(270,240,55,75,'#76b8a8');
+ P(40,610,70,270,'#bfb5a6');P(55,680,45,35,'#8fc4e0');O(65,800,22,K);O(90,800,12,'#bfb5a6');O(65,830,10,'#6d6a8c');P(195,635,75,155,'#a8805a');P(130,880,160,65,'#bfb5a6');
+ P(430,625,75,45,'#fffaf0');P(540,645,85,100,'#9cc9d9');O(600,790,22,'#fffaf0');P(575,400,50,190,'#cfc4b0');
+ const f=HUNT.prizeX;if(f&&T%40<28){const x=X+f.x*s,y=Y+f.y*s;for(let i=-4;i<=4;i++){R(RED,x+i-1,y+i-1,3,3);R(RED,x-i-1,y+i-1,3,3)}}
+ if(T%40<28)spr(down,HER,X+520*s-6,Y+870*s-10)};
 const prizeScreen=()=>open(done=>({draw(){R('#ffcf3f',0,0,160,144);R(K,20,14,120,86);R('#f6e3b4',22,16,116,82);for(let i=0;i<9;i++)R('#d9bf86',26+i*13,20+i*7%60,8,1);for(let j=0;j<8;j++)R(RED,30+j*10,80-j*6-(j%2)*4,5,2);R(RED,112,26,3,14);R(RED,106,31,14,3);R(K,106,26,1,1);mid('A TREASURE MAP!',108,INK);mid('Press A',126,INK)},key(k){if(k==='a')done()}}));
-const win=async()=>{S.won=1;S.n++;S.open=0;S.near=0;save();tune([523,659,784,1047,1319]);await party();await prizeScreen();await say(HUNT.prize)};
+const win=async()=>{S.won=1;S.n++;S.open=0;S.near=0;save();tune([523,659,784,1047,1319]);await party();await say(HUNT.prize)};
 const pass=async s=>{S.n++;S.open=0;S.near=0;save();tune(WIN);await giftScreen(s);await say(['Next clue...',stop().go])};
 const task=async()=>{const s=stop();
  if(s.final){const v=await type(HUNT.finalAsk,CODES.length);if(v===null)return;if(norm(v)!==norm(CODES)){tune(BAD);return say("Not quite. Check your codes in your bag and try again!")}return win()}
@@ -511,7 +525,7 @@ const frame=()=>{T++;let st=0,px,py;
  spr(S.d==='up'?up:S.d==='down'?down:side,HER,Math.round(px-cx),Math.round(py-cy)-2-(st?1:0),S.d==='left',st);
  const inter=(S.open&&!stop()?.inside||S.near&&!S.open&&stop()?.inside)&&!ui;if(inter&&T%40<28){R(K,Math.round(px-cx)-1,Math.round(py-cy)-16,18,12);R('#ffcf3f',Math.round(px-cx),Math.round(py-cy)-15,16,10);txt('A',Math.round(px-cx)+4,Math.round(py-cy)-14,INK)}
  g.restore();
- const IN=S.open&&(INSIDE[stop()?.inside]||INSIDE[stop()?.view]);if(IN?.scene){IN.scene();R(INK,0,0,160,16);txt(IN.title,4,4,'#fffaf0');if(!ui&&!busy&&T%50<34){R(K,40,116,80,13);mid('PRESS A',119,'#fffaf0')}if(T%20===0&&!ui&&!busy)check();ui?.draw();return}
+ const IN=S.won?{scene:planScene,title:'TREASURE MAP'}:S.open&&(INSIDE[stop()?.inside]||INSIDE[stop()?.view]);if(IN?.scene){IN.scene();R(INK,0,0,160,16);txt(IN.title,4,4,'#fffaf0');if(!S.won&&!ui&&!busy&&T%50<34){R(K,40,116,80,13);mid('PRESS A',119,'#fffaf0')}if(T%20===0&&!ui&&!busy)check();ui?.draw();return}
  R(INK,0,0,160,16);txt(place().slice(0,14),4,4,'#fffaf0');if(S.met&&stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt('WON',136,4,'#ffcf3f');
  if(S.gps&&!ui){const m=geoErr==='denied'?'LOCATION IS OFF':geoErr?'NO SIGNAL YET':!fix?'FINDING YOU...':!fix.in?Math.round(fix.far/1000)+' KM FROM CITY':'';if(m){R(INK,0,132,160,12);mid(m,134,'#ffcf3f')}}
  if(T%20===0&&!ui&&!busy)check();
