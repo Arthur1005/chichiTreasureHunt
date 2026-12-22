@@ -21,7 +21,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;-web
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #snd{background:none;color:#ffd7de;font-size:15px;min-height:44px;padding:0 10px;margin:-8px -6px -8px 0}
 #pad{grid-area:d;width:min(36vw,20vh,148px);aspect-ratio:1;position:relative;touch-action:none;cursor:pointer}
-#pad i{position:absolute;background:var(--key);border-radius:9px;box-shadow:0 6px 0 var(--low)}
+#pad{filter:drop-shadow(0 6px 0 var(--low))}
+#pad i{position:absolute;background:var(--key);border-radius:9px}
 #pad i:nth-child(1){inset:0 33%}#pad i:nth-child(2){inset:33% 0}
 #pad i:nth-child(3){inset:34%;box-shadow:inset 3px 3px 0 #1f1438;border-radius:50%;background:#2d1f49}
 .ab{grid-area:b;display:flex;gap:14px;align-items:center;rotate:-18deg}
@@ -82,7 +83,7 @@ const HUNT={
    inside:"karomi",        // she goes downstairs and walks to the counter
    go:"Your best friend works here. Head out to La Trobe Street and look up at the tall Aurora tower.",
    near:"Press A to go downstairs in the Aurora building. Find the cafe and say hi!",
-   task:{ask:"Ask your best friend for the secret word.",answer:"BESTIE"},              // SAMPLE
+   task:{ask:"Ask your best friend for the secret word.",answer:"DOUBLE TARO PURPLE RICE"},
    gift:{shape:"bag"},code:"07"},
   {name:"QV",lat:-37.81069,lon:144.96571,                  // SAMPLE spot: record the real one under the canopy
    view:"qv",              // close-up: looking up into the canopy
@@ -346,7 +347,7 @@ const choose=(q,o)=>open(done=>{let i=0;live.textContent=q+' '+o.join(', ');cons
 const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const type=(q,max)=>open(done=>{let v='',i=0;const L=wrap(q,19);live.textContent=q+' Type it on your keyboard, then press Enter.';
  const put=c=>{if(v.length<max){v+=c;beep(700)}},del=()=>{v=v.slice(0,-1);beep(300)},act=()=>i<36?put(CH[i]):i<40?del():v?done(v):beep(200);
- return{text:1,draw(){R('#33204d',0,0,160,144);L.slice(0,3).forEach((l,j)=>txt(l,4,4+j*10,'#ffd7de'));const w=Math.min(14,150/max|0),x0=80-w*max/2;for(let j=0;j<max;j++){R(j===v.length&&T%30<18?'#ffcf3f':'#ff6f86',x0+j*w+1,49,w-2,2);if(v[j])txt(v[j],x0+j*w+w/2-4,39,'#fff')}
+ return{text:1,draw(){R('#33204d',0,0,160,144);L.slice(0,3).forEach((l,j)=>txt(l,4,4+j*10,'#ffd7de'));const n=Math.min(max,16),o=Math.max(0,Math.min(v.length,max-1)-n+1),w=Math.min(14,150/n|0),x0=80-w*n/2;for(let j=0;j<n;j++){const q=o+j;R(q===v.length&&T%30<18?'#ffcf3f':'#ff6f86',x0+j*w+1,49,w-2,2);if(v[q])txt(v[q],x0+j*w+w/2-4,39,'#fff')}
   for(let j=0;j<36;j++){const x=8+j%9*16,y=56+(j/9|0)*16;if(j===i)R('#ffcf3f',x,y,16,15);txt(CH[j],x+4,y+4,j===i?INK:'#fff')}
   const e=i>35,d=i<40;R(e&&d?'#ffcf3f':'#5a4480',8,123,64,15);txt('DELETE',16,127,e&&d?INK:'#fff');R(e&&!d?'#ffcf3f':'#5a4480',88,123,64,15);txt('DONE',104,127,e&&!d?INK:'#fff')},
  key(k){const c=i%9,b=i>35;if(k==='a')return act();if(k==='b')return v?del():done(null);if(k==='left')i=b?36:i-c+(c+8)%9;if(k==='right')i=b?41:i-c+(c+1)%9;if(k==='up')i=b?(i<40?29:33):i<9?(c<5?36:41):i-9;if(k==='down')i=b?(i<40?2:6):i>26?(c<5?36:41):i+9;beep(520,.03)},
