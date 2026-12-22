@@ -422,16 +422,21 @@ const qvScene=(lit=-1,cur=-1)=>{R('#a8121c',0,16,160,128);
 /* Flagstaff: dogs on the loose. Catch them in the order their tags spell the name */
 const DOG=['..........k..k..','.........kfkkfk.','.........kffffk.','.k.......kfkffnk','kfk......kffwwk.','.kfkkkkkkkfffk..','..kffffffffffk..','..kffwwwwwfffk..','..kffkkkkkffk...','..kfk....kfk....','..kfk....kfk....','..kk.....kk.....'];
 const DOGC=[{f:'#e8913a',w:'#fff6e0'},{f:'#3a3445',w:'#d9d2c6'},{f:'#f4efe6',w:'#ffffff'},{f:'#8a5a3c',w:'#e8c9a0'},{f:'#9a9aa8',w:'#e6e6ee'},{f:'#c9763a',w:'#fff6e0'},{f:'#5a4a40',w:'#e8c9a0'}];
-const dogSpr=(x,y,p,flip,step)=>DOG.forEach((r,j)=>{for(let i=0;i<16;i++){const ch=r[flip?15-i:i];if(ch==='.')continue;if(step&&j>8&&(i<6)===(step>0))continue;R(ch==='k'?K:ch==='n'?K:p[ch]||K,x+i,y+j,1,1)}});
+const dogSpr=(x,y,p,flip,step)=>{g.save();g.translate(flip?x+24:x,y-3);g.scale(flip?-1:1,1);const f=p.f,w=p.w,a=step>0?1:0,b=step<0?1:0;
+ R(K,0,3,4,3);R(K,1,1,3,3);R(f,2,2,1,3);R(f,1,4,2,1);
+ for(const[lx,o]of[[4,a],[7,b],[13,b],[16,a]]){R(K,lx,12,3,4-o);R(f,lx+1,12,1,3-o);R(K,lx,15-o,3,1)}
+ R(K,3,6,15,8);R(f,4,7,13,6);R(w,7,11,8,2);R('#e23d5b',15,7,3,2);
+ D(K,18,5,5);D(f,18,5,4);R(K,14,0,3,4);R(f,15,1,1,3);R(K,19,0,3,4);R(f,20,1,1,3);
+ R(K,20,5,5,5);R(w,21,6,3,3);R(w,17,7,3,2);R(K,23,5,2,2);R(K,19,4,1,2);R('#fffaf0',19,4,1,1);if(step)R('#ff8fb0',21,10,2,2);g.restore()};
 const dogGame=(name,decoys)=>open(done=>{const W=norm(name),tags=[...W,...norm(decoys||'')];let got=0,msg=0,mx='',me={x:72,y:100,d:'up'};
  const dogs=tags.map((t,i)=>({t,x:14+(i*41)%120,y:30+(i*23)%70,vx:0,vy:0,c:DOGC[i%DOGC.length],turn:0,out:false}));const scatter=()=>dogs.forEach(d=>{d.out=false;d.x=10+Math.random()*130;d.y=28+Math.random()*80});scatter();
  window.__dg={dogs,me};live.textContent='Catch the dogs in the order their tags spell the name.';
  return{draw(){R('#94cf6b',0,16,160,128);for(let i=0;i<40;i++)R('#7fbf5c',(i*37)%160,16+(i*53)%128,2,1);for(const[x,y]of[[2,20],[140,22],[4,118],[142,116],[70,18]])tree(x,y);
   if(held.length){const v=V[held.at(-1)];me.d=held.at(-1);me.x=Math.max(4,Math.min(140,me.x+v[0]*1.3));me.y=Math.max(24,Math.min(122,me.y+v[1]*1.3))}
-  for(const d of dogs){if(d.out)continue;const dx=d.x-me.x,dy=d.y-me.y,dd=Math.hypot(dx,dy);if(dd<34){d.vx=dx/dd*1.05;d.vy=dy/dd*1.05}else if(T>d.turn){const a=Math.random()*6.283;d.vx=Math.cos(a)*.5;d.vy=Math.sin(a)*.5;d.turn=T+50+Math.random()*80}
-   d.x+=d.vx;d.y+=d.vy;if(d.x<4||d.x>140){d.vx*=-1;d.x=Math.max(4,Math.min(140,d.x))}if(d.y<28||d.y>124){d.vy*=-1;d.y=Math.max(28,Math.min(124,d.y))}
+  for(const d of dogs){if(d.out)continue;const dx=d.x+4-me.x,dy=d.y-me.y,dd=Math.hypot(dx,dy);if(dd<34){d.vx=dx/dd*1.05;d.vy=dy/dd*1.05}else if(T>d.turn){const a=Math.random()*6.283;d.vx=Math.cos(a)*.5;d.vy=Math.sin(a)*.5;d.turn=T+50+Math.random()*80}
+   d.x+=d.vx;d.y+=d.vy;if(d.x<2||d.x>134){d.vx*=-1;d.x=Math.max(2,Math.min(134,d.x))}if(d.y<28||d.y>124){d.vy*=-1;d.y=Math.max(28,Math.min(124,d.y))}
    if(dd<11&&!msg){if(d.t===W[got]){d.out=true;got++;tune([659,880]);if(got===W.length){setTimeout(()=>done(true),500)}}else{tune(BAD);msg=70;mx='WRONG DOG!';got=0;scatter()}}}
-  const all=[...dogs.filter(d=>!d.out).map(d=>[d.y,()=>{const st=Math.hypot(d.vx,d.vy)>.2?((T>>3)%2?1:-1):0;dogSpr(d.x|0,d.y|0,d.c,d.vx<0,st);R(K,(d.x|0)+3,(d.y|0)-11,10,10);R('#fffaf0',(d.x|0)+4,(d.y|0)-10,8,8);txt(d.t,(d.x|0)+4,(d.y|0)-10,RED)}]),[me.y,()=>spr(me.d==='up'?up:me.d==='down'?down:side,HER,me.x|0,(me.y|0)-4,me.d==='left',held.length?((T>>3)%2?1:-1):0)]];
+  const all=[...dogs.filter(d=>!d.out).map(d=>[d.y,()=>{const st=Math.hypot(d.vx,d.vy)>.2?((T>>3)%2?1:-1):0;dogSpr(d.x|0,d.y|0,d.c,d.vx<0,st);R(K,(d.x|0)+7,(d.y|0)-14,10,10);R('#fffaf0',(d.x|0)+8,(d.y|0)-13,8,8);txt(d.t,(d.x|0)+8,(d.y|0)-13,RED)}]),[me.y,()=>spr(me.d==='up'?up:me.d==='down'?down:side,HER,me.x|0,(me.y|0)-4,me.d==='left',held.length?((T>>3)%2?1:-1):0)]];
   all.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
   R(INK,0,0,160,16);txt('CATCH:',4,4,'#fffaf0');for(let i=0;i<W.length;i++){R(i<got?'#ffcf3f':'#5a4480',56+i*12,3,10,10);if(i<got)txt(W[i],57+i*12,4,INK)}
   if(msg){msg--;R(INK,0,128,160,16);mid(mx,132,'#ffcf3f')}},
