@@ -12,7 +12,7 @@ The location is only used on the phone. It isn't sent or stored anywhere else.
 
 Everything is in the `HUNT` block near the top of the script in `index.html`. Lines marked SAMPLE are placeholders.
 
-- `stops`: for each place, its exact spot (`lat`/`lon`), the clue that leads there (`go`), the clue within 100 m (`near`), the question (`task`), the gift silhouette and the code. The last stop has `final: true` and asks for every code in order.
+- `stops`: for each place, its exact spot (`lat`/`lon`), the clue that leads there (`go`), the clue within 100 m (`near`), the question (`task`), the gift silhouette and the code. The last stop has `final: true` and asks her to unscramble the letters into `finalAnswer` (HAPPY).
 - `near` / `spot`: the two distances, in metres
 - `prize`: what she reads after the last code
 - `practice`: set to `false` for the real day

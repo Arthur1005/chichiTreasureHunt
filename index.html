@@ -59,8 +59,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
                    task = the question once she is within `spot` metres
                           {ask,answer}  {quiz:[{q,o,a}]}  {dance:[3,4,5]}
                    gift.shape = silhouette: box bag bear flower perfume heart ring
-                   code = what she must remember for the last stop
-   The last stop has final:true. There she enters every code, in order.
+                   code = the letter she gets. Unscrambled at the last stop into finalAnswer
+   The last stop has final:true. There she unscrambles the letters into finalAnswer.
    Answers ignore spaces and upper/lower case.
    Lines marked SAMPLE are placeholders.
    ============================================================ */
@@ -70,44 +70,45 @@ const HUNT={
  spot:20,              // metres from the exact spot: the question opens. Phone GPS is rarely better than 10 to 20 m.
  imHere:true,          // when GPS is too weak to get that close (indoors), let her say she's at the spot
  start:{name:"AUSTRALIA 108",lat:-37.8229475,lon:144.963998},   // where she begins: 70 Southbank Blvd
- intro:["Happy birthday! We start here, under Australia 108.","Six places in the city are waiting for you. Five of them hide a birthday gift and a secret code.","Follow each clue. When you get close, I'll tell you exactly where to stand.","Keep every code. The last place needs all of them. Good luck, Birthday Girl!"],
+ intro:["Happy birthday! We start here, under Australia 108.","Six places in the city are waiting for you. Five of them hide a birthday gift and a secret letter.","Follow each clue. When you get close, I'll tell you exactly where to stand.","Keep every letter. At the last place, you'll need to put them in the right order. Good luck, Birthday Girl!"],
  stops:[
   {name:"MELBOURNE CENTRAL",lat:-37.81035,lon:144.96300,   // SAMPLE spot: record the real one under the clock
    go:"Cross the river and head north up Swanston Street, to the glass cone that hides an old brick tower.",
    near:"Press A to go inside. Find the giant pocket watch hanging under the cone, and stand right beneath it.",
    inside:"melbcentral",   // she goes in and walks to the clock on an indoor map
    task:{ask:"How many koalas are on the back of the clock?",answer:"3"},
-   gift:{shape:"box"},code:"12"},                                                       // SAMPLE code
+   gift:{shape:"box"},code:"P"},
   {name:"KAROMI CAFE",lat:-37.8097568,lon:144.9627921,     // downstairs in Aurora, 224 La Trobe St. SAMPLE spot
    nearR:40,               // it's right across the road from the clock, so the near clue waits until she's closer
    inside:"karomi",        // she goes downstairs and walks to the counter
    go:"Your best friend works here. Head out to La Trobe Street and look up at the tall Aurora tower.",
    near:"Press A to go downstairs in the Aurora building. Find the cafe and say hi!",
    task:{ask:"Ask your best friend for the secret word.",answer:"DOUBLE TARO PURPLE RICE"},
-   gift:{shape:"bag"},code:"07"},
+   gift:{shape:"bag"},code:"Y"},
   {name:"QV",lat:-37.81107,lon:144.96468,                  // left (Swanston St) side of QV. SAMPLE spot: record the real one under the canopy
    spotR:35,               // the whole left side of the building counts
    view:"qv",              // close-up: looking up into the canopy
    go:"Head to QV, on Swanston and Lonsdale. Find a red sky full of round windows.",
    near:"Go to the left side of the QV building. Find the red canopy with the round windows and stand right underneath it. Look up!",
    task:{camera:.85,canopy:[3,4,5]},   // camera: fill the screen with red (85%). If there's no camera: memory game, three rounds
-   gift:{shape:"flower"},code:"19"},
+   gift:{shape:"flower"},code:"H"},
   {name:"QUEEN VIC MARKET",lat:-37.80750,lon:144.95716,   // SAMPLE spot: record the real one at the oyster stall
    go:"Next, walk north-west to the city's big old market. Something fresh from the sea is waiting for you.",
    near:"Find the Meat and Fish Hall, and look for the oysters.",                         // SAMPLE
    view:"market",          // the case is solved in front of the market stalls
    task:{mystery:true},    // detective case: who stole the pearl from the oyster stall?
-   gift:{shape:"oyster"},code:"04"},                                                      // SAMPLE code
+   gift:{shape:"oyster"},code:"A"},
   {name:"FLAGSTAFF GARDENS",lat:-37.81112,lon:144.95470,   // SAMPLE spot
    go:"Walk south from the market to the oldest park in the city.",
    near:"Find the lawn where the dogs come to play.",                                   // SAMPLE
    task:{dogs:"KUMA",decoys:"BOY"},   // catch the dogs whose tags spell the name, in order. decoys = extra tags
-   gift:{shape:"bear"},code:"26"},
+   gift:{shape:"bear"},code:"P"},
   {name:"WEST SIDE PLACE",lat:-37.8147999,lon:144.9523781, // 250 Spencer St. SAMPLE spot
    go:"Last stop! Head down Spencer Street to the tall dark towers at Lonsdale Street.",
    near:"Find the entrance on Spencer Street.",                                         // SAMPLE
    final:true}],
- finalAsk:"Enter all five codes, in order.",
+ finalAsk:"Unscramble your five letters into one word.",
+ finalAnswer:"HAPPY",   // her letters, in the order collected, are P Y H A P
  prizeX:null,          // where the gift is on the floor plan, e.g. {x:500,y:340} (plan is 677 wide, 1006 tall). null = no X yet
  prize:["Happy birthday!","Your treasure map is hidden right here. Look under the ... (SAMPLE: write where to look)"]
 };
@@ -319,7 +320,7 @@ const FRESH=()=>({x:ST[0],y:ST[1],d:'down',n:0,near:0,open:0,met:0,won:0,gps:0})
 let S=FRESH();const KEY='chichi-bd-v2';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 window.claude?.hot?.snapshot(()=>S);
-const stop=()=>HUNT.stops[S.n],GIFTS=HUNT.stops.filter(s=>s.code),CODES=GIFTS.map(s=>s.code).join('');
+const stop=()=>HUNT.stops[S.n],GIFTS=HUNT.stops.filter(s=>s.code),CODES=HUNT.finalAnswer||GIFTS.map(s=>s.code).join('');
 const live=document.getElementById('live');
 
 /* phone location */
@@ -337,7 +338,7 @@ const heat=()=>{const d=away();return S.near?4:d<250?3:d<500?2:d<1000?1:0};
 const buzz=()=>{try{navigator.vibrate?.([120,60,120])}catch{}tune([523,784,1047])};
 const check=()=>{if(!stop()||!S.met||S.open)return;const p=where();if(!p||S.gps&&p[2]>150)return;const d=away();
  if(!S.near&&d<=(stop().nearR||HUNT.near)+Math.min(30,p[2])){S.near=1;save();buzz();run(()=>say(["You're close!",stop().near]))}
- else if(S.near&&!stop().inside&&d<=spotR()){S.open=1;save();buzz();run(()=>say(stop().final?["This is the spot!","Press A to enter your codes."]:["This is the spot!","Press A when you're ready."]))}};
+ else if(S.near&&!stop().inside&&d<=spotR()){S.open=1;save();buzz();run(()=>say(stop().final?["This is the spot!","Press A to unscramble your letters."]:["This is the spot!","Press A when you're ready."]))}};
 
 /* where am I, in words */
 const place=()=>{const l=LANES.find(([,x,y,h])=>S.x===x&&S.y>=y&&S.y<y+h);if(l)return l[0];if(G[S.y][S.x]===5||S.y>61&&(S.x===52||S.x===53))return S.x>50?(S.y<68?'PRINCES BRIDGE':'ST KILDA RD'):S.x===34?'SANDRIDGE BR.':NS[(S.x-X0)/9|0];
@@ -523,7 +524,7 @@ const SIL={
  oyster:c=>{for(let j=0;j<9;j++){const w=Math.round(7*Math.sqrt(1-((j-4)/5)**2));R(c,8-w,5+j,w*2,1)}R(c,6,13,4,2);R(c,1,9,14,2)},
  ring:c=>{for(let a=0;a<40;a++){const q=a/40*6.283;R(c,8+Math.cos(q)*5,10+Math.sin(q)*4.5,2,2)}R(c,6,1,4,2);R(c,5,3,6,1);R(c,6,4,4,1);R(c,7,5,2,1)}};
 const sil=(s,x,y,k,c,glow)=>{const f=SIL[s]||SIL.box;g.save();g.translate(x,y);g.scale(k,k);if(glow)for(const[a,b]of[[-.5,0],[.5,0],[0,-.5],[0,.5]]){g.save();g.translate(a,b);f(glow);g.restore()}f(c);g.restore()};
-const giftScreen=s=>open(done=>{const t0=T;return{draw(){R(INK,0,0,160,144);for(let i=0;i<14;i++){const q=i/14*6.283+(calm?0:T/90);R('#5a4480',80+Math.cos(q)*52,58+Math.sin(q)*36,3,3)}mid('YOU UNLOCKED',6,'#ffcf3f');mid('A BIRTHDAY GIFT!',18,'#fffaf0');sil(s.gift?.shape,48,28,4,'#1a1030','#ffcf3f');if(T%40<20){R('#fff',44,34,2,2);R('#fff',114,70,2,2)}box(0,104,160,40);txt('YOUR CODE:',8,113,INK);g.save();g.translate(96,110);g.scale(2,2);txt(s.code,0,0,RED);g.restore();txt('Keep it safe!',8,128,INK)},key(k){if(T-t0>30&&(k==='a'||k==='b'))done()}}});
+const giftScreen=s=>open(done=>{const t0=T;return{draw(){R(INK,0,0,160,144);for(let i=0;i<14;i++){const q=i/14*6.283+(calm?0:T/90);R('#5a4480',80+Math.cos(q)*52,58+Math.sin(q)*36,3,3)}mid('YOU UNLOCKED',6,'#ffcf3f');mid('A BIRTHDAY GIFT!',18,'#fffaf0');sil(s.gift?.shape,48,28,4,'#1a1030','#ffcf3f');if(T%40<20){R('#fff',44,34,2,2);R('#fff',114,70,2,2)}box(0,104,160,40);txt('YOUR LETTER:',8,113,INK);g.save();g.translate(112,110);g.scale(2,2);txt(s.code,0,0,RED);g.restore();txt('Keep it safe!',8,128,INK)},key(k){if(T-t0>30&&(k==='a'||k==='b'))done()}}});
 /* the apartment floor plan, as the final treasure map. Plan units: 677 x 1006 */
 const planScene=()=>{R('#f6e3b4',0,16,160,128);for(let i=0;i<30;i++)R('#e8cf98',(i*53)%160,16+(i*37)%128,3,1);
  const s=124/1006,X=80-677*s/2,Y=18,P=(x,y,w,h,col)=>R(col,X+x*s,Y+y*s,Math.max(1,w*s),Math.max(1,h*s)),O=(x,y,r,col)=>D(col,X+x*s|0,Y+y*s|0,Math.max(1,r*s|0));
@@ -541,7 +542,7 @@ const prizeScreen=()=>open(done=>({draw(){R('#ffcf3f',0,0,160,144);R(K,20,14,120
 const win=async()=>{S.won=1;S.n++;S.open=0;S.near=0;save();tune([523,659,784,1047,1319]);await party();await say(HUNT.prize)};
 const pass=async s=>{S.n++;S.open=0;S.near=0;save();tune(WIN);await giftScreen(s);await say(['Next clue...',stop().go])};
 const task=async()=>{const s=stop();
- if(s.final){const v=await type(HUNT.finalAsk,CODES.length);if(v===null)return;if(norm(v)!==norm(CODES)){tune(BAD);return say("Not quite. Check your codes in your bag and try again!")}return win()}
+ if(s.final){const v=await type(HUNT.finalAsk,CODES.length);if(v===null)return;if(norm(v)!==norm(CODES)){tune(BAD);return say("Not quite. Look at your letters in the bag and try another order!")}return win()}
  const t=s.task;
  if(t.ask){const v=await type(t.ask,norm(t.answer).length);if(v===null)return;if(norm(v)!==norm(t.answer)){tune(BAD);return say("That's not it. Look around you and try again!")}}
  if(t.quiz)for(const q of t.quiz)while(true){const v=await choose(q.q,q.o);if(v===q.a){tune([659,784]);break}tune(BAD);await say("Hmm, that's not how I remember it!")}
@@ -558,7 +559,7 @@ const task=async()=>{const s=stop();
 const intro=async()=>{await say(HUNT.intro);await say(['Your first clue:',stop().go]);S.met=1;save()};
 const gpsScreen=()=>open(done=>({draw(){R(INK,0,0,160,144);mid('MY GPS',6,'#ffcf3f');const p=S.gps&&fix;if(!p){mid(S.gps?(geoErr?'NO SIGNAL':'FINDING YOU...'):'TURN ON LOCATION',60,'#fff');return}
  [['LAT',p.lat.toFixed(6)],['LON',p.lon.toFixed(6)],['ACCURACY',Math.round(p.acc)+' M']].forEach(([a,b],i)=>{txt(a,8,26+i*24,'#ff9aa9');txt(b,8,36+i*24,'#fff')});if(stop()){txt('TO '+stop().name.slice(0,15),8,100,'#ff9aa9');txt(Math.round(away())+' M',8,110,'#fff')}mid('Write it down!',130,'#ffcf3f')},key(k){if(k==='a'||k==='b'||k==='bag')done()}}));
-const showBag=async()=>{const N=GIFTS.length,o=[['READ THE CLUE',lastClue]];if(HUNT.practice){o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['SHOW MY GPS',gpsScreen]);if(S.n>0)o.push(['BACK ONE STOP',async()=>{S.n--;S.near=0;S.open=0;S.won=0;save();await say(['Practice only: back to '+stop().name+'.',stop().go])}]);if(stop())o.push(['SKIP QUESTION',async()=>{await say('Practice only: skipping '+stop().name+'.');stop().final?await win():await pass(stop())}])}o.push(['START OVER',async()=>{if(await choose('Start over? Your gifts and codes will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps};save();await title();await intro()}}]);
+const showBag=async()=>{const N=GIFTS.length,o=[['READ THE CLUE',lastClue]];if(HUNT.practice){o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['SHOW MY GPS',gpsScreen]);if(S.n>0)o.push(['BACK ONE STOP',async()=>{S.n--;S.near=0;S.open=0;S.won=0;save();await say(['Practice only: back to '+stop().name+'.',stop().go])}]);if(stop())o.push(['SKIP QUESTION',async()=>{await say('Practice only: skipping '+stop().name+'.');stop().final?await win():await pass(stop())}])}o.push(['START OVER',async()=>{if(await choose('Start over? Your gifts and letters will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps};save();await title();await intro()}}]);
  const v=await open(done=>{let i=0;const y0=69;return{draw(){R('#ffcf3f',0,0,160,144);mid('BAG',6,INK);const w=Math.min(36,156/N|0),q=w-4,x0=80-N*w/2;GIFTS.forEach((s,j)=>{const got=HUNT.stops.indexOf(s)<S.n,x=x0+j*w;R(INK,x+2,20,q,32);R(got?'#ff6f86':'#5a4480',x+4,22,q-4,28);if(got)sil(s.gift?.shape,x+2+q/2-12*q/32,24,1.5*q/32,'#1a1030');else txt('?',x+q/2-2,32,'#8b78b5');txt(got?s.code:'--',x+2+q/2-(got?s.code:'--').length*4,57,INK)});o.forEach(([s],j)=>{if(i===j)R(INK,4,y0-2+j*12,152,12);txt(s,10,y0+j*12,i===j?'#fff':INK)})},key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?o.length-1:1))%o.length;live.textContent=o[i][0];beep(520)}if(k==='b'||k==='bag')done(-1);if(k==='a')done(i)}}});if(v>=0)await o[v][1]()};
 
 /* the big map: two pixels a tile, with every landmark */
