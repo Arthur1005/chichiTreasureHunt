@@ -19,7 +19,6 @@ canvas{display:block;pointer-events:none;width:100%;aspect-ratio:160/144;image-r
 .lens h1{font-size:18px;line-height:1.2;font-weight:700;margin:8px 0 0;display:flex;justify-content:space-between;align-items:center;padding-left:14px}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#snd{background:none;color:#ffd7de;font-size:15px;min-height:44px;padding:0 10px;margin:-8px -6px -8px 0}
 #pad{grid-area:d;width:min(36vw,20vh,148px);aspect-ratio:1;position:relative;touch-action:none;cursor:pointer}
 #pad{filter:drop-shadow(0 6px 0 var(--low))}
 #pad i{position:absolute;background:var(--key);border-radius:9px}
@@ -43,7 +42,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 <main>
- <div class="lens"><canvas id="c" width="160" height="144" role="img" aria-label="Game screen"></canvas><h1>ChiChi BD TreasureHunt <button id="snd" aria-pressed="true">Sound on</button></h1></div>
+ <div class="lens"><canvas id="c" width="160" height="144" role="img" aria-label="Game screen"></canvas><h1>ChiChi BD TreasureHunt</h1></div>
  <div id="pad" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="ab"><button id="kb" aria-label="B, back">B</button><button id="ka" aria-label="A, talk or confirm">A</button></div>
  <div class="menu"><button id="km">Map</button><button id="ki">Bag</button></div>
@@ -623,7 +622,6 @@ const aim=e=>{const b=pad.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y
 pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);aim(e)});pad.addEventListener('pointermove',e=>{if(pad.hasPointerCapture(e.pointerId))aim(e)});
 for(const n of['pointerup','pointercancel'])pad.addEventListener(n,()=>{free(pd);pd=null});
 for(const[id,k]of[['ka','a'],['kb','b'],['km','map'],['ki','bag']]){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');press(k)});for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>b.classList.remove('on'));b.addEventListener('click',e=>{if(k==='a'&&wantOrient)askOrient();if(e.detail===0)press(k)})}
-const sb=document.getElementById('snd');sb.addEventListener('click',()=>{snd=!snd;sb.textContent=snd?'Sound on':'Sound off';sb.setAttribute('aria-pressed',snd);sb.blur()});
 
 /* keep it upright: lock where the browser allows (mostly Android), otherwise the overlay asks */
 let locked=false;addEventListener('pointerdown',async e=>{if(locked||e.pointerType!=='touch')return;locked=true;try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.({navigationUI:'hide'});await screen.orientation?.lock?.('portrait')}catch{}},{capture:true});
