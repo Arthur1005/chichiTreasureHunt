@@ -13,6 +13,7 @@ The location is only used on the phone. It isn't sent or stored anywhere else.
 Everything is in the `HUNT` block near the top of the script in `index.html`. All of it is sample content for now.
 
 - `stops`: name, `lat`/`lon`, the clue that leads there, the task and the letter it gives
+- `start`: where she begins (now Australia 108, 70 Southbank Blvd)
 - `radius`: how close she must be, in metres
 - `practice`: set to `false` for the real day, so she can't walk there with the buttons
 
