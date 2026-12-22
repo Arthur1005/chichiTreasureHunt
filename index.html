@@ -102,9 +102,10 @@ const HUNT={
    near:"Find the lawn where the dogs come to play.",                                   // SAMPLE
    task:{dogs:"KUMA",decoys:"BOY"},   // catch the dogs whose tags spell the name, in order. decoys = extra tags
    gift:{shape:"bear"},code:"P"},
-  {name:"WEST SIDE PLACE",lat:-37.8147999,lon:144.9523781, // 250 Spencer St. SAMPLE spot
-   go:"Last stop! Head down Spencer Street to the tall dark towers at Lonsdale Street.",
-   near:"Find the entrance on Spencer Street.",                                         // SAMPLE
+  {name:"WEST SIDE PLACE",lat:-37.81445,lon:144.95165,     // the top right (north-east) of the four towers. SAMPLE spot: record the real one
+   tile:[4,27],            // on the game map: the walkway beside the top right tower
+   go:"Last stop! Head down Spencer Street to the four tall towers between Lonsdale and Little Lonsdale.",
+   near:"Walk into the cross-shaped walkway between the four towers. Your tower is the top right one.",
    final:true}],
  finalAsk:"Unscramble your five letters into one word.",
  finalAnswer:"HAPPY",   // her letters, in the order collected, are P Y H A P
@@ -248,7 +249,9 @@ const LM=[
 ['SEA LIFE',18,59,3,2,'Penguins, right in the city.',(x,y)=>{F(K,x,y+4,47,28);F('#3f8fc4',x+1,y+5,45,26);for(let i=0;i<45;i++)F('#8fd6ec',x+1+i,y+14+Math.sin(i/4)*3,1,4);D('#ffcf3f',x+12,y+24,4);F('#ffcf3f',x+16,y+22,4,5);F(K,x+10,y+23,1,1);F(K,x+32,y+19,9,12);F('#fff',x+34,y+22,5,9);F('#f08a4a',x+36,y+21,2,1)}],
 ['CROWN',10,69,6,3,'Fire shoots up along the river at night.',(x,y)=>{F(K,x,y+20,96,28);F('#c9b2d8',x+1,y+21,94,26);F(K,x+30,y-6,36,54);F('#ddc8ea',x+31,y-5,34,52);wins('#7d6a94',x+34,y,28,30,5,6,3,3);wins('#7d6a94',x+4,y+26,24,10,6,7,4,4);wins('#7d6a94',x+70,y+26,24,10,6,7,4,4);F('#ffcf3f',x+1,y+38,94,3)}],
 ['AUSTRALIA 108',32,75,3,3,'The tallest home in town. Spot the gold star.',(x,y)=>{const top=y-92;F(K,x+9,top,30,140);F('#3b3a5c',x+10,top+1,28,138);F('#4e4d78',x+10,top+1,10,138);for(let i=x+13;i<x+37;i+=5)F('#c9a24a',i,top+1,1,138);wins('#8f9ad1',x+11,top+4,26,134,5,4,3,2);for(let j=0;j<16;j++){const w=15+Math.sin(j/15*Math.PI)*9;F(K,x+24-w-1,top+26+j,w*2+2,1);F(j%3?'#f2c14e':'#ffe08a',x+24-w,top+26+j,w*2,1)}F('#2b2a45',x+10,top-6,28,7);F('#c9a24a',x+23,top-12,2,7);F('#e23d5b',x+23,top-13,2,1);F(K,x+3,y+30,42,18);F('#5d5b88',x+4,y+31,40,16);wins('#ffe9a8',x+7,y+34,36,10,8,11,6,10)}],
-['WEST SIDE PLACE',1,25,5,5,'Tall dark towers on Spencer Street.',(x,y)=>{for(const[a,w,h,t]of[[2,34,150,'#3d4a6b'],[42,34,128,'#4a587c']]){const b=y+80,top=b-h;F(K,x+a,top,w,h);F(t,x+a+1,top+1,w-2,h-1);F('#6c7ca6',x+a+1,top+1,8,h-1);wins('#9fb4dc',x+a+3,top+6,w-6,h-24,4,5,2,2);F('#c9a24a',x+a+1,top+1,w-2,3)}F(K,x,y+64,80,16);F('#5b4a78',x+1,y+65,78,15);wins('#ffe9a8',x+4,y+68,74,10,9,11,7,10)}],
+['WEST SIDE PLACE',1,25,5,5,'Four towers with a cross walkway. The top right one is yours.',(x,y)=>{F('#e9b98a',x+32,y,16,80);F('#e9b98a',x,y+32,80,16);for(let i=0;i<5;i++){F('#d49e6c',x+39,y+3+i*16,2,8);F('#d49e6c',x+3+i*16,y+39,8,2)}F('#8fc4e0',x+34,y+36,12,8);
+ const tw=(a,b,h,top)=>{const t=b-h;F(K,x+a,t,30,h);F('#3d4a6b',x+a+1,t+1,28,h-1);F('#56658c',x+a+1,t+1,9,h-1);wins('#9fb4dc',x+a+3,t+5,24,h-14,4,5,2,2);F(top,x+a+1,t+1,28,3);F('#5b4a78',x+a+1,b-9,28,8);wins('#ffe9a8',x+a+3,b-7,24,5,6,6,4,5)};
+ tw(1,y+32,96,'#9fb4dc');tw(49,y+32,104,'#ffcf3f');if(T%40<26){F('#ffcf3f',x+63,y+32-112,2,6)}tw(1,y+80,40,'#9fb4dc');tw(49,y+80,40,'#9fb4dc')}],
 ['AURORA + KAROMI',47,17,3,3,'Your best friend works downstairs, in Karomi Cafe.',(x,y)=>{const top=y-70;F(K,x+6,top,36,118);F('#e9ecf2',x+7,top+1,34,116);F('#c9cfdc',x+30,top+1,11,116);for(let j=top+6;j<y+30;j+=5)F('#8fa0c0',x+9,j,20,2),F('#7d8db0',x+31,j,8,2);F('#2b2a45',x+7,top+1,34,4);F(K,x,y+30,48,18);F('#f3e2c4',x+1,y+31,46,16);for(let i=0;i<12;i++)F(i%2?'#3f8f5b':'#fffaf0',x+i*4,y+30,4,5);F('#ffe9a8',x+4,y+37,22,10);F(K,x+30,y+36,9,11);F('#7a4a2c',x+31,y+37,7,10);F('#fffaf0',x+8,y+40,6,5);F('#fffaf0',x+14,y+41,2,3);F('#b5523f',x+9,y+41,4,1)}],
 ['QV',54,26,7,3,'Look up: a red canopy full of round windows.',(x,y)=>{F(K,x,y+6,112,42);F('#d9d2c6',x+1,y+7,110,40);wins('#8fa0b8',x+4,y+10,104,14,6,7,4,4);F(K,x+20,y+24,72,12);F('#e01e2a',x+21,y+25,70,10);for(let i=0;i<9;i++)D('#e9f2f7',x+26+i*8,y+29+(i%2)*2,i%3?1:2);F('#4a4a72',x+1,y+38,110,9);wins('#ffe9a8',x+4,y+39,106,7,10,8,8,7);F(K,x+24,y+36,2,11);F(K,x+86,y+36,2,11)}],
 ['EUREKA TOWER',36,66,3,6,'The gold top is real gold.',(x,y)=>{F(K,x+4,y-18,40,114);F('#4a78c0',x+5,y-17,38,112);F('#ffcf3f',x+5,y-17,38,22);F('#e0a92a',x+30,y-17,13,22);F('#3a5fa3',x+30,y+5,13,90);wins('#a9cdf0',x+8,y+10,20,78,6,6,4,3);wins('#7fa6da',x+32,y+10,10,78,5,6,3,3);F('#e23d5b',x+24,y-10,3,30);wins('#b98a1a',x+8,y-13,20,14,6,5,4,1)}],
@@ -257,7 +260,7 @@ const LM=[
 ['NGV',47,80,5,3,'Touch the water wall. Everyone does.',(x,y)=>{F(K,x,y+8,80,40);F('#7a8197',x+1,y+9,78,38);F('#959cb2',x+1,y+9,78,3);D(K,x+40,y+34,12);F(K,x+28,y+34,25,13);D('#7fd0ea',x+40,y+34,10);F('#7fd0ea',x+30,y+34,21,13);for(let i=0;i<6;i++)F('#d9f5fb',x+31+i*3.5,y+28,1,18)}]
 ];
 for(const[,x,y,w,h,,,b]of LM){const[p,q,r,s]=b||[0,0,w,h];block(x+p,y+q,r,s);if(G[y+h]&&y>=58)fill(7,x,y+h,w,1)}
-fill(7,54,61,7,1);fill(7,81,39,9,1);fill(7,45,61,7,1);fill(0,27,7,7,3);
+fill(7,54,61,7,1);block(3,25,1,5,0);block(1,27,5,1,0);fill(7,3,25,1,5);fill(7,1,27,5,1);fill(7,81,39,9,1);fill(7,45,61,7,1);fill(0,27,7,7,3);
 
 /* paint the whole city once */
 const world=document.createElement('canvas');world.width=W*16;world.height=H*16;
@@ -331,7 +334,7 @@ const startGPS=()=>{geoErr='';if(!navigator.geolocation){geoErr='no';return}if(w
 const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.gps){startGPS()}});
 const where=()=>S.gps?fix&&[fix.lat,fix.lon,fix.acc]:[...toGeo(S.x+.5,S.y+.5),0];
-const away=()=>{const p=where(),s=stop();return p&&s?metres(p[0],p[1],s.lat,s.lon):1e9};
+const away=()=>{const p=where(),s=stop();if(!p||!s)return 1e9;if(!S.gps&&s.tile){const q=toGeo(s.tile[0]+.5,s.tile[1]+.5);return metres(p[0],p[1],q[0],q[1])}return metres(p[0],p[1],s.lat,s.lon)};
 const spotR=()=>{const r=stop()?.spotR||HUNT.spot;return S.gps?r:Math.max(r,40)};
 const heat=()=>{const d=away();return S.near?4:d<250?3:d<500?2:d<1000?1:0};
 const buzz=()=>{try{navigator.vibrate?.([120,60,120])}catch{}tune([523,784,1047])};
@@ -340,7 +343,7 @@ const check=()=>{if(!stop()||!S.met||S.open)return;const p=where();if(!p||S.gps&
  else if(S.near&&!stop().inside&&d<=spotR()){S.open=1;save();buzz();run(()=>say(stop().final?["This is the spot!","Press A to unscramble your letters."]:["This is the spot!","Press A when you're ready."]))}};
 
 /* where am I, in words */
-const place=()=>{const l=LANES.find(([,x,y,h])=>S.x===x&&S.y>=y&&S.y<y+h);if(l)return l[0];if(G[S.y][S.x]===5||S.y>61&&(S.x===52||S.x===53))return S.x>50?(S.y<68?'PRINCES BRIDGE':'ST KILDA RD'):S.x===34?'SANDRIDGE BR.':NS[(S.x-X0)/9|0];
+const place=()=>{const l=LANES.find(([,x,y,h])=>S.x===x&&S.y>=y&&S.y<y+h);if(l)return l[0];if(S.x>=1&&S.x<=5&&S.y>=25&&S.y<=29)return 'WEST SIDE PLACE';if(G[S.y][S.x]===5||S.y>61&&(S.x===52||S.x===53))return S.x>50?(S.y<68?'PRINCES BRIDGE':'ST KILDA RD'):S.x===34?'SANDRIDGE BR.':NS[(S.x-X0)/9|0];
  const i=(S.x-X0)/9,k=(S.y-Y0)/9,V=G[S.y][S.x]===1&&S.x>=X0&&(S.x-X0)%9<2&&i<9,Hz=S.y>=Y0&&S.y<58&&S.x>=X0&&S.x<81;
  const hn=Hz?((S.y-Y0)%9<2?EW[k|0]:(S.y-Y0)%9===5?LT[k|0]:''):S.y===10||S.y===11?'FRANKLIN ST':S.y===15&&S.x>26&&S.x<52?"A'BECKETT ST":'';
  if((S.y===73||S.y===74)&&S.x>16&&S.x<52)return 'SOUTHBANK BLVD';if(V&&hn)return S.d==='up'||S.d==='down'?NS[i|0]:hn;if(V)return NS[i|0];if(hn)return hn;
@@ -608,13 +611,13 @@ const frame=()=>{T++;let st=0,px,py;
  else{hx=null;pan=[0,0];if(!ui&&!busy&&!walk&&held.length)step(held.at(-1));px=S.x*16;py=S.y*16;if(walk){walk.t+=.14;const k=Math.min(1,walk.t);px+=walk.dx*16*k;py+=walk.dy*16*k;st=k<.6?((S.x+S.y)%2?1:-1):0;if(k===1){S.x=walk.x;S.y=walk.y;walk=null;save()}}}
  const lim=(v,m)=>Math.max(0,Math.min(m,v)),cx=Math.round(lim(px-72+pan[0],W*16-160)),cy=Math.round(lim(py-56+pan[1],H*16-128));if(S.gps){pan[0]=cx-(px-72);pan[1]=cy-(py-56);if(!held.length&&Math.abs(pan[0])<8&&Math.abs(pan[1])<8)pan=[0,0]}
  g.save();g.translate(0,16);g.drawImage(world,cx,cy,160,128,0,0,160,128);shimmer(cx,cy);traffic(cx,cy);
- if(S.open&&stop()){const[a,b]=toTile(stop().lat,stop().lon),n=nearest(a,b);if(n){const x=n[0]*16-cx,y=n[1]*16-cy-(calm?0:Math.abs(Math.sin(T/12))*4);R(K,x+1,y+3,14,12);R('#e23d5b',x+2,y+4,12,4);R('#b5523f',x+2,y+9,12,5);R('#ffcf3f',x+6,y+6,4,5);if(T%30<15){R('#fff',x-2,y,2,2);R('#fff',x+15,y+2,2,2)}}}
+ if(S.open&&stop()){const[a,b]=stop().tile?[stop().tile[0]+.5,stop().tile[1]+.5]:toTile(stop().lat,stop().lon),n=nearest(a,b);if(n){const x=n[0]*16-cx,y=n[1]*16-cy-(calm?0:Math.abs(Math.sin(T/12))*4);R(K,x+1,y+3,14,12);R('#e23d5b',x+2,y+4,12,4);R('#b5523f',x+2,y+9,12,5);R('#ffcf3f',x+6,y+6,4,5);if(T%30<15){R('#fff',x-2,y,2,2);R('#fff',x+15,y+2,2,2)}}}
  if(S.gps&&fix?.in){const r=8+(calm?4:(T/6)%12);g.globalAlpha=.35;D('#ff6f86',px-cx+8|0,py-cy+13|0,r|0);g.globalAlpha=1}
  spr(S.d==='up'?up:S.d==='down'?down:side,HER,Math.round(px-cx),Math.round(py-cy)-2-(st?1:0),S.d==='left',st);
  const inter=(S.open&&!stop()?.inside||S.near&&!S.open&&stop()?.inside)&&!ui;if(inter&&T%40<28){R(K,Math.round(px-cx)-1,Math.round(py-cy)-16,18,12);R('#ffcf3f',Math.round(px-cx),Math.round(py-cy)-15,16,10);txt('A',Math.round(px-cx)+4,Math.round(py-cy)-14,INK)}
  g.restore();
  const IN=S.won?{scene:planScene,title:'TREASURE MAP'}:S.open&&(INSIDE[stop()?.inside]||INSIDE[stop()?.view]);if(IN?.scene){IN.scene();R(INK,0,0,160,16);txt(IN.title,4,4,'#fffaf0');if(!S.won&&!ui&&!busy&&T%50<34){R(K,40,116,80,13);mid('PRESS A',119,'#fffaf0')}if(T%20===0&&!ui&&!busy)check();ui?.draw();return}
- R(INK,0,0,160,16);txt(place().slice(0,14),4,4,'#fffaf0');if(S.met&&stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt('WON',136,4,'#ffcf3f');
+ R(INK,0,0,160,16);txt(place().slice(0,15),4,4,'#fffaf0');if(S.met&&stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt('WON',136,4,'#ffcf3f');
  if(S.gps&&!ui){const m=geoErr==='denied'?'LOCATION IS OFF':geoErr?'NO SIGNAL YET':!fix?'FINDING YOU...':!fix.in?Math.round(fix.far/1000)+' KM FROM CITY':'';if(m){R(INK,0,132,160,12);mid(m,134,'#ffcf3f')}}
  if(T%20===0&&!ui&&!busy)check();
  ui?.draw()};
