@@ -10,12 +10,14 @@ The location is only used on the phone. It isn't sent or stored anywhere else.
 
 ## Changing the hunt
 
-Everything is in the `HUNT` block near the top of the script in `index.html`. All of it is sample content for now.
+Everything is in the `HUNT` block near the top of the script in `index.html`. Lines marked SAMPLE are placeholders.
 
-- `stops`: name, `lat`/`lon`, the clue that leads there, the task and the letter it gives
-- `start`: where she begins (now Australia 108, 70 Southbank Blvd)
-- `radius`: how close she must be, in metres
-- `practice`: set to `false` for the real day, so she can't walk there with the buttons
+- `stops`: for each place, its exact spot (`lat`/`lon`), the clue that leads there (`go`), the clue within 100 m (`near`), the question (`task`), the gift silhouette and the code. The last stop has `final: true` and asks for every code in order.
+- `near` / `spot`: the two distances, in metres
+- `prize`: what she reads after the last code
+- `practice`: set to `false` for the real day
+
+To record a spot, stand there with the game open, then go to **Bag**, then **Show my GPS**.
 
 This repository is public, so don't commit the real clues, answers or gift location in plain text.
 

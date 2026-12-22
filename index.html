@@ -50,24 +50,51 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="live" aria-live="polite"></div>
 <script>{
 /* ============================================================
-   THE HUNT: everything personal lives here. Sample stops for now.
-   Each stop unlocks when the phone is within `radius` metres of lat/lon.
-   Tasks: {ask,answer}  {quiz:[{q,o,a}]}  {dance:[3,4,5]}
+   THE HUNT: everything personal lives here.
+   For each stop:  go = clue that leads her to the place
+                   near = clue she gets within `near` metres, leading to the exact spot
+                   task = the question once she is within `spot` metres
+                          {ask,answer}  {quiz:[{q,o,a}]}  {dance:[3,4,5]}
+                   gift.shape = silhouette: box bag bear flower perfume heart ring
+                   code = what she must remember for the last stop
+   The last stop has final:true. There she enters every code, in order.
    Answers ignore spaces and upper/lower case.
+   Lines marked SAMPLE are placeholders.
    ============================================================ */
 const HUNT={
- practice:true,        // true: the title screen also offers walking with the buttons. Set to false for the real day.
- radius:60,
+ practice:true,        // true: she can also walk with the buttons, and the bag shows GPS. Set to false for the real day.
+ near:100,             // metres from the place: she gets the "near" clue
+ spot:20,              // metres from the exact spot: the question opens. Phone GPS is rarely better than 10 to 20 m.
+ imHere:true,          // when GPS is too weak to get that close (indoors), let her say she's at the spot
  start:{name:"AUSTRALIA 108",lat:-37.8229475,lon:144.963998},   // where she begins: 70 Southbank Blvd
- intro:["Hey, you made it! We start here, under Australia 108.","I hid five letters around it. Together they make a password.","Walk to where a clue points. When you're close, the lock opens.","The hearts at the top fill up as you get warmer. Good luck, Player Two!"],
+ intro:["Happy birthday! We start here, under Australia 108.","Five places in the city are waiting for you. Four of them hide a birthday gift and a secret code.","Follow each clue. When you get close, I'll tell you exactly where to stand.","Keep every code. The last place needs all of them. Good luck, Player Two!"],
  stops:[
-  {name:"FLINDERS STATION",lat:-37.8179063,lon:144.9670648,clue:"Everyone in Melbourne says it: meet me under the clocks.",task:{ask:"What colour is this station?",answer:"YELLOW"},letter:"H"},
-  {name:"HOSIER LANE",lat:-37.8163869,lon:144.9690855,clue:"Find the cobbled lane where the walls change every night.",task:{ask:"What covers these walls?",answer:"GRAFFITI"},letter:"E"},
-  {name:"STATE LIBRARY",lat:-37.8099852,lon:144.9643303,clue:"Next, a lawn, a row of columns and a great dome full of books.",task:{quiz:[{q:"Where was our first date?",o:["RAMEN BAR","THE BEACH","CINEMA"],a:0},{q:"Best way to spend a rainy day?",o:["HIKING","CLEANING","SOFA + SHOWS"],a:2}]},letter:"A"},
-  {name:"CHINATOWN",lat:-37.81133,lon:144.9692,clue:"Follow the red gates to the museum where the dragon sleeps.",task:{dance:[3,4,5]},letter:"R"},
-  {name:"PARLIAMENT",lat:-37.8112467,lon:144.9737264,clue:"Last one. Climb the grand steps at the top of Bourke Street.",task:{ask:"Which street runs past the steps?",answer:"SPRING"},letter:"T"}],
- done:"That's all five letters! Open your bag and enter the password.",
- win:["It's open! You did it.","The way to your gifts goes here."]
+  {name:"MELBOURNE CENTRAL",lat:-37.81035,lon:144.96300,   // SAMPLE spot: record the real one under the clock
+   go:"Cross the river and head north up Swanston Street, to the glass cone that hides an old brick tower.",
+   near:"Go inside. Find the giant pocket watch hanging under the cone, and stand right beneath it.",
+   task:{ask:"What song does the clock play on the hour?",answer:"WALTZING MATILDA"},   // SAMPLE
+   gift:{shape:"box"},code:"12"},                                                       // SAMPLE code
+  {name:"KAROMI CAFE",lat:-37.8074888,lon:144.9672288,     // 19 MacKenzie St
+   go:"Your best friend works here. Walk east to MacKenzie Street, just past the old gaol.",
+   near:"Look for the little cafe in the lobby of the Conservatory apartments. Go and say hi!",
+   task:{ask:"Ask your best friend for the secret word.",answer:"BESTIE"},              // SAMPLE
+   gift:{shape:"bag"},code:"07"},
+  {name:"QV",lat:-37.81069,lon:144.96571,                  // SAMPLE spot: record the real one under the canopy
+   go:"Head back to Swanston and Lonsdale. Look up for a sky full of red dots.",
+   near:"Find the canopy covered in red dots at QV and stand right underneath it.",
+   task:{ask:"What colour are the dots?",answer:"RED"},                                 // SAMPLE
+   gift:{shape:"flower"},code:"19"},
+  {name:"FLAGSTAFF GARDENS",lat:-37.81112,lon:144.95470,   // SAMPLE spot
+   go:"Walk west along La Trobe Street to the oldest park in the city.",
+   near:"Climb the hill in the middle of the gardens.",                                 // SAMPLE
+   task:{quiz:[{q:"Where was our first date?",o:["RAMEN BAR","THE BEACH","CINEMA"],a:0}]},   // SAMPLE
+   gift:{shape:"bear"},code:"26"},
+  {name:"WEST SIDE PLACE",lat:-37.8147999,lon:144.9523781, // 250 Spencer St. SAMPLE spot
+   go:"Last stop! Head down Spencer Street to the tall dark towers at Lonsdale Street.",
+   near:"Find the entrance on Spencer Street.",                                         // SAMPLE
+   final:true}],
+ finalAsk:"Enter all four codes, in order.",
+ prize:["Happy birthday!","Your treasure map is hidden right here. Look under the ... (SAMPLE: write where to look)"]
 };
 const cv=document.getElementById('c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FONT="000000000000000038383830300030006c6c6c00000000006cfe6c6c6cfe6c00107cd07c16fc100062a4c810264a8c0070d8d870dacc7e0030303000000000000c18303030180c006030181818306000006c38fe386c00000018187e1818000000000000003030600000007e0000000000000000003030000204081020408000384cc6c6c66438001838181818187e007cc60e3c78e0fe007e0c183c06c67c001c3c6cccfe0c0c00fcc0fc0606c67c003c60c0fcc6c67c00fec60c183030300078c4e4789e867c007cc6c67e060c7800003030003030000000303000303060000c18306030180c000000fe00fe0000006030180c183060007cfec60c380038007c82baaabe807c00386cc6c6fec6c600fcc6c6fcc6c6fc003c66c0c0c0663c00f8ccc6c6c6ccf800fec0c0fcc0c0fe00fec0c0fcc0c0c0003e60c0cec6663e00c6c6c6fec6c6c6007e18181818187e000606060606c67c00c6ccd8f0f8dcce006060606060607e00c6eefed6d6c6c600c6e6f6decec6c6007cc6c6c6c6c67c00fcc6c6c6fcc0c0007cc6c6c6decc7a00fcc6c6cef8dcce007cc6c07c06c67c007e18181818181800c6c6c6c6c6c67c00c6c6c6ee7c381000d6d6d6d6feee4400c6c66c386cc6c6006666663c18181800fe0e1c3870e0fe003c30303030303c0080402010080402007818181818187800386c00000000000000000000000000fe100800000000000000007c067ec67e00c0c0fcc6c6c67c0000007ec0c0c07e0006067ec6c6c67e0000007cc6fec07c000e187e181818180000007ec6c67e067cc0c0fcc6c6c6c6001800381818187e000c001c0c0c0c0c78c0c0c6ccf8ccc6003818181818187e000000fcb6b6b6b6000000fcc6c6c6c60000007cc6c6c67c000000fcc6c6fcc0c000007ec6c67e060600006e706060600000007cc07c06fc0018187e18181818000000c6c6c6c67e0000006666663c18000000d6d6d6d66c000000c66c386cc6000000c6c6c67e067c0000fe1c3870fe000c18183018180c0018181818181818006030301830306000000070ba1c000000";
@@ -206,6 +233,9 @@ const LM=[
 ['SEA LIFE',18,59,3,2,'Penguins, right in the city.',(x,y)=>{F(K,x,y+4,47,28);F('#3f8fc4',x+1,y+5,45,26);for(let i=0;i<45;i++)F('#8fd6ec',x+1+i,y+14+Math.sin(i/4)*3,1,4);D('#ffcf3f',x+12,y+24,4);F('#ffcf3f',x+16,y+22,4,5);F(K,x+10,y+23,1,1);F(K,x+32,y+19,9,12);F('#fff',x+34,y+22,5,9);F('#f08a4a',x+36,y+21,2,1)}],
 ['CROWN',10,69,6,3,'Fire shoots up along the river at night.',(x,y)=>{F(K,x,y+20,96,28);F('#c9b2d8',x+1,y+21,94,26);F(K,x+30,y-6,36,54);F('#ddc8ea',x+31,y-5,34,52);wins('#7d6a94',x+34,y,28,30,5,6,3,3);wins('#7d6a94',x+4,y+26,24,10,6,7,4,4);wins('#7d6a94',x+70,y+26,24,10,6,7,4,4);F('#ffcf3f',x+1,y+38,94,3)}],
 ['AUSTRALIA 108',32,75,3,3,'The tallest home in town. Spot the gold star.',(x,y)=>{const top=y-92;F(K,x+9,top,30,140);F('#3b3a5c',x+10,top+1,28,138);F('#4e4d78',x+10,top+1,10,138);for(let i=x+13;i<x+37;i+=5)F('#c9a24a',i,top+1,1,138);wins('#8f9ad1',x+11,top+4,26,134,5,4,3,2);for(let j=0;j<16;j++){const w=15+Math.sin(j/15*Math.PI)*9;F(K,x+24-w-1,top+26+j,w*2+2,1);F(j%3?'#f2c14e':'#ffe08a',x+24-w,top+26+j,w*2,1)}F('#2b2a45',x+10,top-6,28,7);F('#c9a24a',x+23,top-12,2,7);F('#e23d5b',x+23,top-13,2,1);F(K,x+3,y+30,42,18);F('#5d5b88',x+4,y+31,40,16);wins('#ffe9a8',x+7,y+34,36,10,8,11,6,10)}],
+['WEST SIDE PLACE',1,25,5,5,'Tall dark towers on Spencer Street.',(x,y)=>{for(const[a,w,h,t]of[[2,34,150,'#3d4a6b'],[42,34,128,'#4a587c']]){const b=y+80,top=b-h;F(K,x+a,top,w,h);F(t,x+a+1,top+1,w-2,h-1);F('#6c7ca6',x+a+1,top+1,8,h-1);wins('#9fb4dc',x+a+3,top+6,w-6,h-24,4,5,2,2);F('#c9a24a',x+a+1,top+1,w-2,3)}F(K,x,y+64,80,16);F('#5b4a78',x+1,y+65,78,15);wins('#ffe9a8',x+4,y+68,74,10,9,11,7,10)}],
+['KAROMI CAFE',66,17,2,3,'Your best friend works here.',(x,y)=>{F(K,x,y+6,32,42);F('#f3e2c4',x+1,y+7,30,40);wins('#8fa6c8',x+4,y+10,26,14,7,8,4,5);F('#3f8f5b',x,y+30,32,5);for(let i=0;i<8;i++)F(i%2?'#3f8f5b':'#fffaf0',x+i*4,y+30,4,5);F('#ffe9a8',x+3,y+36,18,11);F(K,x+23,y+36,7,11);F('#7a4a2c',x+24,y+37,5,10);F('#fffaf0',x+5,y+39,6,5);F('#fffaf0',x+11,y+40,2,3);F('#b5523f',x+6,y+40,4,1)}],
+['QV',54,26,7,3,'Look up: a sky full of red dots.',(x,y)=>{F(K,x,y+6,112,42);F('#d9d2c6',x+1,y+7,110,40);wins('#8fa0b8',x+4,y+10,104,14,6,7,4,4);F(K,x+20,y+26,72,8);F('#fffaf0',x+21,y+27,70,6);for(let i=0;i<12;i++)for(let j=0;j<2;j++)D('#e23d5b',x+25+i*6+j*3,y+29+j*2,1);F('#4a4a72',x+1,y+38,110,9);wins('#ffe9a8',x+4,y+39,106,7,10,8,8,7);F(K,x+24,y+34,2,13);F(K,x+86,y+34,2,13)}],
 ['EUREKA TOWER',36,66,3,6,'The gold top is real gold.',(x,y)=>{F(K,x+4,y-18,40,114);F('#4a78c0',x+5,y-17,38,112);F('#ffcf3f',x+5,y-17,38,22);F('#e0a92a',x+30,y-17,13,22);F('#3a5fa3',x+30,y+5,13,90);wins('#a9cdf0',x+8,y+10,20,78,6,6,4,3);wins('#7fa6da',x+32,y+10,10,78,5,6,3,3);F('#e23d5b',x+24,y-10,3,30);wins('#b98a1a',x+8,y-13,20,14,6,5,4,1)}],
 ['HAMER HALL',47,68,5,3,'A big round room for music.',(x,y)=>{F(K,x+2,y+12,74,36);F('#d6b98a',x+3,y+13,72,34);F('#ecd3a6',x+3,y+13,20,34);F(K,x+2,y+10,74,4);F('#f3e2bd',x+4,y+11,70,2);wins('#8a6a55',x+7,y+18,66,16,7,18,3,14);F('#5a3550',x+4,y+38,70,9);wins('#ffe27a',x+7,y+40,64,5,8,6,6,5)}],
 ['ARTS CENTRE SPIRE',47,73,5,5,'A ballerina skirt made of steel.',(x,y)=>{F(K,x+4,y+60,72,18);F('#cbb98f',x+5,y+61,70,16);wins('#6d5878',x+9,y+65,64,9,9,10,6,8);for(let j=0;j<84;j++){const w=j<50?1+j*.14:8+((j-50)**1.55)*.13;for(const s of[-1,1])F('#fffaf0',x+40+s*w-(s<0?1:0),y-20+j,2,1);if(j%7===0)F('#cfd8ea',x+40-w,y-20+j,w*2,1);if(j>50)for(let q=1;q<4;q++)F('#cfd8ea',x+40-w+w*2*q/4,y-20+j,1,1)}F('#e23d5b',x+39,y-24,2,5)}],
@@ -248,7 +278,7 @@ const paint=()=>{const old=g;g=world.getContext('2d');
  const strip=(x,y,w,hh=3)=>{let i=x;while(i<x+w){if(B[y][i]||B[y+hh-1][i]||G[y][i]===2||G[y][i]===3){i++;continue}let r=0;while(i+r<x+w&&!B[y][i+r]&&!B[y+hh-1][i+r]&&G[y][i+r]!==2)r++;const q=r<4?r:r===4?2:2+rnd(2);bld(i,y,q,hh);block(i,y,q,hh);i+=q}};
  for(let i=0;i<8;i++){const x=X0+9*i+2;for(let k=0;k<4;k++){const y=Y0+9*k;strip(x,y+2,7);strip(x,y+6,7)}
   if(i<7&&i!==1)strip(x,17,7);if(i<6&&i!==1)strip(x,12,7,i>1&&i<5?3:4);if(i<6){if(i!==2&&i!==3)strip(x,7,7);strip(x,i===2?0:3,7,i===2?2:3);if(i!==2)strip(x,0,7,2)}}
- strip(63,12,8,4);strip(1,22,5);strip(1,27,5);strip(1,32,5);strip(1,47,5);strip(1,52,5);strip(18,70,16);strip(41,71,5);strip(18,75,16);strip(1,75,15);strip(41,76,5);strip(18,80,16);strip(1,80,15);strip(41,81,5);
+ strip(63,12,8,4);strip(1,22,5);strip(1,32,5);strip(1,47,5);strip(1,52,5);strip(18,70,16);strip(41,71,5);strip(18,75,16);strip(1,75,15);strip(41,76,5);strip(18,80,16);strip(1,80,15);strip(41,81,5);
  for(const l of LM)l[6](l[1]*16,l[2]*16);
  /* laneway colour */
  for(let j=0;j<3;j++){const y=(53+j)*16,x=58*16;for(let i=0;i<7;i++){F(['#ff5d8f','#ffcf3f','#3fd0d8','#9be15d','#b06bff'][(i+j*2)%5],x+(i%2?13:0),y+i*2+1,3,3)}}
@@ -270,11 +300,11 @@ const shimmer=(cx,cy)=>{const f=calm?0:T/50|0;for(let y=cy/16|0;y<cy/16+9;y++)fo
 
 /* state */
 const ST=(()=>{const[a,b]=toTile(HUNT.start.lat,HUNT.start.lon);return[Math.round(a),74]})();
-const FRESH=()=>({x:ST[0],y:ST[1],d:'down',n:0,open:0,met:0,won:0,gps:0});
-let S=FRESH();const KEY='player-two-melb-v1';
+const FRESH=()=>({x:ST[0],y:ST[1],d:'down',n:0,near:0,open:0,met:0,won:0,gps:0});
+let S=FRESH();const KEY='chichi-bd-v2';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 window.claude?.hot?.snapshot(()=>S);
-const stop=()=>HUNT.stops[S.n],WORD=HUNT.stops.map(s=>s.letter).join('');
+const stop=()=>HUNT.stops[S.n],GIFTS=HUNT.stops.filter(s=>s.code),CODES=GIFTS.map(s=>s.code).join('');
 const live=document.getElementById('live');
 
 /* phone location */
@@ -287,8 +317,12 @@ const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.gps){startGPS()}});
 const where=()=>S.gps?fix&&[fix.lat,fix.lon,fix.acc]:[...toGeo(S.x+.5,S.y+.5),0];
 const away=()=>{const p=where(),s=stop();return p&&s?metres(p[0],p[1],s.lat,s.lon):1e9};
-const heat=()=>{const d=away();return S.open?4:d<120?3:d<280?2:d<600?1:0};
-const check=()=>{if(S.open||!stop()||!S.met)return;const p=where();if(!p||S.gps&&p[2]>150)return;if(away()<=(HUNT.radius+Math.min(30,p[2]))){S.open=1;save();try{navigator.vibrate?.([120,60,120])}catch{}tune([523,784,1047]);run(async()=>{await say(["You're here!","The lock is open. Press A when you're ready."])})}};
+const spotR=()=>S.gps?HUNT.spot:Math.max(HUNT.spot,40);
+const heat=()=>{const d=away();return S.near?4:d<250?3:d<500?2:d<1000?1:0};
+const buzz=()=>{try{navigator.vibrate?.([120,60,120])}catch{}tune([523,784,1047])};
+const check=()=>{if(!stop()||!S.met||S.open)return;const p=where();if(!p||S.gps&&p[2]>150)return;const d=away();
+ if(!S.near&&d<=HUNT.near+Math.min(30,p[2])){S.near=1;save();buzz();run(()=>say(["You're close!",stop().near]))}
+ else if(S.near&&d<=spotR()){S.open=1;save();buzz();run(()=>say(stop().final?["This is the spot!","Press A to enter your codes."]:["This is the spot!","Press A when you're ready."]))}};
 
 /* where am I, in words */
 const place=()=>{const l=LANES.find(([,x,y,h])=>S.x===x&&S.y>=y&&S.y<y+h);if(l)return l[0];if(G[S.y][S.x]===5||S.y>61&&(S.x===52||S.x===53))return S.x>50?(S.y<68?'PRINCES BRIDGE':'ST KILDA RD'):S.x===34?'SANDRIDGE BR.':NS[(S.x-X0)/9|0];
@@ -306,9 +340,9 @@ const choose=(q,o)=>open(done=>{let i=0;live.textContent=q+' '+o.join(', ');cons
 const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const type=(q,max)=>open(done=>{let v='',i=0;const L=wrap(q,19);live.textContent=q+' Type it on your keyboard, then press Enter.';
  const put=c=>{if(v.length<max){v+=c;beep(700)}},del=()=>{v=v.slice(0,-1);beep(300)},act=()=>i<36?put(CH[i]):i<40?del():v?done(v):beep(200);
- return{text:1,draw(){R('#33204d',0,0,160,144);L.forEach((l,j)=>txt(l,4,6+j*11,'#ffd7de'));const w=Math.min(14,150/max|0),x0=80-w*max/2;for(let j=0;j<max;j++){R(j===v.length&&T%30<18?'#ffcf3f':'#ff6f86',x0+j*w+1,44,w-2,2);if(v[j])txt(v[j],x0+j*w+w/2-4,34,'#fff')}
-  for(let j=0;j<36;j++){const x=8+j%9*16,y=54+(j/9|0)*17;if(j===i)R('#ffcf3f',x,y,16,15);txt(CH[j],x+4,y+4,j===i?INK:'#fff')}
-  const e=i>35,d=i<40;R(e&&d?'#ffcf3f':'#5a4480',8,125,64,15);txt('DELETE',16,129,e&&d?INK:'#fff');R(e&&!d?'#ffcf3f':'#5a4480',88,125,64,15);txt('DONE',104,129,e&&!d?INK:'#fff')},
+ return{text:1,draw(){R('#33204d',0,0,160,144);L.slice(0,3).forEach((l,j)=>txt(l,4,4+j*10,'#ffd7de'));const w=Math.min(14,150/max|0),x0=80-w*max/2;for(let j=0;j<max;j++){R(j===v.length&&T%30<18?'#ffcf3f':'#ff6f86',x0+j*w+1,49,w-2,2);if(v[j])txt(v[j],x0+j*w+w/2-4,39,'#fff')}
+  for(let j=0;j<36;j++){const x=8+j%9*16,y=56+(j/9|0)*16;if(j===i)R('#ffcf3f',x,y,16,15);txt(CH[j],x+4,y+4,j===i?INK:'#fff')}
+  const e=i>35,d=i<40;R(e&&d?'#ffcf3f':'#5a4480',8,123,64,15);txt('DELETE',16,127,e&&d?INK:'#fff');R(e&&!d?'#ffcf3f':'#5a4480',88,123,64,15);txt('DONE',104,127,e&&!d?INK:'#fff')},
  key(k){const c=i%9,b=i>35;if(k==='a')return act();if(k==='b')return v?del():done(null);if(k==='left')i=b?36:i-c+(c+8)%9;if(k==='right')i=b?41:i-c+(c+1)%9;if(k==='up')i=b?(i<40?29:33):i<9?(c<5?36:41):i-9;if(k==='down')i=b?(i<40?2:6):i>26?(c<5?36:41):i+9;beep(520,.03)},
  char(c){c=c.toUpperCase();if(CH.includes(c))put(c)},enter(){v?done(v):beep(200)},back:del,
  tap(x,y){if(y>122){i=x<80?36:41;act()}else if(y>=52){const c=(x-8)/16|0,r=(y-54)/17|0;if(c>=0&&c<9&&r>=0&&r<4){i=r*9+c;act()}}}}});
@@ -322,19 +356,32 @@ const dance=n=>open(done=>{const Q=['up','right','down','left'],seq=Array.from({
  tap(x,y){const dx=x-80,dy=y-78;this.key(Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up')}}});
 
 
-const lastClue=()=>say(stop()?stop().clue:S.won?HUNT.win:HUNT.done);
-const task=async()=>{const s=stop(),t=s.task;
+const lastClue=()=>say(!stop()?HUNT.prize:S.near?stop().near:stop().go);
+/* gift silhouettes, drawn on a 16 x 16 grid */
+const SIL={
+ box:c=>{R(c,2,6,12,3);R(c,3,9,10,6);D(c,6,4,2);D(c,10,4,2);R(c,7,5,2,2)},
+ bag:c=>{R(c,5,2,6,1);R(c,4,3,1,4);R(c,11,3,1,4);R(c,2,6,12,8);R(c,3,14,10,1)},
+ bear:c=>{D(c,8,11,4);D(c,8,5,4);D(c,4,2,2);D(c,12,2,2);D(c,3,10,2);D(c,13,10,2);D(c,5,14,2);D(c,11,14,2)},
+ flower:c=>{D(c,5,4,2);D(c,10,3,2);D(c,12,7,2);D(c,7,7,2);D(c,3,8,2);for(let j=0;j<7;j++)R(c,4+j*.5,9+j,8-j,1)},
+ perfume:c=>{R(c,7,1,2,2);R(c,6,3,4,2);R(c,3,5,10,10);R(c,4,15,8,1);R(c,2,6,12,8)},
+ heart:c=>{D(c,5,6,3);D(c,11,6,3);for(let j=0;j<7;j++)R(c,2+j,8+j,12-j*2,1)},
+ ring:c=>{for(let a=0;a<40;a++){const q=a/40*6.283;R(c,8+Math.cos(q)*5,10+Math.sin(q)*4.5,2,2)}R(c,6,1,4,2);R(c,5,3,6,1);R(c,6,4,4,1);R(c,7,5,2,1)}};
+const sil=(s,x,y,k,c,glow)=>{const f=SIL[s]||SIL.box;g.save();g.translate(x,y);g.scale(k,k);if(glow)for(const[a,b]of[[-.5,0],[.5,0],[0,-.5],[0,.5]]){g.save();g.translate(a,b);f(glow);g.restore()}f(c);g.restore()};
+const giftScreen=s=>open(done=>{const t0=T;return{draw(){R(INK,0,0,160,144);for(let i=0;i<14;i++){const q=i/14*6.283+(calm?0:T/90);R('#5a4480',80+Math.cos(q)*52,58+Math.sin(q)*36,3,3)}mid('YOU UNLOCKED',6,'#ffcf3f');mid('A BIRTHDAY GIFT!',18,'#fffaf0');sil(s.gift?.shape,48,28,4,'#1a1030','#ffcf3f');if(T%40<20){R('#fff',44,34,2,2);R('#fff',114,70,2,2)}box(0,104,160,40);txt('YOUR CODE:',8,113,INK);g.save();g.translate(96,110);g.scale(2,2);txt(s.code,0,0,RED);g.restore();txt('Keep it safe!',8,128,INK)},key(k){if(T-t0>30&&(k==='a'||k==='b'))done()}}});
+const prizeScreen=()=>open(done=>({draw(){R('#ffcf3f',0,0,160,144);R(K,20,14,120,86);R('#f6e3b4',22,16,116,82);for(let i=0;i<9;i++)R('#d9bf86',26+i*13,20+i*7%60,8,1);for(let j=0;j<8;j++)R(RED,30+j*10,80-j*6-(j%2)*4,5,2);R(RED,112,26,3,14);R(RED,106,31,14,3);R(K,106,26,1,1);mid('A TREASURE MAP!',108,INK);mid('Press A',126,INK)},key(k){if(k==='a')done()}}));
+const task=async()=>{const s=stop();
+ if(s.final){const v=await type(HUNT.finalAsk,CODES.length);if(v===null)return;if(norm(v)!==norm(CODES)){tune(BAD);return say("Not quite. Check your codes in your bag and try again!")}S.won=1;S.n++;S.open=0;S.near=0;save();tune([523,659,784,1047,1319]);await party();await prizeScreen();await say(HUNT.prize);return}
+ const t=s.task;
  if(t.ask){const v=await type(t.ask,norm(t.answer).length);if(v===null)return;if(norm(v)!==norm(t.answer)){tune(BAD);return say("That's not it. Look around you and try again!")}}
  if(t.quiz)for(const q of t.quiz)while(true){const v=await choose(q.q,q.o);if(v===q.a){tune([659,784]);break}tune(BAD);await say("Hmm, that's not how I remember it!")}
  if(t.dance){await say("DANCE MACHINE! Watch the arrows, then copy them.");for(const n of t.dance){const v=await dance(n);if(v===null)return;if(!v){tune(BAD);return say("So close! Press A to have another go.")}tune([659,784])}}
- const n=S.n;S.n++;S.open=0;save();tune(WIN);
- await open(done=>{const t0=T;return{draw(){R(INK,30,28,100,60);R('#ffcf3f',33,31,94,54);g.save();g.translate(80,60);g.scale(4,4);txt(s.letter,-4,-4,INK);g.restore();box(0,96,160,48);txt('You got a letter!',8,104,INK);txt(S.n+' of '+HUNT.stops.length+' found',8,120,INK)},key(k){if(T-t0>20&&(k==='a'||k==='b'))done()}}});
- if(stop()){await say('Next clue...');await say(stop().clue)}else await say(HUNT.done)};
-const intro=async()=>{await say(HUNT.intro);await say(['Your first clue:',stop().clue]);S.met=1;save()};
-
-const enter=async()=>{const v=await type('Password?',WORD.length);if(v===null)return;if(norm(v)===WORD){S.won=1;save();tune([523,659,784,1047,1319]);await party();await say(HUNT.win)}else{tune(BAD);await say('Not quite. Check your letters!')}};
-const showBag=async()=>{const N=HUNT.stops.length,full=!stop(),o=[['READ THE CLUE',lastClue],[full?'ENTER PASSWORD':'PASSWORD (LOCKED)',full?enter:()=>say('You need all '+N+' letters first.')]];if(HUNT.practice)o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['START OVER',async()=>{if(await choose('Start over? Your letters will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps};save();await title();await intro()}}]);
- const v=await open(done=>{let i=0;const y0=70;return{draw(){R('#ffcf3f',0,0,160,144);mid('BAG',8,INK);const w=28,x0=80-N*w/2;for(let j=0;j<N;j++){R(INK,x0+j*w+1,26,26,28);R(j<S.n?'#ff6f86':'#5a4480',x0+j*w+3,28,22,24);if(j<S.n){g.save();g.translate(x0+j*w+6,32);g.scale(2,2);txt(HUNT.stops[j].letter,0,0,'#fff');g.restore()}}o.forEach(([s],j)=>{if(i===j)R(INK,4,y0-3+j*17,152,14);txt(s,10,y0+j*17,i===j?'#fff':INK)})},key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?o.length-1:1))%o.length;live.textContent=o[i][0];beep(520)}if(k==='b'||k==='bag')done(-1);if(k==='a')done(i)},tap(x,y){const j=(y-y0+3)/17|0;if(y>y0-3&&o[j])done(j)}}});if(v>=0)await o[v][1]()};
+ S.n++;S.open=0;S.near=0;save();tune(WIN);await giftScreen(s);
+ await say(['Next clue...',stop().go])};
+const intro=async()=>{await say(HUNT.intro);await say(['Your first clue:',stop().go]);S.met=1;save()};
+const gpsScreen=()=>open(done=>({draw(){R(INK,0,0,160,144);mid('MY GPS',6,'#ffcf3f');const p=S.gps&&fix;if(!p){mid(S.gps?(geoErr?'NO SIGNAL':'FINDING YOU...'):'TURN ON LOCATION',60,'#fff');return}
+ [['LAT',p.lat.toFixed(6)],['LON',p.lon.toFixed(6)],['ACCURACY',Math.round(p.acc)+' M']].forEach(([a,b],i)=>{txt(a,8,26+i*24,'#ff9aa9');txt(b,8,36+i*24,'#fff')});if(stop()){txt('TO '+stop().name.slice(0,15),8,100,'#ff9aa9');txt(Math.round(away())+' M',8,110,'#fff')}mid('Write it down!',130,'#ffcf3f')},key(k){if(k==='a'||k==='b'||k==='bag')done()}}));
+const showBag=async()=>{const N=GIFTS.length,o=[['READ THE CLUE',lastClue]];if(HUNT.practice){o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['SHOW MY GPS',gpsScreen])}o.push(['START OVER',async()=>{if(await choose('Start over? Your gifts and codes will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps};save();await title();await intro()}}]);
+ const v=await open(done=>{let i=0;const y0=78;return{draw(){R('#ffcf3f',0,0,160,144);mid('BAG',6,INK);const w=36,x0=80-N*w/2;GIFTS.forEach((s,j)=>{const got=HUNT.stops.indexOf(s)<S.n,x=x0+j*w;R(INK,x+2,20,32,32);R(got?'#ff6f86':'#5a4480',x+4,22,28,28);if(got)sil(s.gift?.shape,x+6,24,1.5,'#1a1030');else txt('?',x+14,32,'#8b78b5');txt(got?s.code:'--',x+18-(got?s.code:'--').length*4,57,INK)});o.forEach(([s],j)=>{if(i===j)R(INK,4,y0-3+j*15,152,13);txt(s,10,y0+j*15,i===j?'#fff':INK)})},key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?o.length-1:1))%o.length;live.textContent=o[i][0];beep(520)}if(k==='b'||k==='bag')done(-1);if(k==='a')done(i)}}});if(v>=0)await o[v][1]()};
 
 /* the big map: two pixels a tile, with every landmark */
 const mini=document.createElement('canvas');mini.width=W*2;mini.height=H*2;
@@ -342,7 +389,7 @@ const mini=document.createElement('canvas');mini.width=W*2;mini.height=H*2;
 const showMap=()=>open(done=>{const pts=[[ '',S.x,S.y ],...LM.map(l=>[l[0],l[1]+l[3]/2,l[2]+l[4]/2,l[5]])];let i=0;const mx=(v,a,b)=>Math.max(a,Math.min(b,v));let cx=S.x*2,cy=S.y*2;
  return{draw(){const p=pts[i];cx+=(p[1]*2-cx)*.2;cy+=(p[2]*2-cy)*.2;const ox=Math.round(mx(cx-80,0,W*2-160)),oy=Math.round(mx(cy-56,0,H*2-112));R(INK,0,0,160,144);g.save();g.beginPath();g.rect(0,16,160,112);g.clip();g.translate(-ox,16-oy);g.drawImage(mini,0,0);
   for(const[n,x,y]of pts.slice(1)){R(K,x*2-3,y*2-3,6,6);R('#ffcf3f',x*2-2,y*2-2,4,4)}
-  HUNT.stops.slice(0,S.n).forEach(s=>{const[x,y]=toTile(s.lat,s.lon);R(K,x*2-6,y*2-6,12,12);R('#ff6f86',x*2-5,y*2-5,10,10);txt(s.letter,(x*2|0)-3,(y*2|0)-3,'#fff')});
+  HUNT.stops.slice(0,S.n).forEach((s,j)=>{const[x,y]=toTile(s.lat,s.lon);R(K,x*2-6,y*2-6,12,12);R('#ff6f86',x*2-5,y*2-5,10,10);txt(String(j+1),(x*2|0)-3,(y*2|0)-3,'#fff')});
   if(T%30<22){R(K,S.x*2-4,S.y*2-4,9,9);R('#fff',S.x*2-3,S.y*2-3,7,7);R(RED,S.x*2-2,S.y*2-2,5,5)}
   if(i){const x=p[1]*2|0,y=p[2]*2|0;for(const[a,b]of[[-7,-7],[4,-7],[-7,4],[4,4]]){R(RED,x+a,y+(b<0?b:b+2),3,1);R(RED,x+(a<0?a:a+2),y+b,1,3)}}
   g.restore();mid('MELBOURNE',4,'#ffcf3f');mid(i?p[0]:'YOU ARE HERE',132,'#fff')},
@@ -362,7 +409,7 @@ const party=()=>open(done=>{const t0=T;return{draw(){R('#1f1438',0,0,160,144);fo
 /* walking */
 const V={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},held=[];
 const step=d=>{if(S.gps)return;S.d=d;const x=S.x+V[d][0],y=S.y+V[d][1];if(free1(x,y))walk={x,y,dx:V[d][0],dy:V[d][1],t:0}};
-const interact=()=>run(async()=>{if(!S.met)return intro();if(S.open)return task();const l=facing();if(l)return say(l[0]+'. '+l[5]);if(S.gps&&geoErr)return geoHelp();await lastClue()});
+const interact=()=>run(async()=>{if(!S.met)return intro();if(S.open)return task();if(S.near){await say(stop().near);if(HUNT.imHere&&S.gps&&(!fix||fix.acc>HUNT.spot)&&await choose('GPS is weak here. Are you at the spot?',['KEEP LOOKING',"I'M HERE NOW"])===1){S.open=1;save();return task()}return}const l=facing();if(l)return say(l[0]+'. '+l[5]);if(S.gps&&geoErr)return geoHelp();await lastClue()});
 const geoHelp=()=>say(geoErr==='denied'?"I can't see where you are. Allow location for this site in your browser settings, then reload.":geoErr==='no'?"This browser can't share its location.":"Still looking for your signal. Step into the open for a moment.");
 const run=async f=>{busy=true;try{await f()}finally{busy=false}};
 const press=k=>{if(ui)return ui.key(k);if(busy)return;if(k==='a'&&!walk)interact();if(k==='b'){pan=[0,0]}if(k==='map')run(showMap);if(k==='bag')run(showBag)};
@@ -378,7 +425,7 @@ const frame=()=>{T++;let st=0,px,py;
  spr(S.d==='up'?up:S.d==='down'?down:side,HER,Math.round(px-cx),Math.round(py-cy)-2-(st?1:0),S.d==='left',st);
  const inter=S.open&&!ui;if(inter&&T%40<28){R(K,Math.round(px-cx)-1,Math.round(py-cy)-16,18,12);R('#ffcf3f',Math.round(px-cx),Math.round(py-cy)-15,16,10);txt('A',Math.round(px-cx)+4,Math.round(py-cy)-14,INK)}
  g.restore();
- R(INK,0,0,160,16);txt(place().slice(0,14),4,4,'#fffaf0');if(S.met&&stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt(S.won?'WON':'BAG!',126,4,'#ffcf3f');
+ R(INK,0,0,160,16);txt(place().slice(0,14),4,4,'#fffaf0');if(S.met&&stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt('WON',136,4,'#ffcf3f');
  if(S.gps&&!ui){const m=geoErr==='denied'?'LOCATION IS OFF':geoErr?'NO SIGNAL YET':!fix?'FINDING YOU...':!fix.in?Math.round(fix.far/1000)+' KM FROM CITY':'';if(m){R(INK,0,132,160,12);mid(m,134,'#ffcf3f')}}
  if(T%20===0&&!ui&&!busy)check();
  ui?.draw()};
@@ -387,7 +434,7 @@ const frame=()=>{T++;let st=0,px,py;
 const KM={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',z:'a',' ':'a',Enter:'a',x:'b',Escape:'b',Backspace:'b',m:'map',i:'bag'};
 const hold=k=>{if(!V[k])return press(k);if(!held.includes(k))held.push(k);if(ui)ui.key(k);else if(!busy&&!walk)step(k)},free=k=>{const i=held.indexOf(k);if(i>=0)held.splice(i,1)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const btn=e.target.closest?.('button');if(btn&&(e.key==='Enter'||e.key===' '))return;
- if(ui?.text&&(e.key.length===1&&/[a-z0-9]/i.test(e.key)||e.key==='Enter'||e.key==='Backspace')){e.preventDefault();return e.key==='Enter'?e.repeat||ui.enter():e.key==='Backspace'?ui.back():ui.char(e.key)}
+ if(ui?.text&&e.key===' '){e.preventDefault();return}if(ui?.text&&(e.key.length===1&&/[a-z0-9]/i.test(e.key)||e.key==='Enter'||e.key==='Backspace')){e.preventDefault();return e.key==='Enter'?e.repeat||ui.enter():e.key==='Backspace'?ui.back():ui.char(e.key)}
  const k=KM[e.key.length===1?e.key.toLowerCase():e.key];if(k){e.preventDefault();if(!e.repeat||ui&&V[k])hold(k)}});
 addEventListener('keyup',e=>free(KM[e.key.length===1?e.key.toLowerCase():e.key]));
 addEventListener('blur',()=>held.length=0);
