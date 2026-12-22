@@ -77,8 +77,9 @@ const HUNT={
    gift:{shape:"box"},code:"12"},                                                       // SAMPLE code
   {name:"KAROMI CAFE",lat:-37.8097568,lon:144.9627921,     // downstairs in Aurora, 224 La Trobe St. SAMPLE spot
    nearR:40,               // it's right across the road from the clock, so the near clue waits until she's closer
+   inside:"karomi",        // she goes downstairs and walks to the counter
    go:"Your best friend works here. Head out to La Trobe Street and look up at the tall Aurora tower.",
-   near:"Go downstairs in the Aurora building and find the cafe. Go and say hi!",
+   near:"Press A to go downstairs in the Aurora building. Find the cafe and say hi!",
    task:{ask:"Ask your best friend for the secret word.",answer:"BESTIE"},              // SAMPLE
    gift:{shape:"bag"},code:"07"},
   {name:"QV",lat:-37.81069,lon:144.96571,                  // SAMPLE spot: record the real one under the canopy
@@ -359,7 +360,8 @@ const dance=n=>open(done=>{const Q=['up','right','down','left'],seq=Array.from({
 
 
 /* indoor maps: she walks with the D-pad, since GPS can't see inside */
-const INSIDE={melbcentral:{name:'MELB CENTRAL',spot:[7,3],start:[4,6],look:['You are under the clock!','Look closely. Walk around it if you need to.'],
+const FRIEND={k:'#2b1a3d',h:'#1d1d2b',s:'#f2c8a0',r:'#3f8f5b',w:'#fffaf0',b:'#4a4360'};
+const INSIDE={melbcentral:{name:'MELB CENTRAL',title:'UNDER THE CLOCK',scene:()=>clockScene(),goal:'Walk to the clock.',spot:[7,3],start:[4,6],look:['You are under the clock!','Look closely. Walk around it if you need to.'],
  m:['SSSSSSSSSS','S........S','S...TT.K.S','S...TT...S','S........S','SEE.....bS','SEE.....bS','SSSS..SSSS'],
  draw(){const fl='#efe6d6';R(fl,0,16,160,128);for(let y=0;y<8;y++)for(let x=0;x<10;x++){const X=x*16,Y=16+y*16;if((x+y)%2)R('#e4d8c3',X,Y,16,16)}
   for(let i=0;i<16;i++){const q=i/16*6.283;for(let r=20;r<90;r+=3)R('#f9f3e6',80+Math.cos(q)*r,64+Math.sin(q)*r*.8,2,1)}
@@ -371,7 +373,21 @@ const INSIDE={melbcentral:{name:'MELB CENTRAL',spot:[7,3],start:[4,6],look:['You
   for(let j=0;j<2;j++){R(K,16,96+j*16-16+16,32,16);}R(K,16,96,32,32);for(let i=0;i<8;i++){R('#b9b4cc',18,98+i*4,13,3);R('#9c96b5',33,98+i*4,13,3)}
   R(K,128,96,16,32);R('#c98a5a',129,97,14,30);R('#e8b07a',130,98,4,28);
   D('#00000022',80,88,20);D(K,80,64,17);D('#a54a3a',80,64,16);for(let j=-14;j<15;j+=4)R('#8c3a35',66,64+j,28,1);D('#7a2f2a',80,64,8);D('#5a2420',80,64,5);
-  R('#c9a24a',119,18,1,22);D(K,120,47,9);D('#ffcf3f',120,47,8);D('#fffaf0',120,47,6);R(K,120,42,1,5);R(K,120,47,4,1);R('#e0a92a',118,37,5,2);R('#ff6f86',108,40,3,2);R('#9be15d',130,42,3,2)}}};
+  R('#c9a24a',119,18,1,22);D(K,120,47,9);D('#ffcf3f',120,47,8);D('#fffaf0',120,47,6);R(K,120,42,1,5);R(K,120,47,4,1);R('#e0a92a',118,37,5,2);R('#ff6f86',108,40,3,2);R('#9be15d',130,42,3,2)}},
+ karomi:{name:'DOWNSTAIRS',title:'KAROMI CAFE',goal:'Find the cafe counter.',spot:[3,2],start:[4,6],look:['There she is!','Your best friend is behind the counter.'],scene:()=>cafeScene(),
+ m:['SSSSSSSSSS','SCCCCCC..S','S........S','S.tt..tt.S','S........S','S.tt..tt.S','S........S','SSSS..SSSS'],
+ draw(){R('#e9d6b8',0,16,160,128);for(let y=1;y<8;y++)for(let x=0;x<10;x++)if((x+y)%2)R('#dcc5a2',x*16,16+y*16,16,16);
+  R(K,0,16,160,16);R('#7a4a2c',1,17,158,14);for(let i=0;i<9;i++){R('#5a3420',4+i*17,22,14,1);for(let j=0;j<3;j++)R(['#e23d5b','#ffcf3f','#3f8f5b','#fffaf0'][(i+j)%4],5+i*17+j*4,18,3,4)}
+  spr(down,FRIEND,40,14);R(K,16,32,96,16);R('#c98a5a',17,33,94,8);R('#a86a3e',17,41,94,6);R('#b9b4cc',22,24,14,9);R(K,25,27,8,4);R('#fffaf0',60,30,4,3);R('#fffaf0',70,30,4,3);for(let i=0;i<3;i++)D('#f2b93b',90+i*7,30,2);
+  for(let y=1;y<7;y++){R(K,0,16+y*16,16,16);R('#f3e2c4',1,17+y*16,15,15);R(K,144,16+y*16,16,16);R('#f3e2c4',144,17+y*16,15,15);if(y%2){R('#3f8f5b',3,20+y*16,10,8);R('#3f8f5b',147,20+y*16,10,8)}}
+  for(const[a,b]of[[2,3],[6,3],[2,5],[6,5]]){D(K,a*16+16,16+b*16+8,10);D('#fffaf0',a*16+16,16+b*16+7,9);D('#b5523f',a*16+12,16+b*16+6,2);R('#7a4a2c',a*16+18,16+b*16+5,3,3)}
+  for(let x=0;x<10;x++)if(x<4||x>5){R(K,x*16,128,16,16);R('#8a7fa0',x*16+1,129,14,14)}for(let i=0;i<4;i++)R(i%2?'#b9b4cc':'#d9d4e8',64,129+i*4,32,3)}}};
+const cafeScene=()=>{R('#f3e2c4',0,16,160,128);R('#7a4a2c',0,16,160,40);for(let i=0;i<6;i++)for(let j=0;j<4;j++)R(['#e23d5b','#ffcf3f','#3f8f5b','#fffaf0','#8fa6c8'][(i*3+j)%5],8+i*25+j*5,22,4,9);R('#5a3420',0,33,160,2);for(let i=0;i<6;i++)for(let j=0;j<4;j++)R(['#fffaf0','#c98a5a','#3f8f5b'][(i+j)%3],8+i*25+j*5,38,4,8);R('#5a3420',0,47,160,2);
+ R(K,48,50,64,14);R('#3f8f5b',49,51,62,12);txt('KAROMI',56,53,'#fffaf0');
+ g.save();g.translate(56,66);g.scale(3,3);spr(down,FRIEND,0,0);g.restore();
+ R(K,0,104,160,40);R('#c98a5a',0,105,160,16);R('#a86a3e',0,121,160,23);R(K,10,84,30,22);R('#b9b4cc',11,85,28,20);R(K,16,92,6,6);R(K,28,92,6,6);R('#e23d5b',18,88,14,2);
+ for(const x of[112,126]){R(K,x,96,11,10);R('#fffaf0',x+1,97,9,8);R('#7a4a2c',x+2,98,7,2);R(K,x+10,99,3,4)}D('#f2b93b',146,100,4);D('#e8a92a',146,100,2)};
+
 const clockScene=()=>{R('#cfe6ee',0,16,160,128);for(let i=0;i<9;i++){const x=i*20-10;for(let j=0;j<20;j++)R('#b4d6e2',x+j*.9,16+j*6,1,6);R('#e6f4f7',x+4,18,8,1)}
  R(K,58,16,44,128);R('#a54a3a',59,16,42,128);for(let j=0;j<128;j+=6)R('#8c3a35',59,16+j,42,1);for(let j=0;j<128;j+=12)for(let i=0;i<42;i+=10)R('#8c3a35',59+i+(j%24?5:0),16+j,1,6);R('#5a2420',74,26,12,16);D('#5a2420',80,26,6);
  R('#c9a24a',79,16,2,24);for(let j=0;j<5;j++)R('#e0b85a',78,18+j*5,4,2);
@@ -381,8 +397,8 @@ const clockScene=()=>{R('#cfe6ee',0,16,160,128);for(let i=0;i<9;i++){const x=i*2
  const d=new Date(),h=(d.getHours()%12+d.getMinutes()/60)/12*6.283-1.571,m=d.getMinutes()/60*6.283-1.571;for(let r=0;r<13;r++)R(K,cx+Math.cos(h)*r,cy+Math.sin(h)*r,2,2);for(let r=0;r<20;r++)R(RED,cx+Math.cos(m)*r,cy+Math.sin(m)*r,1,1);D(K,cx,cy,2);
  R('#fff',cx-18,cy-20,6,2);R('#fff',cx-20,cy-17,2,4);
  R(K,0,130,160,14);R('#8a7fa0',0,131,160,13);for(let i=0;i<160;i+=10)R('#6d6a8c',i,131,2,13)};
-const indoor=id=>open(done=>{const I=INSIDE[id];let x=I.start[0],y=I.start[1],d='up',mv=null;live.textContent=I.name+'. Walk to the clock. B to go back outside.';
- const solid=(a,b)=>{const t=I.m[b]?.[a];return!t||'STKEb'.includes(t)};
+const indoor=id=>open(done=>{const I=INSIDE[id];let x=I.start[0],y=I.start[1],d='up',mv=null;live.textContent=I.name+'. '+I.goal+' B to go back outside.';
+ const solid=(a,b)=>{const t=I.m[b]?.[a];return!t||t!=='.'};
  const go=k=>{if(mv||!V[k])return;const[dx,dy]=V[k];d=k;if(I.m[y+dy]?.[x+dx]==='.'&&y+dy===7)return done(null);if(!solid(x+dx,y+dy))mv={dx,dy,t:0}};
  return{draw(){I.draw();if(!mv&&held.length)go(held.at(-1));
   let px=x*16,py=y*16,st=0;if(mv){mv.t+=.14;const k=Math.min(1,mv.t);px+=mv.dx*16*k;py+=mv.dy*16*k;st=k<.6?((x+y)%2?1:-1):0;if(k===1){x+=mv.dx;y+=mv.dy;mv=null;if(x===I.spot[0]&&y===I.spot[1]){tune([523,784,1047]);return done('spot')}}}
@@ -460,7 +476,7 @@ const frame=()=>{T++;let st=0,px,py;
  spr(S.d==='up'?up:S.d==='down'?down:side,HER,Math.round(px-cx),Math.round(py-cy)-2-(st?1:0),S.d==='left',st);
  const inter=(S.open&&!stop()?.inside||S.near&&!S.open&&stop()?.inside)&&!ui;if(inter&&T%40<28){R(K,Math.round(px-cx)-1,Math.round(py-cy)-16,18,12);R('#ffcf3f',Math.round(px-cx),Math.round(py-cy)-15,16,10);txt('A',Math.round(px-cx)+4,Math.round(py-cy)-14,INK)}
  g.restore();
- if(S.open&&stop()?.inside==='melbcentral'){clockScene();R(INK,0,0,160,16);txt('UNDER THE CLOCK',4,4,'#fffaf0');if(!ui&&!busy&&T%50<34){R(K,40,116,80,13);mid('PRESS A',119,'#fffaf0')}if(T%20===0&&!ui&&!busy)check();ui?.draw();return}
+ const IN=S.open&&INSIDE[stop()?.inside];if(IN?.scene){IN.scene();R(INK,0,0,160,16);txt(IN.title,4,4,'#fffaf0');if(!ui&&!busy&&T%50<34){R(K,40,116,80,13);mid('PRESS A',119,'#fffaf0')}if(T%20===0&&!ui&&!busy)check();ui?.draw();return}
  R(INK,0,0,160,16);txt(place().slice(0,14),4,4,'#fffaf0');if(S.met&&stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt('WON',136,4,'#ffcf3f');
  if(S.gps&&!ui){const m=geoErr==='denied'?'LOCATION IS OFF':geoErr?'NO SIGNAL YET':!fix?'FINDING YOU...':!fix.in?Math.round(fix.far/1000)+' KM FROM CITY':'';if(m){R(INK,0,132,160,12);mid(m,134,'#ffcf3f')}}
  if(T%20===0&&!ui&&!busy)check();
