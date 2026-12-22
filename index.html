@@ -102,8 +102,8 @@ const HUNT={
    near:"Find the lawn where the dogs come to play.",                                   // SAMPLE
    task:{dogs:"KUMA",decoys:"BOY"},   // catch the dogs whose tags spell the name, in order. decoys = extra tags
    gift:{shape:"bear"},code:"P"},
-  {name:"WEST SIDE PLACE",lat:-37.81445,lon:144.95165,     // the top right (north-east) of the four towers. SAMPLE spot: record the real one
-   tile:[4,27],            // on the game map: the walkway beside the top right tower
+  {name:"WEST SIDE PLACE",lat:-37.81422,lon:144.95268,     // the top right (north-east) of the four towers. SAMPLE spot: record the real one
+   tile:[12,27],           // on the game map: the walkway beside the top right tower
    go:"Last stop! Head down Spencer Street to the four tall towers between Lonsdale and Little Lonsdale.",
    near:"Walk into the cross-shaped walkway between the four towers. Your tower is the top right one.",
    final:true}],
@@ -249,9 +249,9 @@ const LM=[
 ['SEA LIFE',18,59,3,2,'Penguins, right in the city.',(x,y)=>{F(K,x,y+4,47,28);F('#3f8fc4',x+1,y+5,45,26);for(let i=0;i<45;i++)F('#8fd6ec',x+1+i,y+14+Math.sin(i/4)*3,1,4);D('#ffcf3f',x+12,y+24,4);F('#ffcf3f',x+16,y+22,4,5);F(K,x+10,y+23,1,1);F(K,x+32,y+19,9,12);F('#fff',x+34,y+22,5,9);F('#f08a4a',x+36,y+21,2,1)}],
 ['CROWN',10,69,6,3,'Fire shoots up along the river at night.',(x,y)=>{F(K,x,y+20,96,28);F('#c9b2d8',x+1,y+21,94,26);F(K,x+30,y-6,36,54);F('#ddc8ea',x+31,y-5,34,52);wins('#7d6a94',x+34,y,28,30,5,6,3,3);wins('#7d6a94',x+4,y+26,24,10,6,7,4,4);wins('#7d6a94',x+70,y+26,24,10,6,7,4,4);F('#ffcf3f',x+1,y+38,94,3)}],
 ['AUSTRALIA 108',32,75,3,3,'The tallest home in town. Spot the gold star.',(x,y)=>{const top=y-92;F(K,x+9,top,30,140);F('#3b3a5c',x+10,top+1,28,138);F('#4e4d78',x+10,top+1,10,138);for(let i=x+13;i<x+37;i+=5)F('#c9a24a',i,top+1,1,138);wins('#8f9ad1',x+11,top+4,26,134,5,4,3,2);for(let j=0;j<16;j++){const w=15+Math.sin(j/15*Math.PI)*9;F(K,x+24-w-1,top+26+j,w*2+2,1);F(j%3?'#f2c14e':'#ffe08a',x+24-w,top+26+j,w*2,1)}F('#2b2a45',x+10,top-6,28,7);F('#c9a24a',x+23,top-12,2,7);F('#e23d5b',x+23,top-13,2,1);F(K,x+3,y+30,42,18);F('#5d5b88',x+4,y+31,40,16);wins('#ffe9a8',x+7,y+34,36,10,8,11,6,10)}],
-['WEST SIDE PLACE',1,25,5,5,'Four towers with a cross walkway. The top right one is yours.',(x,y)=>{F('#e9b98a',x+32,y,16,80);F('#e9b98a',x,y+32,80,16);for(let i=0;i<5;i++){F('#d49e6c',x+39,y+3+i*16,2,8);F('#d49e6c',x+3+i*16,y+39,8,2)}F('#8fc4e0',x+34,y+36,12,8);
- const tw=(a,b,h,top)=>{const t=b-h;F(K,x+a,t,30,h);F('#3d4a6b',x+a+1,t+1,28,h-1);F('#56658c',x+a+1,t+1,9,h-1);wins('#9fb4dc',x+a+3,t+5,24,h-14,4,5,2,2);F(top,x+a+1,t+1,28,3);F('#5b4a78',x+a+1,b-9,28,8);wins('#ffe9a8',x+a+3,b-7,24,5,6,6,4,5)};
- tw(1,y+32,96,'#9fb4dc');tw(49,y+32,104,'#ffcf3f');if(T%40<26){F('#ffcf3f',x+63,y+32-112,2,6)}tw(1,y+80,40,'#9fb4dc');tw(49,y+80,40,'#9fb4dc')}],
+['WEST SIDE PLACE',9,26,5,3,'Four towers with a cross walkway. The top right one is yours.',(x,y)=>{F('#e9b98a',x+32,y,16,48);F('#e9b98a',x,y+16,80,16);for(let i=0;i<3;i++)F('#d49e6c',x+39,y+3+i*16,2,8);for(let i=0;i<5;i++)F('#d49e6c',x+3+i*16,y+23,8,2);F('#8fc4e0',x+35,y+20,10,8);
+ const tw=(a,b,h,top)=>{const t=b-h;F(K,x+a,t,31,h);F('#3d4a6b',x+a+1,t+1,29,h-1);F('#56658c',x+a+1,t+1,9,h-1);wins('#9fb4dc',x+a+3,t+5,25,h-14,4,5,2,2);F(top,x+a+1,t+1,29,3);F('#5b4a78',x+a+1,b-9,29,8);wins('#ffe9a8',x+a+3,b-7,25,5,6,6,4,5)};
+ tw(0,y+16,96,'#9fb4dc');tw(49,y+16,106,'#ffcf3f');if(T%40<26)F('#ffcf3f',x+64,y+16-114,2,6);tw(0,y+48,26,'#9fb4dc');tw(49,y+48,26,'#9fb4dc')}],
 ['AURORA + KAROMI',47,17,3,3,'Your best friend works downstairs, in Karomi Cafe.',(x,y)=>{const top=y-70;F(K,x+6,top,36,118);F('#e9ecf2',x+7,top+1,34,116);F('#c9cfdc',x+30,top+1,11,116);for(let j=top+6;j<y+30;j+=5)F('#8fa0c0',x+9,j,20,2),F('#7d8db0',x+31,j,8,2);F('#2b2a45',x+7,top+1,34,4);F(K,x,y+30,48,18);F('#f3e2c4',x+1,y+31,46,16);for(let i=0;i<12;i++)F(i%2?'#3f8f5b':'#fffaf0',x+i*4,y+30,4,5);F('#ffe9a8',x+4,y+37,22,10);F(K,x+30,y+36,9,11);F('#7a4a2c',x+31,y+37,7,10);F('#fffaf0',x+8,y+40,6,5);F('#fffaf0',x+14,y+41,2,3);F('#b5523f',x+9,y+41,4,1)}],
 ['QV',54,26,7,3,'Look up: a red canopy full of round windows.',(x,y)=>{F(K,x,y+6,112,42);F('#d9d2c6',x+1,y+7,110,40);wins('#8fa0b8',x+4,y+10,104,14,6,7,4,4);F(K,x+20,y+24,72,12);F('#e01e2a',x+21,y+25,70,10);for(let i=0;i<9;i++)D('#e9f2f7',x+26+i*8,y+29+(i%2)*2,i%3?1:2);F('#4a4a72',x+1,y+38,110,9);wins('#ffe9a8',x+4,y+39,106,7,10,8,8,7);F(K,x+24,y+36,2,11);F(K,x+86,y+36,2,11)}],
 ['EUREKA TOWER',36,66,3,6,'The gold top is real gold.',(x,y)=>{F(K,x+4,y-18,40,114);F('#4a78c0',x+5,y-17,38,112);F('#ffcf3f',x+5,y-17,38,22);F('#e0a92a',x+30,y-17,13,22);F('#3a5fa3',x+30,y+5,13,90);wins('#a9cdf0',x+8,y+10,20,78,6,6,4,3);wins('#7fa6da',x+32,y+10,10,78,5,6,3,3);F('#e23d5b',x+24,y-10,3,30);wins('#b98a1a',x+8,y-13,20,14,6,5,4,1)}],
@@ -260,7 +260,7 @@ const LM=[
 ['NGV',47,80,5,3,'Touch the water wall. Everyone does.',(x,y)=>{F(K,x,y+8,80,40);F('#7a8197',x+1,y+9,78,38);F('#959cb2',x+1,y+9,78,3);D(K,x+40,y+34,12);F(K,x+28,y+34,25,13);D('#7fd0ea',x+40,y+34,10);F('#7fd0ea',x+30,y+34,21,13);for(let i=0;i<6;i++)F('#d9f5fb',x+31+i*3.5,y+28,1,18)}]
 ];
 for(const[,x,y,w,h,,,b]of LM){const[p,q,r,s]=b||[0,0,w,h];block(x+p,y+q,r,s);if(G[y+h]&&y>=58)fill(7,x,y+h,w,1)}
-fill(7,54,61,7,1);block(3,25,1,5,0);block(1,27,5,1,0);fill(7,3,25,1,5);fill(7,1,27,5,1);fill(7,81,39,9,1);fill(7,45,61,7,1);fill(0,27,7,7,3);
+fill(7,54,61,7,1);block(11,26,1,3,0);block(9,27,5,1,0);fill(7,11,26,1,3);fill(7,9,27,5,1);fill(7,81,39,9,1);fill(7,45,61,7,1);fill(0,27,7,7,3);
 
 /* paint the whole city once */
 const world=document.createElement('canvas');world.width=W*16;world.height=H*16;
@@ -293,10 +293,10 @@ const paint=()=>{const old=g;g=world.getContext('2d');
   if(s===2){F(K,X+wd/2-6,Y-4,12,5);F(c,X+wd/2-5,Y-3,10,5);F('#fff6e0',X+1,Y+5,wd-2,2);for(let i=X+4;i<X+wd-7;i+=9){F('#fff6e0',i-1,Y+9,7,11);F('#5b4a78',i,Y+10,5,9);if(h>40)F('#fff6e0',i-1,Y+22,7,8),F('#5b4a78',i,Y+23,5,6)}}
   if(s===3){for(let i=X+4;i<X+wd-3;i+=6){F('#ffffff66',i,Y+3,1,h-17);F('#5b4a78',i+1,Y+5,3,h-21)}for(let j=Y+11;j<b-15;j+=7)F(c,X+2,j,wd-4,2)}
   F('#4a3f6b',X+1,b-12,wd-2,11);wins('#ffe9a8',X+3,b-9,wd-9,8,9,9,7,7);F(shop,X,b-14,wd,4);for(let i=X+2;i<X+wd-2;i+=6)F('#fff6e0',i,b-14,3,4)};
- const strip=(x,y,w,hh=3)=>{let i=x;while(i<x+w){if(B[y][i]||B[y+hh-1][i]||G[y][i]===2||G[y][i]===3){i++;continue}let r=0;while(i+r<x+w&&!B[y][i+r]&&!B[y+hh-1][i+r]&&G[y][i+r]!==2)r++;const q=r<4?r:r===4?2:2+rnd(2);bld(i,y,q,hh);block(i,y,q,hh);i+=q}};
+ const strip=(x,y,w,hh=3)=>{let i=x;while(i<x+w){if(B[y][i]||B[y+hh-1][i]||G[y][i]===2||G[y][i]===3||G[y][i]===7){i++;continue}let r=0;while(i+r<x+w&&!B[y][i+r]&&!B[y+hh-1][i+r]&&G[y][i+r]!==2)r++;const q=r<4?r:r===4?2:2+rnd(2);bld(i,y,q,hh);block(i,y,q,hh);i+=q}};
  for(let i=0;i<8;i++){const x=X0+9*i+2;for(let k=0;k<4;k++){const y=Y0+9*k;strip(x,y+2,7);strip(x,y+6,7)}
   if(i<7&&i!==1)strip(x,17,7);if(i<6&&i!==1)strip(x,12,7,i>1&&i<5?3:4);if(i<6){if(i!==2&&i!==3)strip(x,7,7);strip(x,i===2?0:3,7,i===2?2:3);if(i!==2)strip(x,0,7,2)}}
- strip(63,12,8,4);strip(1,22,5);strip(1,32,5);strip(1,47,5);strip(1,52,5);strip(18,70,16);strip(41,71,5);strip(18,75,16);strip(1,75,15);strip(41,76,5);strip(18,80,16);strip(1,80,15);strip(41,81,5);
+ strip(63,12,8,4);strip(1,22,5);strip(1,27,5);strip(1,32,5);strip(1,47,5);strip(1,52,5);strip(18,70,16);strip(41,71,5);strip(18,75,16);strip(1,75,15);strip(41,76,5);strip(18,80,16);strip(1,80,15);strip(41,81,5);
  for(const l of LM)l[6](l[1]*16,l[2]*16);
  /* laneway colour */
  for(let j=0;j<3;j++){const y=(53+j)*16,x=58*16;for(let i=0;i<7;i++){F(['#ff5d8f','#ffcf3f','#3fd0d8','#9be15d','#b06bff'][(i+j*2)%5],x+(i%2?13:0),y+i*2+1,3,3)}}
@@ -343,7 +343,7 @@ const check=()=>{if(!stop()||!S.met||S.open)return;const p=where();if(!p||S.gps&
  else if(S.near&&!stop().inside&&d<=spotR()){S.open=1;save();buzz();run(()=>say(stop().final?["This is the spot!","Press A to unscramble your letters."]:["This is the spot!","Press A when you're ready."]))}};
 
 /* where am I, in words */
-const place=()=>{const l=LANES.find(([,x,y,h])=>S.x===x&&S.y>=y&&S.y<y+h);if(l)return l[0];if(S.x>=1&&S.x<=5&&S.y>=25&&S.y<=29)return 'WEST SIDE PLACE';if(G[S.y][S.x]===5||S.y>61&&(S.x===52||S.x===53))return S.x>50?(S.y<68?'PRINCES BRIDGE':'ST KILDA RD'):S.x===34?'SANDRIDGE BR.':NS[(S.x-X0)/9|0];
+const place=()=>{const l=LANES.find(([,x,y,h])=>S.x===x&&S.y>=y&&S.y<y+h);if(l)return l[0];if(S.x>=9&&S.x<=13&&S.y>=26&&S.y<=28)return 'WEST SIDE PLACE';if(G[S.y][S.x]===5||S.y>61&&(S.x===52||S.x===53))return S.x>50?(S.y<68?'PRINCES BRIDGE':'ST KILDA RD'):S.x===34?'SANDRIDGE BR.':NS[(S.x-X0)/9|0];
  const i=(S.x-X0)/9,k=(S.y-Y0)/9,V=G[S.y][S.x]===1&&S.x>=X0&&(S.x-X0)%9<2&&i<9,Hz=S.y>=Y0&&S.y<58&&S.x>=X0&&S.x<81;
  const hn=Hz?((S.y-Y0)%9<2?EW[k|0]:(S.y-Y0)%9===5?LT[k|0]:''):S.y===10||S.y===11?'FRANKLIN ST':S.y===15&&S.x>26&&S.x<52?"A'BECKETT ST":'';
  if((S.y===73||S.y===74)&&S.x>16&&S.x<52)return 'SOUTHBANK BLVD';if(V&&hn)return S.d==='up'||S.d==='down'?NS[i|0]:hn;if(V)return NS[i|0];if(hn)return hn;
