@@ -85,10 +85,11 @@ const HUNT={
    near:"Press A to go downstairs in the Aurora building. Find the cafe and say hi!",
    task:{ask:"Ask your best friend for the secret word.",answer:"DOUBLE TARO PURPLE RICE"},
    gift:{shape:"bag"},code:"07"},
-  {name:"QV",lat:-37.81069,lon:144.96571,                  // SAMPLE spot: record the real one under the canopy
+  {name:"QV",lat:-37.81107,lon:144.96468,                  // left (Swanston St) side of QV. SAMPLE spot: record the real one under the canopy
+   spotR:35,               // the whole left side of the building counts
    view:"qv",              // close-up: looking up into the canopy
    go:"Head to QV, on Swanston and Lonsdale. Find a red sky full of round windows.",
-   near:"Find the red canopy with the round windows and stand right underneath it. Look up!",
+   near:"Go to the left side of the QV building. Find the red canopy with the round windows and stand right underneath it. Look up!",
    task:{ask:"What colour is the canopy?",answer:"RED"},                                // SAMPLE
    gift:{shape:"flower"},code:"19"},
   {name:"FLAGSTAFF GARDENS",lat:-37.81112,lon:144.95470,   // SAMPLE spot
@@ -324,7 +325,7 @@ const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.gps){startGPS()}});
 const where=()=>S.gps?fix&&[fix.lat,fix.lon,fix.acc]:[...toGeo(S.x+.5,S.y+.5),0];
 const away=()=>{const p=where(),s=stop();return p&&s?metres(p[0],p[1],s.lat,s.lon):1e9};
-const spotR=()=>S.gps?HUNT.spot:Math.max(HUNT.spot,40);
+const spotR=()=>{const r=stop()?.spotR||HUNT.spot;return S.gps?r:Math.max(r,40)};
 const heat=()=>{const d=away();return S.near?4:d<250?3:d<500?2:d<1000?1:0};
 const buzz=()=>{try{navigator.vibrate?.([120,60,120])}catch{}tune([523,784,1047])};
 const check=()=>{if(!stop()||!S.met||S.open)return;const p=where();if(!p||S.gps&&p[2]>150)return;const d=away();
@@ -442,7 +443,7 @@ const task=async()=>{const s=stop();
 const intro=async()=>{await say(HUNT.intro);await say(['Your first clue:',stop().go]);S.met=1;save()};
 const gpsScreen=()=>open(done=>({draw(){R(INK,0,0,160,144);mid('MY GPS',6,'#ffcf3f');const p=S.gps&&fix;if(!p){mid(S.gps?(geoErr?'NO SIGNAL':'FINDING YOU...'):'TURN ON LOCATION',60,'#fff');return}
  [['LAT',p.lat.toFixed(6)],['LON',p.lon.toFixed(6)],['ACCURACY',Math.round(p.acc)+' M']].forEach(([a,b],i)=>{txt(a,8,26+i*24,'#ff9aa9');txt(b,8,36+i*24,'#fff')});if(stop()){txt('TO '+stop().name.slice(0,15),8,100,'#ff9aa9');txt(Math.round(away())+' M',8,110,'#fff')}mid('Write it down!',130,'#ffcf3f')},key(k){if(k==='a'||k==='b'||k==='bag')done()}}));
-const showBag=async()=>{const N=GIFTS.length,o=[['READ THE CLUE',lastClue]];if(HUNT.practice){o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['SHOW MY GPS',gpsScreen]);if(!S.gps&&stop())o.push(['SKIP QUESTION',async()=>{await say('Practice only: skipping '+stop().name+'.');stop().final?await win():await pass(stop())}])}o.push(['START OVER',async()=>{if(await choose('Start over? Your gifts and codes will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps};save();await title();await intro()}}]);
+const showBag=async()=>{const N=GIFTS.length,o=[['READ THE CLUE',lastClue]];if(HUNT.practice){o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['SHOW MY GPS',gpsScreen]);if(stop())o.push(['SKIP QUESTION',async()=>{await say('Practice only: skipping '+stop().name+'.');stop().final?await win():await pass(stop())}])}o.push(['START OVER',async()=>{if(await choose('Start over? Your gifts and codes will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps};save();await title();await intro()}}]);
  const v=await open(done=>{let i=0;const y0=72;return{draw(){R('#ffcf3f',0,0,160,144);mid('BAG',6,INK);const w=36,x0=80-N*w/2;GIFTS.forEach((s,j)=>{const got=HUNT.stops.indexOf(s)<S.n,x=x0+j*w;R(INK,x+2,20,32,32);R(got?'#ff6f86':'#5a4480',x+4,22,28,28);if(got)sil(s.gift?.shape,x+6,24,1.5,'#1a1030');else txt('?',x+14,32,'#8b78b5');txt(got?s.code:'--',x+18-(got?s.code:'--').length*4,57,INK)});o.forEach(([s],j)=>{if(i===j)R(INK,4,y0-3+j*14,152,13);txt(s,10,y0+j*14,i===j?'#fff':INK)})},key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?o.length-1:1))%o.length;live.textContent=o[i][0];beep(520)}if(k==='b'||k==='bag')done(-1);if(k==='a')done(i)}}});if(v>=0)await o[v][1]()};
 
 /* the big map: two pixels a tile, with every landmark */
