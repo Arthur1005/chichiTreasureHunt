@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Fredoka,"T
 main{display:grid;gap:min(2.4vh,18px);width:min(100vw - 20px,62vh,470px);padding:18px 18px 22px;background:var(--shell);border-radius:34px 34px 34px 76px;box-shadow:inset 5px 5px 0 var(--lit),inset -6px -8px 0 var(--low),14px 16px 0 #e8a51e;
  grid-template:"s s" auto "d b" auto "m m" auto/1fr 1fr;align-items:center;justify-items:center}
 .lens{grid-area:s;width:100%;background:var(--ink);border-radius:18px 18px 18px 46px;padding:12px 16px 8px;color:#ffd7de}
-canvas{display:block;width:100%;aspect-ratio:160/144;image-rendering:pixelated;background:#1d3b3a;border-radius:4px;touch-action:none}
+canvas{display:block;pointer-events:none;width:100%;aspect-ratio:160/144;image-rendering:pixelated;background:#1d3b3a;border-radius:4px;touch-action:none}
 .lens h1{font-size:18px;line-height:1.2;font-weight:700;margin:8px 0 0;display:flex;justify-content:space-between;align-items:center;padding-left:14px}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -396,7 +396,6 @@ const aim=e=>{const b=pad.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y
 pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);aim(e)});pad.addEventListener('pointermove',e=>{if(pad.hasPointerCapture(e.pointerId))aim(e)});
 for(const n of['pointerup','pointercancel'])pad.addEventListener(n,()=>{free(pd);pd=null});
 for(const[id,k]of[['ka','a'],['kb','b'],['km','map'],['ki','bag']]){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');press(k)});for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>b.classList.remove('on'));b.addEventListener('click',e=>{if(e.detail===0)press(k)})}
-cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*160,y=(e.clientY-b.top)/b.height*144;if(ui?.tap)ui.tap(x,y);else press('a')});
 const sb=document.getElementById('snd');sb.addEventListener('click',()=>{snd=!snd;sb.textContent=snd?'Sound on':'Sound off';sb.setAttribute('aria-pressed',snd);sb.blur()});
 
 /* fixed 60 steps a second, whatever the display */
