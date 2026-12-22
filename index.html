@@ -31,13 +31,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .menu{grid-area:m;display:flex;gap:16px}
 .menu button{background:var(--low);color:#fff;min-width:92px;min-height:44px;border-radius:22px;font-size:16px;font-weight:700}
 .tip{display:none;margin:0}
-@media (min-aspect-ratio:1/1){
- main{width:min(100vw - 40px,152vh,1120px);grid-template:"d s b" 1fr "m s b" auto/minmax(130px,1fr) minmax(0,2.6fr) minmax(150px,1fr);border-radius:80px;padding:24px 18px;row-gap:20px}
- .lens{max-width:calc((100vh - 170px)*1.11)}
- #pad{width:min(100%,160px)}.ab button{width:min(6.4vw,72px)}
- .menu{flex-wrap:wrap;justify-content:center;gap:10px}.menu button{min-width:72px}
+.tip{display:none!important}
+#turn{display:none}
+@media (orientation:landscape) and (pointer:coarse) and (max-height:600px){
+ main,.tip{display:none!important}
+ #turn{display:grid;place-items:center;gap:14px;position:fixed;inset:0;background:var(--shell);color:#fff;text-align:center;font-size:20px;font-weight:700;padding:20px}
+ #turn i{display:block;width:44px;height:76px;border:6px solid var(--ink);border-radius:10px;background:#ffcf3f;margin:auto;rotate:90deg;animation:tip 2s ease-in-out infinite}
 }
-@media (min-aspect-ratio:1/1) and (min-height:560px) and (hover:hover){.tip{display:block;position:fixed;bottom:10px;left:0;right:0;text-align:center}}
+@keyframes tip{0%,30%{rotate:90deg}60%,100%{rotate:0deg}}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 <main>
@@ -47,6 +48,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
  <div class="menu"><button id="km">Map</button><button id="ki">Bag</button></div>
 </main>
 <p class="tip">Arrow keys to walk, Z or Enter for A, X for B, M for map, I for bag. Street data: City of Melbourne</p>
+<div id="turn" role="alert"><div><i></i><p>Turn your phone upright to play</p></div></div>
 <div id="live" aria-live="polite"></div>
 <script>{
 /* ============================================================
@@ -505,6 +507,8 @@ for(const n of['pointerup','pointercancel'])pad.addEventListener(n,()=>{free(pd)
 for(const[id,k]of[['ka','a'],['kb','b'],['km','map'],['ki','bag']]){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');press(k)});for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>b.classList.remove('on'));b.addEventListener('click',e=>{if(e.detail===0)press(k)})}
 const sb=document.getElementById('snd');sb.addEventListener('click',()=>{snd=!snd;sb.textContent=snd?'Sound on':'Sound off';sb.setAttribute('aria-pressed',snd);sb.blur()});
 
+/* keep it upright: lock where the browser allows (mostly Android), otherwise the overlay asks */
+let locked=false;addEventListener('pointerdown',async e=>{if(locked||e.pointerType!=='touch')return;locked=true;try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.({navigationUI:'hide'});await screen.orientation?.lock?.('portrait')}catch{}},{capture:true});
 /* fixed 60 steps a second, whatever the display */
 let last=0,acc=0;
 const loop=t=>{acc=Math.min(100,acc+t-last);last=t;while(acc>=16.6){frame();acc-=16.6}requestAnimationFrame(loop)};
