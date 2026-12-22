@@ -1,4 +1,4 @@
-# Player two
+# Melb BD TreasureHunt
 
 A pixel treasure hunt through Melbourne CBD, in one file. The map is the real city grid. Her character follows her phone, a stop unlocks when she is close, and each solved stop gives one letter of the final password and the clue to the next place.
 
