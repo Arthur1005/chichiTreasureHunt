@@ -94,8 +94,8 @@ const HUNT={
    gift:{shape:"flower"},code:"19"},
   {name:"FLAGSTAFF GARDENS",lat:-37.81112,lon:144.95470,   // SAMPLE spot
    go:"Walk west along La Trobe Street to the oldest park in the city.",
-   near:"Climb the hill in the middle of the gardens.",                                 // SAMPLE
-   task:{quiz:[{q:"Where was our first date?",o:["RAMEN BAR","THE BEACH","CINEMA"],a:0}]},   // SAMPLE
+   near:"Climb the hill in the middle of the gardens, where the old signal station stood.",   // SAMPLE
+   task:{lookout:220,morse:"LOVE"},   // turn to face the bay (compass bearing), then decode the ship's Morse lamp. SAMPLE word
    gift:{shape:"bear"},code:"26"},
   {name:"WEST SIDE PLACE",lat:-37.8147999,lon:144.9523781, // 250 Spencer St. SAMPLE spot
    go:"Last stop! Head down Spencer Street to the tall dark towers at Lonsdale Street.",
@@ -413,6 +413,32 @@ const qvScene=(lit=-1,cur=-1)=>{R('#a8121c',0,16,160,128);
  if(lit>=0){g.fillStyle='rgba(30,0,10,.6)';g.fillRect(0,16,160,128);const[x,y,rx,ry]=QVO[lit];for(let a=0;a<12;a++){const q=a/12*6.283+T/20;for(let r=rx+5;r<rx+14;r++)R('#fff36b',x+Math.cos(q)*r*1.1,y+Math.sin(q)*r*(ry/rx),2,2)}
   for(let j=-ry-4;j<=ry+4;j++){const w=Math.round((rx+4)*Math.sqrt(Math.max(0,1-(j/(ry+4))**2)));R('#ffffff',x-w,y+j,w*2,1)}for(let j=-ry-1;j<=ry+1;j++){const w=Math.round((rx+1)*Math.sqrt(Math.max(0,1-(j/(ry+1))**2)));R('#ffe23a',x-w,y+j,w*2,1)}R('#fffbe0',x-rx/2,y-ry/2,Math.max(2,rx/2),Math.max(2,ry/3))}
  g.strokeStyle='#2b2147';g.beginPath();g.moveTo(34,16);g.lineTo(160,124);g.stroke();for(const[x,y]of[[34,17],[70,48],[127,97]]){D('#2b2147',x,y+2,4);D('#fff3b0',x,y+2,3);R('#fff',x-1,y,2,2)}};
+/* Flagstaff: the old signal station. Find the ship with the compass, then read its lamp */
+let wantOrient=false,head=null,headT=0;
+const onOri=e=>{let h=e.webkitCompassHeading;if(h==null&&e.absolute&&e.alpha!=null)h=360-e.alpha;if(h!=null){head=(h+360)%360;headT=performance.now()}};
+const askOrient=async()=>{wantOrient=false;try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')return}catch{return}addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri)};
+const scope=(b,shipOn,lamp)=>{R('#0d0b1a',0,16,160,128);const cx=80,cy=78,rad=56;g.save();g.beginPath();g.arc(cx,cy,rad,0,6.283);g.clip();
+ R('#ffb88a',0,16,160,40);R('#ffd6a0',0,56,160,28);for(let x=0;x<160;x+=2){const a=(b+(x-80)/3.2+720)%360,sea=a>165&&a<285;R(sea?'#3f7fb5':'#5f9e5a',x,84,2,60);if(sea&&(x*7+(T>>3))%23<2)R('#7fb8de',x,90+(x*13)%40,2,1);if(!sea&&x%14===0)R('#4a8448',x,100+(x*5)%30,2,2)}
+ const px=a=>{let d=((a-b+540)%360)-180;return cx+d*3.2};
+ for(const[a,w,h]of[[20,10,26],[30,8,34],[40,12,20],[60,9,30],[75,14,22],[95,10,28],[120,16,14],[150,20,8],[300,18,10],[330,12,18],[350,10,24]]){const x=px(a);if(x>-20&&x<180){R('#5a3a6b',x-w/2,84-h,w,h);for(let j=4;j<h-2;j+=5)R('#ffd76b',x-w/2+2,84-h+j,2,2)}}
+ for(const a of[200,250,280]){const x=px(a);R('#6b5a7a',x-14,80,28,4);R('#6b5a7a',x-8,77,16,3)}
+ if(shipOn){const x=px(220);R(K,x-14,74,28,8);R('#fffaf0',x-12,75,24,5);R('#e23d5b',x-12,79,24,2);R(K,x-1,56,2,18);R('#fffaf0',x-9,60,8,12);R('#fffaf0',x+2,58,8,14);if(lamp){D('#fff36b',x+12,70,6);D('#ffffff',x+12,70,3)}else D('#7a6a4a',x+12,70,2)}
+ g.restore();for(let r=rad;r<rad+4;r++){g.strokeStyle=r<rad+2?'#c9a24a':K;g.beginPath();g.arc(cx,cy,r,0,6.283);g.stroke()}R('#c9a24a',cx-1,cy-rad+6,2,6);R('#c9a24a',cx-1,cy+rad-12,2,6)};
+const lookout=target=>open(done=>{wantOrient=true;let b=(target+150)%360,hold=0,t0=T;live.textContent='Hold your phone up like a telescope and turn to face the bay. Press A to use your compass, or turn with the D-pad.';
+ return{draw(){const live_=head!=null&&performance.now()-headT<1500;if(live_)b+=(((head-b+540)%360)-180)*.15;else if(held.length){const v=V[held.at(-1)];if(v[0])b=(b+v[0]*1.5+360)%360}
+  const d=Math.abs(((b-target+540)%360)-180);if(d<12){hold++;if(hold%15===0)beep(600+hold*4,.05)}else hold=Math.max(0,hold-2);
+  scope(b,d<40,false);R(INK,0,0,160,16);const dirs=['N','NE','E','SE','S','SW','W','NW'];txt('FACING '+dirs[Math.round(b/45)%8],4,4,'#fffaf0');txt(Math.round(b)+'',128,4,'#ffcf3f');
+  R(INK,0,134,160,10);txt(hold?'HOLD STEADY...':live_?'FACE THE BAY':'A: COMPASS  D-PAD',4,135,hold?'#ffcf3f':'#fffaf0');R('#ffcf3f',0,143,160*hold/90,1);
+  if(hold>=90){tune([523,659,784]);done(true)}},
+ key(k){if(k==='b')done(null);if(k==='a'&&wantOrient)askOrient()}}});
+const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+const sym=(s,x,y,c)=>{for(const ch of s){if(ch==='.'){R(c,x,y+3,2,2);x+=4}else{R(c,x,y+3,6,2);x+=8}}return x};
+const signal=word=>open(done=>{const W=norm(word),U=13,ev=[];for(const L of W){for(const s of MORSE[L]||''){ev.push([s==='.'?1:3,1,s]);ev.push([1,0])}ev.at(-1)[0]=3;ev.push([0,0,' '])}ev.at(-1)[0]=7;
+ let i=0,t=T,log='';live.textContent='The ship is signalling. Press A when you are ready to answer.';
+ return{draw(){const e=ev[i];if(T-t>=e[0]*U){if(e[2]===' ')log+=' ';else if(e[2])log+=e[2];t=T;i++;if(i>=ev.length){i=0;log=''}}const on=ev[i][1]&&T-t<ev[i][0]*U;if(on&&T===t)beep(660,ev[i][0]*U/60,0,'sine',.05);
+  scope(220,true,on);R(INK,0,0,160,16);txt('SIGNAL LAMP',4,4,'#fffaf0');R(INK,0,128,160,16);let x=4;for(const ch of log){if(ch===' ')x+=6;else x=sym(ch,x,133,'#ffcf3f')}if(x<150&&T%30<15)R('#fffaf0',x,136,4,2)},
+ key(k){if(k==='a')done(true);if(k==='b')done(null)}}});
+const codeBook=()=>open(done=>({draw(){R('#f6e3b4',0,0,160,144);mid('CODE BOOK',4,INK);[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].forEach((L,j)=>{const x=4+(j/9|0)*53,y=16+j%9*14;txt(L,x,y,RED);sym(MORSE[L],x+11,y,INK)})},key(k){if(k==='a'||k==='b')done()}}));
 /* canopy camera: fill the screen with red; red dots cover the canopy's holes */
 const camera=need=>new Promise(async res=>{let st=null,vid=null;const stop=()=>{try{st?.getTracks().forEach(t=>t.stop())}catch{}vid?.remove()};
  try{if(!navigator.mediaDevices?.getUserMedia)throw 0;st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:640},height:{ideal:480}},audio:false});vid=document.createElement('video');vid.muted=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.append(vid);vid.srcObject=st;await vid.play()}catch{stop();return res('none')}
@@ -473,6 +499,8 @@ const task=async()=>{const s=stop();
  const t=s.task;
  if(t.ask){const v=await type(t.ask,norm(t.answer).length);if(v===null)return;if(norm(v)!==norm(t.answer)){tune(BAD);return say("That's not it. Look around you and try again!")}}
  if(t.quiz)for(const q of t.quiz)while(true){const v=await choose(q.q,q.o);if(v===q.a){tune([659,784]);break}tune(BAD);await say("Hmm, that's not how I remember it!")}
+ if(t.lookout){await say(['Long ago this hill was the signal station.','Lookouts watched the bay for ships, and sent messages with flags and lamps.','Hold your phone up like a telescope and turn to face the bay. Find the ship!']);const v=await lookout(t.lookout);if(!v)return;await say(['There she is!','The ship is flashing its lamp at you. Each flash is a dot or a dash. Read the message with the code book.'])}
+ if(t.morse){while(true){if(await signal(t.morse)===null)return;const m=await choose('What next?',['ANSWER','CODE BOOK','KEEP WATCHING']);if(m===1){await codeBook();continue}if(m!==0)continue;const v=await type('What did the ship say?',norm(t.morse).length);if(v===null)continue;if(norm(v)===norm(t.morse)){tune([659,784]);break}tune(BAD);await say('The ship flashes again. Not quite!')}}
  let camOK=false;if(t.camera){await say(['Point your camera up at the canopy.','Line up the red dots with the holes until the whole screen is red, then hold still.']);let v;while((v=await camera(t.camera))===false)if(await choose('Camera trouble?',['TRY AGAIN','PLAY ANOTHER WAY'])===1){v='none';break}camOK=v===true;if(v==='none'&&t.canopy)await say("Let's try another way!");else if(!camOK)return}
  if(t.canopy&&!camOK){await say(['The windows light up one by one.','Remember the order, then light them the same way. Move with the D-pad, press A.']);for(const n of t.canopy){const v=await lights(n);if(v===null)return;if(!v){tune(BAD);return say('Not that one! Press A to try again.')}tune([659,784]);if(n!==t.canopy.at(-1))await say('Nice! Next round...')}}
  if(t.dance){await say("DANCE MACHINE! Watch the arrows, then copy them.");for(const n of t.dance){const v=await dance(n);if(v===null)return;if(!v){tune(BAD);return say("So close! Press A to have another go.")}tune([659,784])}}
@@ -543,7 +571,7 @@ const pad=document.getElementById('pad');let pd=null;
 const aim=e=>{const b=pad.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;if(Math.hypot(x,y)<b.width*.1)return;const k=Math.abs(x)>Math.abs(y)?x>0?'right':'left':y>0?'down':'up';if(k!==pd){free(pd);pd=k;hold(k)}};
 pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);aim(e)});pad.addEventListener('pointermove',e=>{if(pad.hasPointerCapture(e.pointerId))aim(e)});
 for(const n of['pointerup','pointercancel'])pad.addEventListener(n,()=>{free(pd);pd=null});
-for(const[id,k]of[['ka','a'],['kb','b'],['km','map'],['ki','bag']]){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');press(k)});for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>b.classList.remove('on'));b.addEventListener('click',e=>{if(e.detail===0)press(k)})}
+for(const[id,k]of[['ka','a'],['kb','b'],['km','map'],['ki','bag']]){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');press(k)});for(const n of['pointerup','pointerleave','pointercancel'])b.addEventListener(n,()=>b.classList.remove('on'));b.addEventListener('click',e=>{if(k==='a'&&wantOrient)askOrient();if(e.detail===0)press(k)})}
 const sb=document.getElementById('snd');sb.addEventListener('click',()=>{snd=!snd;sb.textContent=snd?'Sound on':'Sound off';sb.setAttribute('aria-pressed',snd);sb.blur()});
 
 /* keep it upright: lock where the browser allows (mostly Android), otherwise the overlay asks */
