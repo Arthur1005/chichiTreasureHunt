@@ -90,7 +90,7 @@ const HUNT={
    view:"qv",              // close-up: looking up into the canopy
    go:"Head to QV, on Swanston and Lonsdale. Find a red sky full of round windows.",
    near:"Go to the left side of the QV building. Find the red canopy with the round windows and stand right underneath it. Look up!",
-   task:{ask:"What colour is the canopy?",answer:"RED"},                                // SAMPLE
+   task:{canopy:[3,4,5]},   // memory game on the canopy windows: three rounds
    gift:{shape:"flower"},code:"19"},
   {name:"FLAGSTAFF GARDENS",lat:-37.81112,lon:144.95470,   // SAMPLE spot
    go:"Walk west along La Trobe Street to the oldest park in the city.",
@@ -403,12 +403,19 @@ const clockScene=()=>{R('#cfe6ee',0,16,160,128);for(let i=0;i<9;i++){const x=i*2
  const d=new Date(),h=(d.getHours()%12+d.getMinutes()/60)/12*6.283-1.571,m=d.getMinutes()/60*6.283-1.571;for(let r=0;r<13;r++)R(K,cx+Math.cos(h)*r,cy+Math.sin(h)*r,2,2);for(let r=0;r<20;r++)R(RED,cx+Math.cos(m)*r,cy+Math.sin(m)*r,1,1);D(K,cx,cy,2);
  R('#fff',cx-18,cy-20,6,2);R('#fff',cx-20,cy-17,2,4);
  R(K,0,130,160,14);R('#8a7fa0',0,131,160,13);for(let i=0;i<160;i+=10)R('#6d6a8c',i,131,2,13)};
-const qvScene=()=>{R('#a8121c',0,16,160,128);
+const QVO=[[56,30,9,7],[96,28,9,7],[44,44,7,8],[112,44,8,8],[78,48,7,11],[30,84,20,16],[132,86,18,16],[64,84,6,5],[96,84,5,5],[58,100,5,4],[100,100,4,4],[26,116,12,8],[52,122,10,7],[110,118,8,8],[140,120,12,9]];
+const qvScene=(lit=-1,cur=-1)=>{R('#a8121c',0,16,160,128);
  for(const[pts,c]of[[[[0,16],[160,16],[100,72],[60,72]],'#e01e2a'],[[[0,16],[60,72],[66,144],[0,144]],'#c8161f'],[[[160,16],[100,72],[94,144],[160,144]],'#d41a24'],[[[60,72],[100,72],[94,144],[66,144]],'#b5121b']]){g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill()}
  g.strokeStyle='#7a0c12';g.lineWidth=1;for(const[a,b,x,y]of[[0,16,60,72],[160,16,100,72],[60,72,66,144],[100,72,94,144]]){g.beginPath();g.moveTo(a,b);g.lineTo(x,y);g.stroke()}
- const ov=(x,y,rx,ry)=>{for(let j=-ry-1;j<=ry+1;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+1))**2))+1);R('#7a0c12',x-w,y+j,w*2,1)}for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/ry)**2)));R(j<0?'#e9f2f7':'#d6e4ee',x-w,y+j,w*2,1)}};
- for(const o of[[56,30,9,7],[96,28,9,7],[44,44,7,8],[112,44,8,8],[78,48,7,11],[30,84,20,16],[132,86,18,16],[64,84,6,5],[96,84,5,5],[58,100,5,4],[100,100,4,4],[26,116,12,8],[52,122,10,7],[110,118,8,8],[140,120,12,9]])ov(...o);
+ const ov=(x,y,rx,ry,on,sel)=>{const e=sel?3:1,ec=sel?'#ffcf3f':'#7a0c12';for(let j=-ry-e;j<=ry+e;j++){const w=Math.round((rx+e-1)*Math.sqrt(Math.max(0,1-(j/(ry+e))**2))+1);R(ec,x-w,y+j,w*2,1)}for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/ry)**2)));R(on?(j<0?'#fff6a8':'#ffe066'):(j<0?'#e9f2f7':'#d6e4ee'),x-w,y+j,w*2,1)}};
+ QVO.forEach((o,i)=>ov(...o,i===lit,i===cur));
  g.strokeStyle='#2b2147';g.beginPath();g.moveTo(34,16);g.lineTo(160,124);g.stroke();for(const[x,y]of[[34,17],[70,48],[127,97]]){D('#2b2147',x,y+2,4);D('#fff3b0',x,y+2,3);R('#fff',x-1,y,2,2)}};
+/* canopy memory: windows light up in order, she repeats them */
+const lights=n=>open(done=>{const seq=[];while(seq.length<n){const r=Math.random()*QVO.length|0;if(r!==seq.at(-1))seq.push(r)}let ph=0,t=T+40,i=0,cur=4,lit=-1,lt=0;const pitch=j=>330+j*40;live.textContent='Watch the windows.';
+ return{draw(){let on=-1;if(!ph){const e=T-t,k=Math.floor(e/36);if(e>=0&&k<n){if(e%36<24)on=seq[k];if(e%36===0)beep(pitch(seq[k]),.25,0,'triangle',.06)}else if(k>=n){ph=1;live.textContent='Your turn. Move with the D-pad, press A.'}}else if(T<lt)on=lit;
+  qvScene(on,ph?cur:-1);R(INK,0,0,160,16);txt(ph?'YOUR TURN':'WATCH',4,4,'#fffaf0');for(let j=0;j<n;j++)R(j<i?'#ffcf3f':'#5a4480',156-(n-j)*8,5,6,6)},
+ key(k){if(k==='b')return done(null);if(!ph)return;const v=V[k];if(v){const[x,y]=QVO[cur];let b=-1,m=1e9;QVO.forEach(([a,c],j)=>{if(j===cur)return;const dx=a-x,dy=c-y,f=dx*v[0]+dy*v[1],s=Math.abs(dx*v[1])+Math.abs(dy*v[0]);if(f>2&&f+s*1.5<m)m=f+s*1.5,b=j});if(b>=0){cur=b;beep(520,.03)}return}
+  if(k==='a'){lit=cur;lt=T+14;beep(pitch(cur),.2,0,'triangle',.06);if(seq[i]!==cur)return setTimeout(()=>done(false),300);if(++i===n)setTimeout(()=>done(true),400)}}}});
 const indoor=id=>open(done=>{const I=INSIDE[id];let x=I.start[0],y=I.start[1],d='up',mv=null;live.textContent=I.name+'. '+I.goal+' B to go back outside.';
  const solid=(a,b)=>{const t=I.m[b]?.[a];return!t||t!=='.'};
  const go=k=>{if(mv||!V[k])return;const[dx,dy]=V[k];d=k;if(I.m[y+dy]?.[x+dx]==='.'&&y+dy===7)return done(null);if(!solid(x+dx,y+dy))mv={dx,dy,t:0}};
@@ -438,6 +445,7 @@ const task=async()=>{const s=stop();
  const t=s.task;
  if(t.ask){const v=await type(t.ask,norm(t.answer).length);if(v===null)return;if(norm(v)!==norm(t.answer)){tune(BAD);return say("That's not it. Look around you and try again!")}}
  if(t.quiz)for(const q of t.quiz)while(true){const v=await choose(q.q,q.o);if(v===q.a){tune([659,784]);break}tune(BAD);await say("Hmm, that's not how I remember it!")}
+ if(t.canopy){await say(['The windows light up one by one.','Remember the order, then light them the same way. Move with the D-pad, press A.']);for(const n of t.canopy){const v=await lights(n);if(v===null)return;if(!v){tune(BAD);return say('Not that one! Press A to try again.')}tune([659,784]);if(n!==t.canopy.at(-1))await say('Nice! Next round...')}}
  if(t.dance){await say("DANCE MACHINE! Watch the arrows, then copy them.");for(const n of t.dance){const v=await dance(n);if(v===null)return;if(!v){tune(BAD);return say("So close! Press A to have another go.")}tune([659,784])}}
  await pass(s)};
 const intro=async()=>{await say(HUNT.intro);await say(['Your first clue:',stop().go]);S.met=1;save()};
