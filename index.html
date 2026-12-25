@@ -102,10 +102,10 @@ const HUNT={
    near:"Find the lawn where the dogs come to play.",                                   // SAMPLE
    task:{dogs:"KUMA",decoys:"BOY"},   // catch the dogs whose tags spell the name, in order. decoys = extra tags
    gift:{shape:"bear"},code:"P"},
-  {name:"YOUR BABY'S HOUSE",lat:-37.81422,lon:144.95268,     // the top right (north-east) of the four towers. SAMPLE spot: record the real one
+  {name:"男朋友家",lat:-37.81422,lon:144.95268,     // the top right (north-east) of the four towers. SAMPLE spot: record the real one
    tile:[12,27],           // on the game map: the walkway beside the top right tower
-   go:"Last stop! Head to your baby's house: the four tall towers on Spencer Street, between Lonsdale and Little Lonsdale.",
-   near:"Welcome home! Walk into the cross-shaped walkway between the four towers. Your baby's tower is the top right one.",
+   go:"Last stop! Head to 男朋友家, the four tall towers on Spencer Street, between Lonsdale and Little Lonsdale.",
+   near:"Welcome to 男朋友家! Walk into the cross-shaped walkway between the four towers. His tower is the top right one.",
    final:true}],
  finalAsk:"Unscramble your five letters into one word.",
  finalAnswer:"HAPPY",   // her letters, in the order collected, are P Y H A P
@@ -118,9 +118,11 @@ let P=['#fff','#fff','#fff','#2b2147','#fff','#fff'],T=0,g=cv.getContext('2d');
 const col=c=>typeof c==='number'?P[c]:c;
 const R=(c,x,y,w,h,k=g)=>{k.fillStyle=col(c);k.fillRect(x|0,y|0,w,h)};
 const D=(c,x,y,r,k=g)=>{for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r+r*.8-j*j));if(w>0)R(c,x-w,y+j,w*2,1,k)}};
-const txt=(s,x,y,c)=>{g.fillStyle=col(c);for(const ch of s){let n=ch.charCodeAt(0)-32;if(n<0||n>94)n=31;for(let j=0;j<8;j++){const b=parseInt(FONT.substr(n*16+j*2,2),16);for(let i=0;i<8;i++)if(b>>(7-i)&1)g.fillRect(x+i,y+j,1,1)}x+=8}};
-const mid=(s,y,c)=>txt(s,80-s.length*4,y,c);
-const wrap=(s,n=18)=>{const o=[''];for(const w of s.split(' ')){const l=o.at(-1);if(!l)o[o.length-1]=w;else if((l+' '+w).length<=n)o[o.length-1]+=' '+w;else o.push(w)}return o};
+const CJK={'男':[1020,612,1020,612,1020,64,2046,198,132,772,1564,0],'朋':[1950,1682,1682,1950,1682,1682,1982,1202,1186,1250,3566,0],'友':[128,128,2046,384,384,508,396,840,632,1584,1276,390],'家':[96,2046,1026,1020,192,964,1272,952,1644,420,1826,224]};
+const tw=s=>[...s].reduce((a,ch)=>a+(CJK[ch]?2:1),0);
+const txt=(s,x,y,c)=>{g.fillStyle=col(c);for(const ch of s){const q=CJK[ch];if(q){for(let j=0;j<12;j++)for(let i=0;i<12;i++)if(q[j]>>(11-i)&1)g.fillRect(x+2+i,y-2+j,1,1);x+=16;continue}let n=ch.charCodeAt(0)-32;if(n<0||n>94)n=31;for(let j=0;j<8;j++){const b=parseInt(FONT.substr(n*16+j*2,2),16);for(let i=0;i<8;i++)if(b>>(7-i)&1)g.fillRect(x+i,y+j,1,1)}x+=8}};
+const mid=(s,y,c)=>txt(s,80-tw(s)*4,y,c);
+const wrap=(s,n=18)=>{const o=[''];for(const w of s.split(' ')){const l=o.at(-1);if(!l)o[o.length-1]=w;else if(tw(l+' '+w)<=n)o[o.length-1]+=' '+w;else o.push(w)}return o};
 const box=(x,y,w,h)=>{R('#fffaf0',x,y,w,h);R('#33204d',x+1,y+1,w-2,h-2);R('#fffaf0',x+3,y+3,w-6,h-6)};
 const INK='#33204d',RED='#e23d5b';
 
@@ -249,7 +251,7 @@ const LM=[
 ['SEA LIFE',18,59,3,2,'Penguins, right in the city.',(x,y)=>{F(K,x,y+4,47,28);F('#3f8fc4',x+1,y+5,45,26);for(let i=0;i<45;i++)F('#8fd6ec',x+1+i,y+14+Math.sin(i/4)*3,1,4);D('#ffcf3f',x+12,y+24,4);F('#ffcf3f',x+16,y+22,4,5);F(K,x+10,y+23,1,1);F(K,x+32,y+19,9,12);F('#fff',x+34,y+22,5,9);F('#f08a4a',x+36,y+21,2,1)}],
 ['CROWN',10,69,6,3,'Fire shoots up along the river at night.',(x,y)=>{F(K,x,y+20,96,28);F('#c9b2d8',x+1,y+21,94,26);F(K,x+30,y-6,36,54);F('#ddc8ea',x+31,y-5,34,52);wins('#7d6a94',x+34,y,28,30,5,6,3,3);wins('#7d6a94',x+4,y+26,24,10,6,7,4,4);wins('#7d6a94',x+70,y+26,24,10,6,7,4,4);F('#ffcf3f',x+1,y+38,94,3)}],
 ['AUSTRALIA 108',32,75,3,3,'The tallest home in town. Spot the gold star.',(x,y)=>{const top=y-92;F(K,x+9,top,30,140);F('#3b3a5c',x+10,top+1,28,138);F('#4e4d78',x+10,top+1,10,138);for(let i=x+13;i<x+37;i+=5)F('#c9a24a',i,top+1,1,138);wins('#8f9ad1',x+11,top+4,26,134,5,4,3,2);for(let j=0;j<16;j++){const w=15+Math.sin(j/15*Math.PI)*9;F(K,x+24-w-1,top+26+j,w*2+2,1);F(j%3?'#f2c14e':'#ffe08a',x+24-w,top+26+j,w*2,1)}F('#2b2a45',x+10,top-6,28,7);F('#c9a24a',x+23,top-12,2,7);F('#e23d5b',x+23,top-13,2,1);F(K,x+3,y+30,42,18);F('#5d5b88',x+4,y+31,40,16);wins('#ffe9a8',x+7,y+34,36,10,8,11,6,10)}],
-['YOUR BABY\'S HOUSE',9,26,5,3,'Four towers with a cross walkway. Your baby lives in the top right one.',(x,y)=>{F('#e9b98a',x+32,y,16,48);F('#e9b98a',x,y+16,80,16);for(let i=0;i<3;i++)F('#d49e6c',x+39,y+3+i*16,2,8);for(let i=0;i<5;i++)F('#d49e6c',x+3+i*16,y+23,8,2);F('#8fc4e0',x+35,y+20,10,8);
+['男朋友家',9,26,5,3,'Four towers with a cross walkway. He lives in the top right one.',(x,y)=>{F('#e9b98a',x+32,y,16,48);F('#e9b98a',x,y+16,80,16);for(let i=0;i<3;i++)F('#d49e6c',x+39,y+3+i*16,2,8);for(let i=0;i<5;i++)F('#d49e6c',x+3+i*16,y+23,8,2);F('#8fc4e0',x+35,y+20,10,8);
  const tw=(a,b,h,top)=>{const t=b-h;F(K,x+a,t,31,h);F('#3d4a6b',x+a+1,t+1,29,h-1);F('#56658c',x+a+1,t+1,9,h-1);wins('#9fb4dc',x+a+3,t+5,25,h-14,4,5,2,2);F(top,x+a+1,t+1,29,3);F('#5b4a78',x+a+1,b-9,29,8);wins('#ffe9a8',x+a+3,b-7,25,5,6,6,4,5)};
  tw(0,y+16,96,'#9fb4dc');tw(49,y+16,106,'#ffcf3f');if(T%40<26)F('#ffcf3f',x+64,y+16-114,2,6);tw(0,y+48,26,'#9fb4dc');tw(49,y+48,26,'#9fb4dc')}],
 ['AURORA + KAROMI',47,17,3,3,'Your best friend works downstairs, in Karomi Cafe.',(x,y)=>{const top=y-70;F(K,x+6,top,36,118);F('#e9ecf2',x+7,top+1,34,116);F('#c9cfdc',x+30,top+1,11,116);for(let j=top+6;j<y+30;j+=5)F('#8fa0c0',x+9,j,20,2),F('#7d8db0',x+31,j,8,2);F('#2b2a45',x+7,top+1,34,4);F(K,x,y+30,48,18);F('#f3e2c4',x+1,y+31,46,16);for(let i=0;i<12;i++)F(i%2?'#3f8f5b':'#fffaf0',x+i*4,y+30,4,5);F('#ffe9a8',x+4,y+37,22,10);F(K,x+30,y+36,9,11);F('#7a4a2c',x+31,y+37,7,10);F('#fffaf0',x+8,y+40,6,5);F('#fffaf0',x+14,y+41,2,3);F('#b5523f',x+9,y+41,4,1)}],
@@ -267,7 +269,7 @@ const LM=[
 for(const[,x,y,w,h,,,b]of LM){const[p,q,r,s]=b||[0,0,w,h];block(x+p,y+q,r,s);if(G[y+h]&&y>=58)fill(7,x,y+h,w,1)}
 fill(7,54,61,7,1);block(11,26,1,3,0);block(9,27,5,1,0);fill(7,11,26,1,3);fill(7,9,27,5,1);fill(7,81,39,9,1);fill(7,45,61,7,1);fill(0,27,7,7,3);
 
-const SHORT={'FLINDERS STATION':'FLINDERS ST','FED SQUARE':'FED SQ','ST PAULS CATHEDRAL':'ST PAULS','STATE LIBRARY':'LIBRARY','MELBOURNE CENTRAL':'MELB CENTRAL','TOWN HALL':'TOWN HALL','MYER':'MYER','CHINESE MUSEUM':'CHINATOWN','PARLIAMENT':'PARLIAMENT','QUEEN VIC MARKET':'MARKET','OLD GAOL':'OLD GAOL','SOUTHERN CROSS':'STHN CROSS','CROWN':'CROWN','AUSTRALIA 108':'AUS 108','YOUR BABY\'S HOUSE':"BABY'S HOUSE",'AURORA + KAROMI':'KAROMI','QV':'QV','EUREKA TOWER':'EUREKA','NGV':'NGV','VICTORIA POLICE':'POLICE HQ','GPO':'GPO','EMPORIUM':'EMPORIUM','RMIT':'RMIT','FLAGSTAFF STATION':'STATION','SEA LIFE':'SEA LIFE'};
+const SHORT={'FLINDERS STATION':'FLINDERS ST','FED SQUARE':'FED SQ','ST PAULS CATHEDRAL':'ST PAULS','STATE LIBRARY':'LIBRARY','MELBOURNE CENTRAL':'MELB CENTRAL','TOWN HALL':'TOWN HALL','MYER':'MYER','CHINESE MUSEUM':'CHINATOWN','PARLIAMENT':'PARLIAMENT','QUEEN VIC MARKET':'MARKET','OLD GAOL':'OLD GAOL','SOUTHERN CROSS':'STHN CROSS','CROWN':'CROWN','AUSTRALIA 108':'AUS 108','男朋友家':'男朋友家','AURORA + KAROMI':'KAROMI','QV':'QV','EUREKA TOWER':'EUREKA','NGV':'NGV','VICTORIA POLICE':'POLICE HQ','GPO':'GPO','EMPORIUM':'EMPORIUM','RMIT':'RMIT','FLAGSTAFF STATION':'STATION','SEA LIFE':'SEA LIFE'};
 /* paint the whole city once */
 const world=document.createElement('canvas');world.width=W*16;world.height=H*16;
 const spots=[]; // trees, for the shake-free overlay
@@ -304,7 +306,7 @@ const paint=()=>{const old=g;g=world.getContext('2d');
   if(i<7&&i!==1)strip(x,17,7);if(i<6&&i!==1)strip(x,12,7,i>1&&i<5?3:4);if(i<6){if(i!==2&&i!==3)strip(x,7,7);strip(x,i===2?0:3,7,i===2?2:3);if(i!==2)strip(x,0,7,2)}}
  strip(63,12,8,4);strip(1,22,5);strip(1,27,5);strip(1,32,5);strip(1,47,5);strip(1,52,5);strip(18,70,16);strip(41,71,5);strip(18,75,16);strip(1,75,15);strip(41,76,5);strip(18,80,16);strip(1,80,15);strip(41,81,5);
  for(const l of LM)l[6](l[1]*16,l[2]*16);
- for(const l of LM){const s=SHORT[l[0]];if(!s)continue;const w=s.length*8+4,x=l[1]*16+l[3]*8-w/2|0,y=(l[2]+l[4])*16-12;F(K,x-1,y-1,w+2,12);F('#fffaf0',x,y,w,10);txt(s,x+2,y+1,K)}
+ for(const l of LM){const s=SHORT[l[0]];if(!s)continue;const z=tw(s)>s.length?4:0,w=tw(s)*8+4,x=l[1]*16+l[3]*8-w/2|0,y=(l[2]+l[4])*16-12-z;F(K,x-1,y-1,w+2,12+z);F('#fffaf0',x,y,w,10+z);txt(s,x+2,y+1+z/2,K)}
  /* laneway colour */
  for(let j=0;j<3;j++){const y=(53+j)*16,x=58*16;for(let i=0;i<7;i++){F(['#ff5d8f','#ffcf3f','#3fd0d8','#9be15d','#b06bff'][(i+j*2)%5],x+(i%2?13:0),y+i*2+1,3,3)}}
  for(const[x,y,h]of[[48,53,3],[48,49,3],[38,31,3],[38,35,3]])for(let j=0;j<h;j++){D('#e23d5b',x*16+4,(y+j)*16+5,3);D('#fff6e0',x*16+12,(y+j)*16+11,3)}
@@ -352,7 +354,7 @@ const check=()=>{if(!stop()||!S.met||S.open)return;const p=where();if(!p||S.gps&
  else if(S.near&&!stop().inside&&d<=spotR()){S.open=1;save();buzz();run(()=>say(stop().final?["This is the spot!","Press A to unscramble your letters."]:["This is the spot!","Press A when you're ready."]))}};
 
 /* where am I, in words */
-const place=()=>{const l=LANES.find(([,x,y,h])=>S.x===x&&S.y>=y&&S.y<y+h);if(l)return l[0];if(S.x>=9&&S.x<=13&&S.y>=26&&S.y<=28)return "BABY'S HOUSE";if(G[S.y][S.x]===5||S.y>61&&(S.x===52||S.x===53))return S.x>50?(S.y<68?'PRINCES BRIDGE':'ST KILDA RD'):S.x===34?'SANDRIDGE BR.':NS[(S.x-X0)/9|0];
+const place=()=>{const l=LANES.find(([,x,y,h])=>S.x===x&&S.y>=y&&S.y<y+h);if(l)return l[0];if(S.x>=9&&S.x<=13&&S.y>=26&&S.y<=28)return '男朋友家';if(G[S.y][S.x]===5||S.y>61&&(S.x===52||S.x===53))return S.x>50?(S.y<68?'PRINCES BRIDGE':'ST KILDA RD'):S.x===34?'SANDRIDGE BR.':NS[(S.x-X0)/9|0];
  const i=(S.x-X0)/9,k=(S.y-Y0)/9,V=G[S.y][S.x]===1&&S.x>=X0&&(S.x-X0)%9<2&&i<9,Hz=S.y>=Y0&&S.y<58&&S.x>=X0&&S.x<81;
  const hn=Hz?((S.y-Y0)%9<2?EW[k|0]:(S.y-Y0)%9===5?LT[k|0]:''):S.y===10||S.y===11?'FRANKLIN ST':S.y===15&&S.x>26&&S.x<52?"A'BECKETT ST":'';
  if((S.y===73||S.y===74)&&S.x>16&&S.x<52)return 'SOUTHBANK BLVD';if(V&&hn)return S.d==='up'||S.d==='down'?NS[i|0]:hn;if(V)return NS[i|0];if(hn)return hn;
