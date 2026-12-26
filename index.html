@@ -69,7 +69,7 @@ const HUNT={
  spot:20,              // metres from the exact spot: the question opens. Phone GPS is rarely better than 10 to 20 m.
  imHere:true,          // when GPS is too weak to get that close (indoors), let her say she's at the spot
  start:{name:"AUSTRALIA 108",lat:-37.8229475,lon:144.963998},   // where she begins: 70 Southbank Blvd
- intro:["Happy birthday! We start here, under Australia 108.","Six places in the city are waiting for you. Five of them hide a birthday gift and a secret letter.","Follow each clue. When you get close, I'll tell you exactly where to stand.","Keep every letter. At the last place, you'll need to put them in the right order. Good luck, Birthday Girl!"],
+ intro:["Happy birthday! We start here, under Australia 108.","Six places in the city are waiting for you. Five of them hide a birthday gift and some secret letters.","Follow each clue. When you get close, I'll tell you exactly where to stand.","Keep them all. At the last place, you'll need to put everything in the right order. Good luck, Birthday Girl!"],
  stops:[
   {name:"QV",lat:-37.81107,lon:144.96468,                  // left (Swanston St) side of QV. SAMPLE spot: record the real one under the canopy
    spotR:35,               // the whole left side of the building counts
@@ -77,38 +77,38 @@ const HUNT={
    go:"Cross the river and walk up Swanston Street to QV, on the corner of Lonsdale. Find a red sky full of round windows.",
    near:"Go to the left side of the QV building. Find the red canopy with the round windows and stand right underneath it. Look up!",
    task:{camera:.85,canopy:[3,4,5]},   // camera: fill the screen with red (85%). If there's no camera: memory game, three rounds
-   gift:{shape:"flower"},code:"H"},
+   gift:{shape:"flower"},code:"R'Y"},
   {name:"MELBOURNE CENTRAL",lat:-37.81035,lon:144.96300,   // SAMPLE spot: record the real one under the clock
    go:"Keep walking up Swanston Street to the glass cone that hides an old brick tower.",
    near:"Press A to go inside. Find the giant pocket watch hanging under the cone, and stand right beneath it.",
    inside:"melbcentral",   // she goes in and walks to the clock on an indoor map
    task:{ask:"How many koalas are on the back of the clock?",answer:"3"},
-   gift:{shape:"box"},code:"P"},
+   gift:{shape:"box"},code:"T!B"},
   {name:"KAROMI CAFE",lat:-37.8097568,lon:144.9627921,     // downstairs in Aurora, 224 La Trobe St. SAMPLE spot
    nearR:40,               // it's right across the road from the clock, so the near clue waits until she's closer
    inside:"karomi",        // she goes downstairs and walks to the counter
    go:"Your best friend works here. Head out to La Trobe Street and look up at the tall Aurora tower.",
    near:"Press A to go downstairs in the Aurora building. Find the cafe and say hi!",
    task:{ask:"Ask your best friend for the secret word.",answer:"DOUBLE TARO PURPLE RICE"},
-   gift:{shape:"bag"},code:"Y"},
+   gift:{shape:"bag"},code:"ASI"},
   {name:"QUEEN VIC MARKET",lat:-37.80750,lon:144.95716,   // SAMPLE spot: record the real one at the oyster stall
    go:"Next, walk north-west to the city's big old market. Something fresh from the sea is waiting for you.",
    near:"Find the Meat and Fish Hall, and look for the oysters.",                         // SAMPLE
    view:"market",          // the case is solved in front of the market stalls
    task:{mystery:true},    // detective case: who stole the pearl from the oyster stall?
-   gift:{shape:"oyster"},code:"A"},
+   gift:{shape:"oyster"},code:"HMD"},
   {name:"FLAGSTAFF GARDENS",lat:-37.81112,lon:144.95470,   // SAMPLE spot
    go:"Walk south from the market to the oldest park in the city.",
    near:"Find the lawn where the dogs come to play.",                                   // SAMPLE
    task:{dogs:"MILOKUMA",catchAll:true,answers:["KUMAMILO","MILOKUMA"],sep:4,names:"KUMA & MILO"},   // catch every dog, then spell both names; an & sits between the two in the answer box
-   gift:{shape:"bear"},code:"P"},
+   gift:{shape:"bear"},code:"YIT"},
   {name:"男朋友家",lat:-37.81422,lon:144.95268,     // the top right (north-east) of the four towers. SAMPLE spot: record the real one
    tile:[12,27],           // on the game map: the walkway beside the top right tower
    go:"Last stop! Head to 男朋友家, the four tall towers on Spencer Street, between Lonsdale and Little Lonsdale.",
    near:"Welcome to 男朋友家! Walk into the cross-shaped walkway between the four towers. His tower is the top right one.",
    final:true}],
- finalAsk:"Unscramble your five letters into one word.",
- finalAnswer:"HAPPY",   // her letters, in the order collected, are P Y H A P
+ finalAsk:"Unscramble it all:",
+ finalAnswer:"IT'S MY BIRTHDAY!",   // she collects R'Y T!B ASI HMD YIT; spaces show as gaps in the answer box
  prizeX:null,          // where the gift is on the floor plan, e.g. {x:500,y:340} (plan is 677 wide, 1006 tall). null = no X yet
  prize:["Happy birthday!","Your treasure map is hidden right here. Look under the ... (SAMPLE: write where to look)"]
 };
@@ -385,16 +385,16 @@ const open=f=>new Promise(res=>{ui=f(v=>{ui=null;res(v)})});
 const say=async(...a)=>{for(const s of a.flat()){const L=wrap(s);for(let i=0;i<L.length;i+=3)await page(L.slice(i,i+3))}};
 const page=L=>open(done=>{const full=L.join(' ').length+2;let n=0;live.textContent=L.join(' ');return{draw(){if(n<full){n+=.7;if(T%4===0)beep(420+Math.random()*60,.02,0,'square',.015)}box(0,96,160,48);let k=n|0;L.forEach((l,i)=>{txt(l.slice(0,Math.max(0,k)),8,103+i*12,INK);k-=l.length});if(n>=full&&T%40<26)R(RED,148,134,5,5)},key(k){if(k!=='a'&&k!=='b')return;if(n<full)n=full;else{beep(660);done()}}}});
 const choose=(q,o)=>open(done=>{let i=0;live.textContent=q+' '+o.join(', ');const L=wrap(q),h=L.length*11+o.length*15+16,y=144-h;const oy=y+10+L.length*11;return{draw(){box(0,y,160,h);L.forEach((l,j)=>txt(l,8,y+8+j*11,INK));o.forEach((s,j)=>{if(j===i)R('#ffcf3f',6,oy+j*15-2,148,12);txt(s,18,oy+j*15,INK);if(j===i)R(RED,9,oy+j*15+2,4,4)})},key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?o.length-1:1))%o.length;live.textContent=o[i];beep(520)}if(k==='a'){beep(660);done(i)}},tap(x,yy){const j=Math.floor((yy-oy+3)/15);if(o[j]){i=j;beep(660);done(j)}}}});
-const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-const type=(q,max,sep=0,hint='')=>open(done=>{let v='',i=0;const L=wrap(q,19);live.textContent=q+' Type it on your keyboard, then press Enter.';
- const put=c=>{if(v.length<max){v+=c;beep(700)}},del=()=>{v=v.slice(0,-1);beep(300)},act=()=>i<36?put(CH[i]):i<40?del():v?done(v):beep(200);
- return{text:1,draw(){R('#33204d',0,0,160,144);L.slice(0,hint?2:3).forEach((l,j)=>txt(l,4,4+j*10,'#ffd7de'));if(hint){const hx=80-hint.length*6;[...hint].forEach((ch,j)=>{R('#ffcf3f',hx+j*12,24,10,11);txt(ch,hx+j*12+1,26,'#33204d')})};const n=Math.min(max,16),o=Math.max(0,Math.min(v.length,max-1)-n+1),gap=sep&&!o?1:0,w=Math.min(14,150/(n+gap)|0),x0=80-w*(n+gap)/2;for(let j=0;j<n;j++){const q=o+j,cx=x0+(j+(gap&&q>=sep?1:0))*w;R(q===v.length&&T%30<18?'#ffcf3f':'#ff6f86',cx+1,49,w-2,2);if(v[q])txt(v[q],cx+w/2-4,39,'#fff')}if(gap)txt('&',x0+sep*w+w/2-4,39,'#ffcf3f');
-  for(let j=0;j<36;j++){const x=8+j%9*16,y=56+(j/9|0)*16;if(j===i)R('#ffcf3f',x,y,16,15);txt(CH[j],x+4,y+4,j===i?INK:'#fff')}
-  const e=i>35,d=i<40;R(e&&d?'#ffcf3f':'#5a4480',8,123,64,15);txt('DELETE',16,127,e&&d?INK:'#fff');R(e&&!d?'#ffcf3f':'#5a4480',88,123,64,15);txt('DONE',104,127,e&&!d?INK:'#fff')},
- key(k){const c=i%9,b=i>35;if(k==='a')return act();if(k==='b')return v?del():done(null);if(k==='left')i=b?36:i-c+(c+8)%9;if(k==='right')i=b?41:i-c+(c+1)%9;if(k==='up')i=b?(i<40?29:33):i<9?(c<5?36:41):i-9;if(k==='down')i=b?(i<40?2:6):i>26?(c<5?36:41):i+9;beep(520,.03)},
- char(c){c=c.toUpperCase();if(CH.includes(c))put(c)},enter(){v?done(v):beep(200)},back:del,
- tap(x,y){if(y>122){i=x<80?36:41;act()}else if(y>=52){const c=(x-8)/16|0,r=(y-54)/17|0;if(c>=0&&c<9&&r>=0&&r<4){i=r*9+c;act()}}}}});
-const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'!&?";
+const type=(q,max,gaps=[],hint='')=>open(done=>{let v='',i=0;const L=wrap(q,19);live.textContent=q+' Type it on your keyboard, then press Enter.';
+ const put=c=>{if(v.length<max){v+=c;beep(700)}},del=()=>{v=v.slice(0,-1);beep(300)},act=()=>i<40?put(CH[i]):i===40?del():v?done(v):beep(200);
+ return{text:1,draw(){R('#33204d',0,0,160,144);L.slice(0,hint?2:3).forEach((l,j)=>txt(l,4,4+j*10,'#ffd7de'));if(hint){const sp=Math.min(12,152/hint.length|0),hx=80-hint.length*sp/2;[...hint].forEach((ch,j)=>{R('#ffcf3f',hx+j*sp,24,sp-1,11);txt(ch,hx+j*sp+(sp-9)/2,26,'#33204d')})};const n=Math.min(max,16),o=Math.max(0,Math.min(v.length,max-1)-n+1),G=o?[]:gaps,w=Math.min(14,150/(n+G.length)|0),x0=80-w*(n+G.length)/2;for(let j=0;j<n;j++){const q=o+j,cx=x0+(j+G.filter(g=>g[0]<=q).length)*w;R(q===v.length&&T%30<18?'#ffcf3f':'#ff6f86',cx+1,49,w-2,2);if(v[q])txt(v[q],cx+w/2-4,39,'#fff')}G.forEach(([p,ch],k)=>{if(ch!==' ')txt(ch,x0+(p+k)*w+w/2-4,39,'#ffcf3f')});
+  for(let j=0;j<40;j++){const x=5+j%10*15,y=56+(j/10|0)*16;if(j===i)R('#ffcf3f',x,y,15,15);txt(CH[j],x+4,y+4,j===i?INK:'#fff')}
+  const e=i>39,d=i===40;R(e&&d?'#ffcf3f':'#5a4480',8,123,64,15);txt('DELETE',16,127,e&&d?INK:'#fff');R(e&&!d?'#ffcf3f':'#5a4480',88,123,64,15);txt('DONE',104,127,e&&!d?INK:'#fff')},
+ key(k){const c=i%10,b=i>39;if(k==='a')return act();if(k==='b')return v?del():done(null);if(k==='left')i=b?40:i-c+(c+9)%10;if(k==='right')i=b?41:i-c+(c+1)%10;if(k==='up')i=b?(i===40?32:37):i<10?(c<5?40:41):i-10;if(k==='down')i=b?(i===40?2:7):i>29?(c<5?40:41):i+10;beep(520,.03)},
+ char(c){c=c.toUpperCase().replace(/[\u2018\u2019]/g,"'");if(CH.includes(c))put(c)},enter(){v?done(v):beep(200)},back:del,
+ tap(x,y){if(y>122){i=x<80?40:41;act()}else if(y>=52){const c=(x-5)/15|0,r=(y-56)/16|0;if(c>=0&&c<10&&r>=0&&r<4){i=r*10+c;act()}}}}});
+const norm=s=>s.toUpperCase().replace(/[\u2018\u2019]/g,"'").replace(/[^A-Z0-9'!&?]/g,'');
 /* the dance machine */
 const dance=n=>open(done=>{const Q=['up','right','down','left'],seq=Array.from({length:n},()=>Math.random()*4|0);let ph=0,t=T+30,i=0,hit=-1,ht=0;const note=[523,659,392,440];
  const arrow=(d,x,y,c)=>{for(let k=0;k<8;k++){const w=2+k*2,a=k-8;d===0?R(c,x-w/2,y+a,w,1):d===2?R(c,x-w/2,y-a,w,1):d===1?R(c,x-a,y-w/2,1,w):R(c,x+a,y-w/2,1,w)}const h={0:[-3,0,6,7],2:[-3,-7,6,7],1:[-7,-3,7,6],3:[0,-3,7,6]}[d];R(c,x+h[0],y+h[1],h[2],h[3])};
@@ -561,7 +561,7 @@ const SIL={
  oyster:c=>{for(let j=0;j<9;j++){const w=Math.round(7*Math.sqrt(1-((j-4)/5)**2));R(c,8-w,5+j,w*2,1)}R(c,6,13,4,2);R(c,1,9,14,2)},
  ring:c=>{for(let a=0;a<40;a++){const q=a/40*6.283;R(c,8+Math.cos(q)*5,10+Math.sin(q)*4.5,2,2)}R(c,6,1,4,2);R(c,5,3,6,1);R(c,6,4,4,1);R(c,7,5,2,1)}};
 const sil=(s,x,y,k,c,glow)=>{const f=SIL[s]||SIL.box;g.save();g.translate(x,y);g.scale(k,k);if(glow)for(const[a,b]of[[-.5,0],[.5,0],[0,-.5],[0,.5]]){g.save();g.translate(a,b);f(glow);g.restore()}f(c);g.restore()};
-const giftScreen=s=>open(done=>{const t0=T;return{draw(){R(INK,0,0,160,144);for(let i=0;i<14;i++){const q=i/14*6.283+(calm?0:T/90);R('#5a4480',80+Math.cos(q)*52,58+Math.sin(q)*36,3,3)}mid('YOU UNLOCKED',6,'#ffcf3f');mid('A BIRTHDAY GIFT!',18,'#fffaf0');sil(s.gift?.shape,48,28,4,'#1a1030','#ffcf3f');if(T%40<20){R('#fff',44,34,2,2);R('#fff',114,70,2,2)}box(0,104,160,40);txt('YOUR LETTER:',8,113,INK);g.save();g.translate(112,110);g.scale(2,2);txt(s.code,0,0,RED);g.restore();txt('Keep it safe!',8,128,INK)},key(k){if(T-t0>30&&(k==='a'||k==='b'))done()}}});
+const giftScreen=s=>open(done=>{const t0=T;return{draw(){R(INK,0,0,160,144);for(let i=0;i<14;i++){const q=i/14*6.283+(calm?0:T/90);R('#5a4480',80+Math.cos(q)*52,58+Math.sin(q)*36,3,3)}mid('YOU UNLOCKED',6,'#ffcf3f');mid('A BIRTHDAY GIFT!',18,'#fffaf0');sil(s.gift?.shape,48,28,4,'#1a1030','#ffcf3f');if(T%40<20){R('#fff',44,34,2,2);R('#fff',114,70,2,2)}box(0,104,160,40);txt('YOU GOT:',8,113,INK);g.save();g.translate(80-s.code.length*8,124);g.scale(2,2);txt(s.code,0,0,RED);g.restore()},key(k){if(T-t0>30&&(k==='a'||k==='b'))done()}}});
 /* the apartment floor plan, as the final treasure map. Plan units: 677 x 1006 */
 const planScene=()=>{R('#f6e3b4',0,16,160,128);for(let i=0;i<30;i++)R('#e8cf98',(i*53)%160,16+(i*37)%128,3,1);
  const s=124/1006,X=80-677*s/2,Y=18,P=(x,y,w,h,col)=>R(col,X+x*s,Y+y*s,Math.max(1,w*s),Math.max(1,h*s)),O=(x,y,r,col)=>D(col,X+x*s|0,Y+y*s|0,Math.max(1,r*s|0));
@@ -579,13 +579,13 @@ const prizeScreen=()=>open(done=>({draw(){R('#ffcf3f',0,0,160,144);R(K,20,14,120
 const win=async()=>{S.won=1;S.n++;S.open=0;S.near=0;save();tune([523,659,784,1047,1319]);await party();await say(HUNT.prize)};
 const pass=async s=>{S.n++;S.open=0;S.near=0;save();tune(WIN);await giftScreen(s);await say(['Next clue...',stop().go])};
 const task=async()=>{const s=stop();
- if(s.final){const v=await type(HUNT.finalAsk,CODES.length);if(v===null)return;if(norm(v)!==norm(CODES)){tune(BAD);return say("Not quite. Look at your letters in the bag and try another order!")}return win()}
+ if(s.final){const gaps=[];let k=0;for(const ch of (HUNT.finalAnswer||'')){if(ch===' ')gaps.push([k,' ']);else if(norm(ch))k++}const v=await type(HUNT.finalAsk,norm(CODES).length,gaps,GIFTS.map(g=>g.code).join(''));if(v===null)return;if(norm(v)!==norm(CODES)){tune(BAD);return say("Not quite. Every letter and mark counts. Try another order!")}return win()}
  const t=s.task;
  if(t.ask){const v=await type(t.ask,norm(t.answer).length);if(v===null)return;if(norm(v)!==norm(t.answer)){tune(BAD);return say("That's not it. Look around you and try again!")}}
  if(t.quiz)for(const q of t.quiz)while(true){const v=await choose(q.q,q.o);if(v===q.a){tune([659,784]);break}tune(BAD);await say("Hmm, that's not how I remember it!")}
  if(t.mystery){await say(['Oh no! Someone stole the pearl from the oyster stall!','Four stallholders were nearby. Only the thief will lie to you. Everyone else tells the truth.','Question them, look at the clues, then name the thief.']);const Q=[['DOT',"I was frying doughnuts all morning. And I saw Fern take the pearl!"],['FERN',"Don't listen to Dot. Dot is lying!"],['BRIE',"I didn't take it. I never left my cheese."],['PIP',"It wasn't Dot. Dot never left the doughnut van."]];
   while(true){const v=await choose('What will you do?',['ASK DOT','ASK FERN','ASK BRIE','ASK PIP','LOOK AT THE STALL','NAME THE THIEF']);if(v<4){await say(Q[v][0]+': '+Q[v][1]);continue}if(v===4){await say(['The pearl is gone. Only an empty shell is left.','Wet footprints lead away from the ice.','Remember: only the thief lies.']);continue}const a=await choose('Who took the pearl?',['DOT','FERN','BRIE','PIP']);if(a===1){tune([523,659,784]);await say(['FERN: Fine, it was me! I wanted it for a bouquet...','She hands back the pearl. Case closed, detective!']);break}tune(BAD);await say("That doesn't add up. Check who could be lying!")}}
- if(t.dogs&&t.catchAll){await say(['Dogs are running loose all over the gardens!','Catch every one of them. Walk with the D-pad and touch a dog to catch it.','Then use the letters on their tags to answer a question.']);const v=await dogGame(t.dogs,'',true);if(!v)return;await say(['You caught them all!','Which two dogs does your boyfriend love the most?','Spell their names with the letters you caught.']);const ok=(t.answers||[t.dogs]).map(norm);while(true){const w=await type(t.answers?"Which 2 dogs does he love most?":"What's our dog's name?",norm(t.dogs).length,t.sep||0,v);if(w===null)return;if(ok.includes(norm(w)))break;tune(BAD);await say(t.answers?"Not those two! Try the letters in another order.":"That's not our dog's name! Try the letters in another order.")}tune([659,784]);await say([(t.names||norm(t.dogs))+(t.answers?'! Good dogs!':'! Good dog!')])}
+ if(t.dogs&&t.catchAll){await say(['Dogs are running loose all over the gardens!','Catch every one of them. Walk with the D-pad and touch a dog to catch it.','Then use the letters on their tags to answer a question.']);const v=await dogGame(t.dogs,'',true);if(!v)return;await say(['You caught them all!','Which two dogs does your boyfriend love the most?','Spell their names with the letters you caught.']);const ok=(t.answers||[t.dogs]).map(norm);while(true){const w=await type(t.answers?"Which 2 dogs does he love most?":"What's our dog's name?",norm(t.dogs).length,t.sep?[[t.sep,'&']]:[],v);if(w===null)return;if(ok.includes(norm(w)))break;tune(BAD);await say(t.answers?"Not those two! Try the letters in another order.":"That's not our dog's name! Try the letters in another order.")}tune([659,784]);await say([(t.names||norm(t.dogs))+(t.answers?'! Good dogs!':'! Good dog!')])}
  if(t.dogs&&!t.catchAll){await say(['Dogs are running loose all over the gardens!','Each one wears a letter tag. Catch them in the order that spells the name of our favourite dog.','Walk with the D-pad. Catch the wrong dog and they all run off again!']);const v=await dogGame(t.dogs,t.decoys);if(!v)return;await say([norm(t.dogs)+'! Good dog!'])}
  if(t.shells){await say(['Fresh oysters! One of them hides a pearl.','Watch which one it goes under, follow it while they shuffle, then pick it.']);for(const n of t.shells){const v=await shellGame(n);if(v===null)return;if(!v){tune(BAD);return say('Wrong shell! Press A to try again.')}tune([659,784]);if(n!==t.shells.at(-1))await say('You found it! Faster this time...')}}
  if(t.lookout){await say(['Long ago this hill was the signal station.','Lookouts watched the bay for ships, and sent messages with flags and lamps.','Hold your phone up like a telescope and turn to face the bay. Find the ship!']);const v=await lookout(t.lookout);if(!v)return;await say(['There she is!','The ship is flashing its lamp at you. Each flash is a dot or a dash. Read the message with the code book.'])}
@@ -658,7 +658,7 @@ const frame=()=>{T++;let st=0,px,py;
 const KM={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',z:'a',' ':'a',Enter:'a',x:'b',Escape:'b',Backspace:'b',m:'map',i:'bag'};
 const hold=k=>{if(!V[k])return press(k);if(!held.includes(k))held.push(k);if(ui)ui.key(k);else if(!busy&&!walk)step(k)},free=k=>{const i=held.indexOf(k);if(i>=0)held.splice(i,1)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const btn=e.target.closest?.('button');if(btn&&(e.key==='Enter'||e.key===' '))return;
- if(ui?.text&&e.key===' '){e.preventDefault();return}if(ui?.text&&(e.key.length===1&&/[a-z0-9]/i.test(e.key)||e.key==='Enter'||e.key==='Backspace')){e.preventDefault();return e.key==='Enter'?e.repeat||ui.enter():e.key==='Backspace'?ui.back():ui.char(e.key)}
+ if(ui?.text&&e.key===' '){e.preventDefault();return}if(ui?.text&&(e.key.length===1&&/[a-z0-9'!&?\u2019]/i.test(e.key)||e.key==='Enter'||e.key==='Backspace')){e.preventDefault();return e.key==='Enter'?e.repeat||ui.enter():e.key==='Backspace'?ui.back():ui.char(e.key)}
  const k=KM[e.key.length===1?e.key.toLowerCase():e.key];if(k){e.preventDefault();if(!e.repeat||ui&&V[k])hold(k)}});
 addEventListener('keyup',e=>free(KM[e.key.length===1?e.key.toLowerCase():e.key]));
 addEventListener('blur',()=>held.length=0);
