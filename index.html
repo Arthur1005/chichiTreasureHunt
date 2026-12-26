@@ -100,7 +100,7 @@ const HUNT={
   {name:"FLAGSTAFF GARDENS",lat:-37.81112,lon:144.95470,   // SAMPLE spot
    go:"Walk south from the market to the oldest park in the city.",
    near:"Find the lawn where the dogs come to play.",                                   // SAMPLE
-   task:{dogs:"KUMA",decoys:"BOY"},   // catch the dogs whose tags spell the name, in order. decoys = extra tags
+   task:{dogs:"KUMA",catchAll:true},   // catch every dog (any order), then spell the name from their letter tags
    gift:{shape:"bear"},code:"P"},
   {name:"男朋友家",lat:-37.81422,lon:144.95268,     // the top right (north-east) of the four towers. SAMPLE spot: record the real one
    tile:[12,27],           // on the game map: the walkway beside the top right tower
@@ -324,12 +324,19 @@ paint();
 /* moving things: trams and river light */
 const tramH=(x,y,c)=>{F(K,x,y,46,20);F('#fff3d6',x+1,y+1,44,9);F(c,x+1,y+10,44,7);wins('#5b7fa8',x+4,y+3,40,6,8,7,6,5);F('#ffcf3f',x+1,y+9,44,1);F('#ffe27a',x+43,y+11,2,3);F(K,x+7,y+18,8,3);F(K,x+31,y+18,8,3);F(K,x+20,y-4,1,4);F(K,x+17,y-5,8,1)};
 const tramV=(x,y,c)=>{F(K,x,y,16,38);F('#fff3d6',x+1,y+1,14,24);F(c,x+1,y+25,14,11);F('#5b7fa8',x+3,y+15,10,9);F('#c9bfa6',x+4,y+3,8,8);F('#ffe27a',x+2,y+29,3,3);F('#ffe27a',x+11,y+29,3,3);F(K,x+4,y+36,8,2)};
+const dogCute=(x,y,p,flip,step)=>{g.save();g.translate(flip?x+15:x,y+3);g.scale(flip?-1:1,1);const f=p.f,w=p.w,a=step>0?1:0,b=step<0?1:0;
+ R(K,0,2,3,5);R(f,1,3,1,3);R(K,1,0,2,3);R(f,1,1,1,1);
+ for(const[lx,o]of[[2,a],[4,b],[7,b],[9,a]]){R(K,lx,9,2,3-o);R(w,lx,9,1,1)}
+ R(K,1,5,10,5);R(f,2,6,8,3);R(w,3,8,5,1);
+ R(K,6,-3,3,4);R(f,7,-2,1,2);R('#ff9aa9',7,-1,1,1);R(K,11,-3,3,4);R(f,12,-2,1,2);R('#ff9aa9',12,-1,1,1);
+ R(K,5,0,10,8);R(K,6,-1,8,1);R(f,6,0,8,7);R(f,5,1,1,5);R(w,9,4,5,3);R(w,6,6,8,1);
+ R(K,13,3,2,2);R(K,9,2,2,2);R('#ffffff',9,2,1,1);R('#ff8fb0',7,5,2,1);R(K,11,6,2,1);R('#e23d5b',6,7,4,1);R('#ffcf3f',7,8,1,1);if(step)R('#ff6f86',12,7,1,1);g.restore()};
 const dogMini=(x,y,p,flip,step)=>{g.save();g.translate(flip?x+15:x,y);g.scale(flip?-1:1,1);const f=p.f,w=p.w,a=step>0?1:0,b=step<0?1:0;
  R(K,0,1,3,3);R(f,1,2,1,1);for(const[lx,o]of[[2,a],[4,b],[8,b],[10,a]])R(K,lx,7,2,3-o);R(K,1,3,11,5);R(f,2,4,9,3);R(w,4,6,5,1);
  R(K,8,0,6,6);R(f,9,1,4,4);R(K,9,-2,2,2);R(K,12,-2,2,2);R(f,10,-1,1,1);R(f,12,-1,1,1);R(K,13,2,2,3);R(w,12,3,2,2);R(K,14,2,1,1);R(K,11,2,1,1);R('#e23d5b',8,5,3,1);if(step)R('#ff8fb0',13,5,1,1);g.restore()};
 const parkLife=(cx,cy)=>{const X=20*16+8-cx,Y=15*16-8-cy;if(X<-80||X>240||Y<-80||Y>210)return;const t=calm?0:T;
  for(let i=0;i<8;i++){const q=i/8*6.283,r=(t*.2+i*2)%6;R('#a9dcf5',X+Math.cos(q)*r,Y+Math.sin(q)*r*.8,1,1)}for(let i=0;i<4;i++){const k=(t*.5+i*4)%10;R('#ffffff',X+((i%3)-1)*k*.2,Y-2-k*(1-k/12)*1.6,1,1)}
- const dog=(x,y,c,flip,run)=>dogMini(x-7|0,y-6|0,DOGC[c],flip,run?((t>>3)%2?1:-1):0);
+ const dog=(x,y,c,flip,run)=>dogCute(x-7|0,y-8|0,DOGC[c],flip,run?((t>>3)%2?1:-1):0);
  const a=t*.03;dog(X+Math.cos(a)*27,Y+Math.sin(a)*20+2,0,Math.sin(a)>0,1);
  const bx=X-20+Math.abs(Math.sin(t/55))*40,by=Y+36-Math.abs(Math.sin(t/14))*6;D(K,bx,by,2);D('#ffcf3f',bx,by,1);const lag=X-20+Math.abs(Math.sin((t-22)/55))*40;dog(lag,Y+38,3,Math.cos((t-22)/55)*Math.sin((t-22)/55)<0,1);
  dog(X+36,Y+6,1,true,0);if((t>>3)%2)R(K,X+42,Y+1,2,1);
@@ -454,17 +461,17 @@ const dogSpr=(x,y,p,flip,step)=>{g.save();g.translate(flip?x+24:x,y-3);g.scale(f
  R(K,3,6,15,8);R(f,4,7,13,6);R(w,7,11,8,2);R('#e23d5b',15,7,3,2);
  D(K,18,5,5);D(f,18,5,4);R(K,14,0,3,4);R(f,15,1,1,3);R(K,19,0,3,4);R(f,20,1,1,3);
  R(K,20,5,5,5);R(w,21,6,3,3);R(w,17,7,3,2);R(K,23,5,2,2);R(K,19,4,1,2);R('#fffaf0',19,4,1,1);if(step)R('#ff8fb0',21,10,2,2);g.restore()};
-const dogGame=(name,decoys)=>open(done=>{const W=norm(name),tags=[...W,...norm(decoys||'')];let got=0,msg=0,mx='',me={x:72,y:100,d:'up'};
+const dogGame=(name,decoys,all)=>open(done=>{const W=norm(name),tags=all?[...W].sort(()=>Math.random()-.5):[...W,...norm(decoys||'')],caught=[];let got=0,msg=0,mx='',me={x:72,y:100,d:'up'};
  const dogs=tags.map((t,i)=>({t,x:14+(i*41)%120,y:30+(i*23)%70,vx:0,vy:0,c:DOGC[i%DOGC.length],turn:0,out:false}));const scatter=()=>dogs.forEach(d=>{d.out=false;d.x=10+Math.random()*130;d.y=28+Math.random()*80});scatter();
- window.__dg={dogs,me};live.textContent='Catch the dogs in the order their tags spell the name.';
+ window.__dg={dogs,me};live.textContent=all?'Catch every dog.':'Catch the dogs in the order their tags spell the name.';
  return{draw(){R('#94cf6b',0,16,160,128);for(let i=0;i<40;i++)R('#7fbf5c',(i*37)%160,16+(i*53)%128,2,1);for(const[x,y]of[[2,20],[140,22],[4,118],[142,116],[70,18]])tree(x,y);
   if(held.length){const v=V[held.at(-1)];me.d=held.at(-1);me.x=Math.max(4,Math.min(140,me.x+v[0]*1.3));me.y=Math.max(24,Math.min(122,me.y+v[1]*1.3))}
   for(const d of dogs){if(d.out)continue;const dx=d.x+4-me.x,dy=d.y-me.y,dd=Math.hypot(dx,dy);if(dd<34){d.vx=dx/dd*1.05;d.vy=dy/dd*1.05}else if(T>d.turn){const a=Math.random()*6.283;d.vx=Math.cos(a)*.5;d.vy=Math.sin(a)*.5;d.turn=T+50+Math.random()*80}
    d.x+=d.vx;d.y+=d.vy;if(d.x<2||d.x>134){d.vx*=-1;d.x=Math.max(2,Math.min(134,d.x))}if(d.y<28||d.y>124){d.vy*=-1;d.y=Math.max(28,Math.min(124,d.y))}
-   if(dd<11&&!msg){if(d.t===W[got]){d.out=true;got++;tune([659,880]);if(got===W.length){setTimeout(()=>done(true),500)}}else{tune(BAD);msg=70;mx='WRONG DOG!';got=0;scatter()}}}
-  const all=[...dogs.filter(d=>!d.out).map(d=>[d.y,()=>{const st=Math.hypot(d.vx,d.vy)>.2?((T>>3)%2?1:-1):0;dogSpr(d.x|0,d.y|0,d.c,d.vx<0,st);R(K,(d.x|0)+7,(d.y|0)-14,10,10);R('#fffaf0',(d.x|0)+8,(d.y|0)-13,8,8);txt(d.t,(d.x|0)+8,(d.y|0)-13,RED)}]),[me.y,()=>spr(me.d==='up'?up:me.d==='down'?down:side,HER,me.x|0,(me.y|0)-4,me.d==='left',held.length?((T>>3)%2?1:-1):0)]];
-  all.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
-  R(INK,0,0,160,16);txt('CATCH:',4,4,'#fffaf0');for(let i=0;i<W.length;i++){R(i<got?'#ffcf3f':'#5a4480',56+i*12,3,10,10);if(i<got)txt(W[i],57+i*12,4,INK)}
+   if(dd<11&&!msg&&all){d.out=true;caught.push(d.t);got++;tune([659,880]);if(got===tags.length)setTimeout(()=>done(caught.join('')),500)}else if(dd<11&&!msg){if(d.t===W[got]){d.out=true;got++;tune([659,880]);if(got===W.length){setTimeout(()=>done(true),500)}}else{tune(BAD);msg=70;mx='WRONG DOG!';got=0;scatter()}}}
+  const L2=[...dogs.filter(d=>!d.out).map(d=>[d.y,()=>{const st=Math.hypot(d.vx,d.vy)>.2?((T>>3)%2?1:-1):0;dogCute(d.x|0,d.y|0,d.c,d.vx<0,st);R(K,(d.x|0)+3,(d.y|0)-11,10,10);R('#fffaf0',(d.x|0)+4,(d.y|0)-10,8,8);txt(d.t,(d.x|0)+4,(d.y|0)-10,RED)}]),[me.y,()=>spr(me.d==='up'?up:me.d==='down'?down:side,HER,me.x|0,(me.y|0)-4,me.d==='left',held.length?((T>>3)%2?1:-1):0)]];
+  L2.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
+  R(INK,0,0,160,16);txt('CATCH:',4,4,'#fffaf0');for(let i=0;i<W.length;i++){R(i<got?'#ffcf3f':'#5a4480',56+i*12,3,10,10);if(i<got)txt(all?caught[i]:W[i],57+i*12,4,INK)}
   if(msg){msg--;R(INK,0,128,160,16);mid(mx,132,'#ffcf3f')}},
  key(k){if(k==='b')done(null)}}});
 const SUS=[['DOT','DOUGHNUTS',{k:K,h:'#3a2a35',s:'#f2c096',r:'#e8435f',w:'#ffd35a',b:'#4a4360'}],['FERN','FLOWERS',{k:K,h:'#7a3f2c',s:'#ffd9b8',r:'#4f9d55',w:'#ff8fb0',b:'#3a5fb5'}],['BRIE','CHEESE',{k:K,h:'#d9b38c',s:'#f2c096',r:'#ffcf3f',w:'#fffaf0',b:'#4a4360'}],['PIP','FRUIT',{k:K,h:'#2b1a3d',s:'#c98a5a',r:'#f08a4a',w:'#9be15d',b:'#3a5fb5'}]];
@@ -578,7 +585,8 @@ const task=async()=>{const s=stop();
  if(t.quiz)for(const q of t.quiz)while(true){const v=await choose(q.q,q.o);if(v===q.a){tune([659,784]);break}tune(BAD);await say("Hmm, that's not how I remember it!")}
  if(t.mystery){await say(['Oh no! Someone stole the pearl from the oyster stall!','Four stallholders were nearby. Only the thief will lie to you. Everyone else tells the truth.','Question them, look at the clues, then name the thief.']);const Q=[['DOT',"I was frying doughnuts all morning. And I saw Fern take the pearl!"],['FERN',"Don't listen to Dot. Dot is lying!"],['BRIE',"I didn't take it. I never left my cheese."],['PIP',"It wasn't Dot. Dot never left the doughnut van."]];
   while(true){const v=await choose('What will you do?',['ASK DOT','ASK FERN','ASK BRIE','ASK PIP','LOOK AT THE STALL','NAME THE THIEF']);if(v<4){await say(Q[v][0]+': '+Q[v][1]);continue}if(v===4){await say(['The pearl is gone. Only an empty shell is left.','Wet footprints lead away from the ice.','Remember: only the thief lies.']);continue}const a=await choose('Who took the pearl?',['DOT','FERN','BRIE','PIP']);if(a===1){tune([523,659,784]);await say(['FERN: Fine, it was me! I wanted it for a bouquet...','She hands back the pearl. Case closed, detective!']);break}tune(BAD);await say("That doesn't add up. Check who could be lying!")}}
- if(t.dogs){await say(['Dogs are running loose all over the gardens!','Each one wears a letter tag. Catch them in the order that spells the name of our favourite dog.','Walk with the D-pad. Catch the wrong dog and they all run off again!']);const v=await dogGame(t.dogs,t.decoys);if(!v)return;await say([norm(t.dogs)+'! Good dog!'])}
+ if(t.dogs&&t.catchAll){await say(['Dogs are running loose all over the gardens!','Catch every one of them. Walk with the D-pad and touch a dog to catch it.','Then use the letters on their tags to spell the name of our favourite dog.']);const v=await dogGame(t.dogs,'',true);if(!v)return;await say(['You caught them all!','Their tags say: '+v.split('').join(' ')]);while(true){const w=await type("What's our dog's name?",norm(t.dogs).length);if(w===null)return;if(norm(w)===norm(t.dogs))break;tune(BAD);await say("That's not our dog's name! Try the letters in another order.")}tune([659,784]);await say([norm(t.dogs)+'! Good dog!'])}
+ if(t.dogs&&!t.catchAll){await say(['Dogs are running loose all over the gardens!','Each one wears a letter tag. Catch them in the order that spells the name of our favourite dog.','Walk with the D-pad. Catch the wrong dog and they all run off again!']);const v=await dogGame(t.dogs,t.decoys);if(!v)return;await say([norm(t.dogs)+'! Good dog!'])}
  if(t.shells){await say(['Fresh oysters! One of them hides a pearl.','Watch which one it goes under, follow it while they shuffle, then pick it.']);for(const n of t.shells){const v=await shellGame(n);if(v===null)return;if(!v){tune(BAD);return say('Wrong shell! Press A to try again.')}tune([659,784]);if(n!==t.shells.at(-1))await say('You found it! Faster this time...')}}
  if(t.lookout){await say(['Long ago this hill was the signal station.','Lookouts watched the bay for ships, and sent messages with flags and lamps.','Hold your phone up like a telescope and turn to face the bay. Find the ship!']);const v=await lookout(t.lookout);if(!v)return;await say(['There she is!','The ship is flashing its lamp at you. Each flash is a dot or a dash. Read the message with the code book.'])}
  if(t.morse){while(true){if(await signal(t.morse)===null)return;const m=await choose('What next?',['ANSWER','CODE BOOK','KEEP WATCHING']);if(m===1){await codeBook();continue}if(m!==0)continue;const v=await type('What did the ship say?',norm(t.morse).length);if(v===null)continue;if(norm(v)===norm(t.morse)){tune([659,784]);break}tune(BAD);await say('The ship flashes again. Not quite!')}}
