@@ -210,6 +210,7 @@ NS.forEach((_,i)=>fill(1,X0+9*i,i===7?20:i===8?18:0,2,(i===7?38:i===8?40:58)));
 EW.forEach((_,k)=>fill(1,k?X0:X0,Y0+9*k,74,2));LT.forEach((_,k)=>fill(2,X0,Y0+9*k+5,74,1));
 fill(1,X0,10,56,2);fill(2,27,15,25,1);for(let x=27;x<52;x++)if(G[16][x]!==1)G[16][x]=0;fill(2,27,15,25,1);
 fill(0,17,69,18,15);fill(0,40,70,7,14);fill(0,0,73,17,11);
+for(const[x,w]of[[7,2],[16,2],[34,1],[52,2]])for(let y=58;y<H;y++)for(let i=x;i<x+w;i++)if(G[y][i]===3)G[y][i]=6;
 for(const[x,w]of[[7,2],[16,2],[34,1],[52,2]])for(let y=56;y<H;y++)if(G[y][x]===4||x===52)for(let i=x;i<x+w;i++){const wet=G[y][i]===4;G[y][i]=wet?5:1;B[y][i]=0}
 /* laneways */
 const LANES=[['HOSIER LANE',58,53,3],['DEGRAVES ST',48,53,3],['CENTRE PLACE',48,49,3],['HARDWARE LANE',38,31,3],['HARDWARE LANE',38,35,3],['HARDWARE ST',38,26,3],['TATTERSALLS LN',55,31,3],['ACDC LANE',66,53,2],['MEYERS PLACE',76,40,3]];
@@ -263,7 +264,7 @@ const LM=[
 ['FLAGSTAFF STATION',23,18,2,2,'Flagstaff railway station entrance.',(x,y)=>{F(K,x+2,y+10,28,22);F('#8a7fa0',x+3,y+11,26,21);F(K,x,y+6,32,6);F('#d6dce8',x+1,y+7,30,4);F('#2b2147',x+9,y+18,14,14);F('#fffaf0',x+6,y-6,20,11);F(K,x+6,y-6,20,1);F('#1f3f8f',x+9,y-3,14,5);F('#fffaf0',x+11,y-2,2,2);F('#fffaf0',x+19,y-2,2,2)}],
 ['EUREKA TOWER',36,66,3,6,'The gold top is real gold.',(x,y)=>{F(K,x+4,y-18,40,114);F('#4a78c0',x+5,y-17,38,112);F('#ffcf3f',x+5,y-17,38,22);F('#e0a92a',x+30,y-17,13,22);F('#3a5fa3',x+30,y+5,13,90);wins('#a9cdf0',x+8,y+10,20,78,6,6,4,3);wins('#7fa6da',x+32,y+10,10,78,5,6,3,3);F('#e23d5b',x+24,y-10,3,30);wins('#b98a1a',x+8,y-13,20,14,6,5,4,1)}],
 ['HAMER HALL',47,68,5,3,'A big round room for music.',(x,y)=>{F(K,x+2,y+12,74,36);F('#d6b98a',x+3,y+13,72,34);F('#ecd3a6',x+3,y+13,20,34);F(K,x+2,y+10,74,4);F('#f3e2bd',x+4,y+11,70,2);wins('#8a6a55',x+7,y+18,66,16,7,18,3,14);F('#5a3550',x+4,y+38,70,9);wins('#ffe27a',x+7,y+40,64,5,8,6,6,5)}],
-['ARTS CENTRE SPIRE',47,73,5,5,'A ballerina skirt made of steel.',(x,y)=>{F(K,x+4,y+60,72,18);F('#cbb98f',x+5,y+61,70,16);wins('#6d5878',x+9,y+65,64,9,9,10,6,8);for(let j=0;j<84;j++){const w=j<50?1+j*.14:8+((j-50)**1.55)*.13;for(const s of[-1,1])F('#fffaf0',x+40+s*w-(s<0?1:0),y-20+j,2,1);if(j%7===0)F('#cfd8ea',x+40-w,y-20+j,w*2,1);if(j>50)for(let q=1;q<4;q++)F('#cfd8ea',x+40-w+w*2*q/4,y-20+j,1,1)}F('#e23d5b',x+39,y-24,2,5)}],
+['ARTS CENTRE SPIRE',47,75,5,5,'A ballerina skirt made of steel.',(x,y)=>{F(K,x+4,y+60,72,18);F('#cbb98f',x+5,y+61,70,16);wins('#6d5878',x+9,y+65,64,9,9,10,6,8);for(let j=0;j<84;j++){const w=j<50?1+j*.14:8+((j-50)**1.55)*.13;for(const s of[-1,1])F('#fffaf0',x+40+s*w-(s<0?1:0),y-20+j,2,1);if(j%7===0)F('#cfd8ea',x+40-w,y-20+j,w*2,1);if(j>50)for(let q=1;q<4;q++)F('#cfd8ea',x+40-w+w*2*q/4,y-20+j,1,1)}F('#e23d5b',x+39,y-24,2,5)}],
 ['NGV',47,80,5,3,'Touch the water wall. Everyone does.',(x,y)=>{F(K,x,y+8,80,40);F('#7a8197',x+1,y+9,78,38);F('#959cb2',x+1,y+9,78,3);D(K,x+40,y+34,12);F(K,x+28,y+34,25,13);D('#7fd0ea',x+40,y+34,10);F('#7fd0ea',x+30,y+34,21,13);for(let i=0;i<6;i++)F('#d9f5fb',x+31+i*3.5,y+28,1,18)}]
 ];
 for(const[,x,y,w,h,,,b]of LM){const[p,q,r,s]=b||[0,0,w,h];block(x+p,y+q,r,s);if(G[y+h]&&y>=58)fill(7,x,y+h,w,1)}
@@ -292,6 +293,8 @@ const paint=()=>{const old=g;g=world.getContext('2d');
   NS.forEach((_,i)=>{F(Q.road,vx(i),hy(k),32,32);if(TRAMV.includes(i))for(const a of[7,12,19,24])F('#a8a3c4',vx(i)+a,hy(k),1,32);if(TRAMH.includes(k))for(const a of[7,12,19,24])F('#a8a3c4',vx(i),hy(k)+a,32,1);for(let a=2;a<30;a+=6){F(Q.line,vx(i)+a,hy(k)-5,3,5);F(Q.line,vx(i)+a,hy(k)+32,3,5);if(i)F(Q.line,vx(i)-5,hy(k)+a,5,3);if(i<8)F(Q.line,vx(i)+32,hy(k)+a,5,3)}});
   [1,3,5,7].forEach(i=>{const s=n,x=vx(i)+32+56-s.length*4;F(Q.road,x-3,hy(k)+11,s.length*8+6,11);txt(s,x,hy(k)+13,Q.line)})});
  {const s='SOUTHBANK BLVD',x=20*16;F(Q.road,x-3,73*16+11,s.length*8+6,11);txt(s,x,73*16+13,Q.line);for(let i=17*16;i<52*16;i+=16)if(i%48)F(Q.line,i+4,73*16+15,8,2)}
+ for(let x=34*16;x<52*16;x+=16)for(const a of[7,12,19,24])F('#a8a3c4',x,73*16+a,16,1);
+ for(const[x,y,n]of[[36,72,'17'],[54,70,'14'],[54,58,'13'],[54,31,'7']]){F(K,x*16+7,y*16+2,2,14);F(K,x*16+1,y*16-6,14,10);F('#3f8f5b',x*16+2,y*16-5,12,8);txt('1',x*16+4,y*16-5,'#fffaf0')}
  /* buildings */
  const C=['#e58a6f','#f3d08a','#86c5c0','#ef9fa9','#8fa6dc','#d9b38c','#b79bd1','#f0b36a','#c4d6a0'];
  const bld=(x,y,w,hh)=>{const X=x*16+1,b=(y+hh)*16,wd=w*16-2,h=hh*16-rnd(10),Y=b-h,c=C[rnd(C.length)],s=rnd(4),shop=['#e23d5b','#2f8fa8','#ffcf3f','#4f9d55'][rnd(4)];
@@ -341,7 +344,7 @@ const parkLife=(cx,cy)=>{const X=20*16+8-cx,Y=15*16-8-cy;if(X<-80||X>240||Y<-80|
  const bx=X-20+Math.abs(Math.sin(t/55))*40,by=Y+36-Math.abs(Math.sin(t/14))*6;D(K,bx,by,2);D('#ffcf3f',bx,by,1);const lag=X-20+Math.abs(Math.sin((t-22)/55))*40;dog(lag,Y+38,3,Math.cos((t-22)/55)*Math.sin((t-22)/55)<0,1);
  dog(X+36,Y+6,1,true,0);if((t>>3)%2)R(K,X+42,Y+1,2,1);
  dog(X-34,Y-22,5,false,(t>>5)%3===0);if((t>>2)%3===0){R('#8a5a3c',X-26+(t%5),Y-22-(t%3),1,1);R('#8a5a3c',X-25-(t%4),Y-23,1,1)}};
-const traffic=(cx,cy)=>{const t=calm?400:T*.55;[[56,'#3f8f5b',0],[47,'#e07a3a',500],[38,'#3f8f5b',900],[20,'#4a78c0',300]].forEach(([y,c,o])=>{const x=(t+o)%1400-60;tramH(x-cx,y*16+1-cy,c);const z=1330-(t*.9+o*1.7)%1400;tramH(z-cx,y*16+13-cy,c)});[[52,'#3f8f5b',0],[43,'#e07a3a',600]].forEach(([x,c,o])=>{const y=(t*.9+o)%1300-60;tramV(x*16+15-cx,y-cy,c)})};
+const traffic=(cx,cy)=>{const t=calm?400:T*.55;{const L1=(52-34)*16,L2=(73-18)*16,d=(t*.8)%(L1+L2+200);if(d<L1){tramH(34*16+d-cx,73*16+1-cy,'#3f8f5b');R(K,34*16+d+40-cx,73*16-9-cy,10,9);R('#fffaf0',34*16+d+41-cx,73*16-8-cy,8,7);txt('1',34*16+d+41-cx,73*16-8-cy,'#3f8f5b')}else if(d<L1+L2){const y=73*16-(d-L1);tramV(52*16+15-cx,y-cy,'#3f8f5b');R(K,52*16+18-cx,y-10-cy,10,9);R('#fffaf0',52*16+19-cx,y-9-cy,8,7);txt('1',52*16+19-cx,y-9-cy,'#3f8f5b')}}[[56,'#3f8f5b',0],[47,'#e07a3a',500],[38,'#3f8f5b',900],[20,'#4a78c0',300]].forEach(([y,c,o])=>{const x=(t+o)%1400-60;tramH(x-cx,y*16+1-cy,c);const z=1330-(t*.9+o*1.7)%1400;tramH(z-cx,y*16+13-cy,c)});[[52,'#3f8f5b',0],[43,'#e07a3a',600]].forEach(([x,c,o])=>{const y=(t*.9+o)%1300-60;tramV(x*16+15-cx,y-cy,c)})};
 const shimmer=(cx,cy)=>{const f=calm?0:T/50|0;for(let y=cy/16|0;y<cy/16+9;y++)for(let x=cx/16|0;x<cx/16+11;x++)if(G[y]?.[x]===4){const n=(x*5+y*3+f)%7;F(Q.wat2,x*16-cx+n,y*16-cy+4,6,1);F(Q.wat2,x*16-cx+9-n,y*16-cy+11,5,1)}};
 
 /* state */
