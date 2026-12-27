@@ -183,7 +183,7 @@ const bun=`.......yy.......
 ...kkccccckk....
 ....kk...kk.....`.split('\n');
 const HER={k:'#2b1a3d',h:'#7a3f2c',s:'#ffd9b8',r:'#e8435f',w:'#ffd35a',b:'#3a5fb5'},HIM={k:'#2b1a3d',h:'#3a2a35',s:'#f2c096',r:'#2f8fa8',w:'#fffaf0',b:'#4a4360',cap:'#ffcf3f'},BUN={k:'#3a2347',c:'#fff1d6',p:'#f08a76',y:'#ffe25a'};
-const spr=(m,p,x,y,flip,step)=>m.forEach((r,j)=>{for(let i=0;i<16;i++){let ch=r[flip?15-i:i];if(ch==='.')continue;if(step&&j>13&&(step>0?i<8:i>7))continue;R(p.cap&&j<4&&ch==='h'?p.cap:p[ch],x+i,y+j,1,1)}});
+const spr=(m,p,x,y,flip,step)=>{m.forEach((r,j)=>{for(let i=0;i<16;i++){let ch=r[flip?15-i:i];if(ch==='.')continue;if(step&&j>13&&(step>0?i<8:i>7))continue;R(p.cap&&j<4&&ch==='h'?p.cap:p[ch],x+i,y+j,1,1)}});if(p.acc)p.acc(m,x,y,flip)};
 
 
 /* ============================================================
@@ -563,6 +563,22 @@ const indoor=id=>open(done=>{const I=INSIDE[id];let x=I.start[0],y=I.start[1],d=
   spr(d==='up'?up:d==='down'?down:side,HER,px,16+py-2-(st?1:0),d==='left',st);
   R(INK,0,0,160,16);txt(I.name,4,4,'#fffaf0');txt('B:EXIT',110,4,'#ffcf3f')},
  key(k){if(k==='b')done(null);else go(k)}}});
+/* her outfit */
+const LOOK={hair:[['BROWN','#7a3f2c'],['BLACK','#2b2430'],['BLONDE','#e8c070'],['GINGER','#c8642c'],['PINK','#ff8fb0'],['PURPLE','#8a5fd0']],
+ top:[['RED','#e8435f'],['PINK','#ff8fb0'],['BLUE','#4a78c0'],['GREEN','#4f9d55'],['YELLOW','#ffcf3f'],['WHITE','#f4efe6'],['BLACK','#3a3445']],
+ bottom:[['DENIM','#3a5fb5'],['BLACK','#2b2430'],['WHITE','#f4efe6'],['KHAKI','#c9a878'],['PINK','#ff8fb0']],
+ style:[['SHIRT'],['DRESS']],extra:[['NONE'],['BOW'],['CAP'],['GLASSES']]};
+const applyLook=()=>{const L=S.look||(S.look={hair:0,top:0,bottom:0,style:0,extra:0});HER.h=LOOK.hair[L.hair][1];HER.r=LOOK.top[L.top][1];const dress=L.style===1;HER.b=dress?HER.s:LOOK.bottom[L.bottom][1];HER.w=dress?LOOK.top[L.top][1]:'#ffd35a';
+ const ex=LOOK.extra[L.extra][0];HER.acc=ex==='NONE'?null:(m,x,y,flip)=>{const back=m===up,sd=m===side,X=v=>flip?x+15-v:x+v;
+  if(ex==='BOW'){const bx=sd?(flip?x+10:x+3):x+10;R(K,bx-1,y,7,4);R('#ff4f8b',bx,y+1,2,2);R('#ff4f8b',bx+3,y+1,2,2);R('#c8285e',bx+2,y+1,1,2)}
+  if(ex==='CAP'){const cc=HER.r===LOOK.top[5][1]?'#4a78c0':HER.r;R(K,x+2,y,12,4);R(cc,x+3,y+1,10,3);if(!back){if(sd)R(K,flip?x:x+11,y+3,5,2),R(cc,flip?x+1:x+11,y+3,4,1);else R(K,x+3,y+3,10,2),R(cc,x+4,y+3,8,1)}}
+  if(ex==='GLASSES'&&!back){if(sd){R(K,X(9)-(flip?3:0),y+6,4,3);R('#a9dcf5',X(10)-(flip?1:0),y+7,1,1)}else{R(K,x+4,y+6,4,3);R(K,x+9,y+6,4,3);R(K,x+8,y+7,1,1);R('#a9dcf5',x+5,y+7,2,1);R('#a9dcf5',x+10,y+7,2,1)}}}};
+const dressUp=()=>open(done=>{const L={...(S.look||{hair:0,top:0,bottom:0,style:0,extra:0})},rows=['hair','top','bottom','style','extra'],names=['HAIR','TOP','BOTTOM','STYLE','EXTRA'];let i=0;const t0=T;live.textContent='Dress up! Up and down picks a row, left and right changes it.';
+ const save=()=>{S.look={...L};applyLook()};save();
+ return{draw(){R('#ffcf3f',0,0,160,144);mid('DRESS UP',4,INK);D('#ff9aa9',80,64,18);R('#ffcf3f',60,64,40,20);R('#e8435f',58,64,44,3);const dir=[down,side,up,side][((T-t0)/60|0)%4],fl=((T-t0)/60|0)%4===3;g.save();g.translate(56,16);g.scale(3,3);spr(dir,HER,0,0,fl,0);g.restore();
+  rows.forEach((r,j)=>{const y=74+j*11,on=i===j,o=LOOK[r][L[r]];if(on)R(INK,4,y-2,152,11);txt(names[j],8,y,on?'#fff':INK);txt('<',66,y,on?'#ffcf3f':INK);txt('>',144,y,on?'#ffcf3f':INK);if(o[1]){R(K,90,y-1,36,9);R(o[1],91,y,34,7)}else txt(o[0],108-o[0].length*4,y,on?'#fff':INK)});
+  const dy=74+rows.length*11+2,on=i===rows.length;R(on?INK:'#e8435f',52,dy-2,56,12);mid('DONE',dy,'#fff')},
+ key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?rows.length:1))%(rows.length+1);beep(520,.03)}if((k==='left'||k==='right')&&i<rows.length){const r=rows[i],n=LOOK[r].length;L[r]=(L[r]+(k==='left'?n-1:1))%n;save();beep(660,.04)}if(k==='a'){if(i<rows.length){i=rows.length;beep(520)}else{tune([523,659,784]);save();done()}}}}});
 const lastClue=()=>say(!stop()?HUNT.prize:S.near?stop().near:stop().go);
 /* gift silhouettes, drawn on a 16 x 16 grid */
 const SIL={
@@ -617,11 +633,11 @@ const task=async()=>{const s=stop();
  if(t.canopy&&!camOK){await say(['The windows light up one by one.','Remember the order, then light them the same way. Move with the D-pad, press A.']);for(const n of t.canopy){const v=await lights(n);if(v===null)return;if(!v){tune(BAD);return say('Not that one! Press A to try again.')}tune([659,784]);if(n!==t.canopy.at(-1))await say('Nice! Next round...')}}
  if(t.dance){await say("DANCE MACHINE! Watch the arrows, then copy them.");for(const n of t.dance){const v=await dance(n);if(v===null)return;if(!v){tune(BAD);return say("So close! Press A to have another go.")}tune([659,784])}}
  await pass(s)};
-const intro=async()=>{await say(HUNT.intro);await say(['Your first clue:',stop().go]);S.met=1;save()};
+const intro=async()=>{await dressUp();save();await say(HUNT.intro);await say(['Your first clue:',stop().go]);S.met=1;save()};
 const gpsScreen=()=>open(done=>({draw(){R(INK,0,0,160,144);mid('MY GPS',6,'#ffcf3f');const p=S.gps&&fix;if(!p){mid(S.gps?(geoErr?'NO SIGNAL':'FINDING YOU...'):'TURN ON LOCATION',60,'#fff');return}
  [['LAT',p.lat.toFixed(6)],['LON',p.lon.toFixed(6)],['ACCURACY',Math.round(p.acc)+' M']].forEach(([a,b],i)=>{txt(a,8,26+i*24,'#ff9aa9');txt(b,8,36+i*24,'#fff')});if(stop()){txt('TO '+stop().name.slice(0,15),8,100,'#ff9aa9');txt(Math.round(away())+' M',8,110,'#fff')}mid('Write it down!',130,'#ffcf3f')},key(k){if(k==='a'||k==='b'||k==='bag')done()}}));
-const showBag=async()=>{const N=GIFTS.length,o=[['READ THE CLUE',lastClue]];if(HUNT.practice){o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['SHOW MY GPS',gpsScreen]);if(S.n>0)o.push(['BACK ONE STOP',async()=>{S.n--;S.near=0;S.open=0;S.won=0;save();await say(['Practice only: back to '+stop().name+'.',stop().go])}]);if(stop())o.push(['SKIP QUESTION',async()=>{await say('Practice only: skipping '+stop().name+'.');stop().final?await win():await pass(stop())}])}o.push(['START OVER',async()=>{if(await choose('Start over? Your gifts and letters will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps};save();await title();await intro()}}]);
- const v=await open(done=>{let i=0;const y0=69;return{draw(){R('#ffcf3f',0,0,160,144);mid('BAG',6,INK);const w=Math.min(36,156/N|0),q=w-4,x0=80-N*w/2;GIFTS.forEach((s,j)=>{const got=HUNT.stops.indexOf(s)<S.n,x=x0+j*w;R(INK,x+2,20,q,32);R(got?'#ff6f86':'#5a4480',x+4,22,q-4,28);if(got)sil(s.gift?.shape,x+2+q/2-12*q/32,24,1.5*q/32,'#1a1030',null,'#ff6f86');else txt('?',x+q/2-2,32,'#8b78b5');txt(got?s.code:'--',x+2+q/2-(got?s.code:'--').length*4,57,INK)});o.forEach(([s],j)=>{if(i===j)R(INK,4,y0-2+j*12,152,12);txt(s,10,y0+j*12,i===j?'#fff':INK)})},key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?o.length-1:1))%o.length;live.textContent=o[i][0];beep(520)}if(k==='b'||k==='bag')done(-1);if(k==='a')done(i)}}});if(v>=0)await o[v][1]()};
+const showBag=async()=>{const N=GIFTS.length,o=[['READ THE CLUE',lastClue]];if(HUNT.practice){o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['SHOW MY GPS',gpsScreen]);if(S.n>0)o.push(['BACK ONE STOP',async()=>{S.n--;S.near=0;S.open=0;S.won=0;save();await say(['Practice only: back to '+stop().name+'.',stop().go])}]);if(stop())o.push(['SKIP QUESTION',async()=>{await say('Practice only: skipping '+stop().name+'.');stop().final?await win():await pass(stop())}])}o.push(['CHANGE OUTFIT',async()=>{await dressUp();save()}]);o.push(['START OVER',async()=>{if(await choose('Start over? Your gifts and letters will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps,look:S.look};save();await title();await intro()}}]);
+ const v=await open(done=>{let i=0;const y0=67;return{draw(){R('#ffcf3f',0,0,160,144);mid('BAG',6,INK);const w=Math.min(36,156/N|0),q=w-4,x0=80-N*w/2;GIFTS.forEach((s,j)=>{const got=HUNT.stops.indexOf(s)<S.n,x=x0+j*w;R(INK,x+2,20,q,32);R(got?'#ff6f86':'#5a4480',x+4,22,q-4,28);if(got)sil(s.gift?.shape,x+2+q/2-12*q/32,24,1.5*q/32,'#1a1030',null,'#ff6f86');else txt('?',x+q/2-2,32,'#8b78b5');txt(got?s.code:'--',x+2+q/2-(got?s.code:'--').length*4,57,INK)});o.forEach(([s],j)=>{if(i===j)R(INK,4,y0-2+j*11,152,11);txt(s,10,y0+j*11,i===j?'#fff':INK)})},key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?o.length-1:1))%o.length;live.textContent=o[i][0];beep(520)}if(k==='b'||k==='bag')done(-1);if(k==='a')done(i)}}});if(v>=0)await o[v][1]()};
 
 /* the big map: two pixels a tile, with every landmark */
 const mini=document.createElement('canvas');mini.width=W*2;mini.height=H*2;
@@ -696,7 +712,7 @@ let locked=false;addEventListener('pointerdown',async e=>{if(locked||e.pointerTy
 /* fixed 60 steps a second, whatever the display */
 let last=0,acc=0;
 const loop=t=>{acc=Math.min(100,acc+t-last);last=t;while(acc>=16.6){frame();acc-=16.6}requestAnimationFrame(loop)};
-const start=d=>{let s=d&&'met'in d?d:null;const hot=!!s;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s&&'met'in s)S={...FRESH(),...s};if(!free1(S.x,S.y))S.x=ST[0],S.y=ST[1];if(hot){if(S.gps)startGPS();if(!S.met)run(intro)}else run(async()=>{await title();if(!S.met)await intro()});requestAnimationFrame(loop)};
+const start=d=>{let s=d&&'met'in d?d:null;const hot=!!s;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s&&'met'in s)S={...FRESH(),...s};if(!free1(S.x,S.y))S.x=ST[0],S.y=ST[1];applyLook();if(hot){if(S.gps)startGPS();if(!S.met)run(intro)}else run(async()=>{await title();if(!S.met)await intro()});requestAnimationFrame(loop)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }</script>
 </body></html>
