@@ -595,19 +595,27 @@ const applyLook=()=>{const L=S.look||(S.look={hair:0,top:0,bottom:0,style:0,extr
   if(ex==='CHICKEN'){const cx2=hx-4,cy3=y-8+(calm?0:(T>>4)%2);D(K,cx2+4,cy3+4,5);D('#ffffff',cx2+4,cy3+4,4);R(K,cx2+6,cy3-1,4,4);R('#ffffff',cx2+7,cy3,2,3);R('#e23d5b',cx2+7,cy3-2,2,2);R('#f2b93b',cx2+9,cy3+1,2,1);R(K,cx2+7,cy3+1,1,1)}
   if(ex==='DUMPLING'){const dy=y-5;D(K,hx,dy+1,5);D('#fff6e6',hx,dy+1,4);R(K,hx-5,dy+2,11,3);R('#fff6e6',hx-4,dy+2,9,2);for(const o of[-3,-1,1,3])R('#e8d7bb',hx+o,dy-3,1,2);if(!back){R(K,hx-2,dy+1,1,1);R(K,hx+2,dy+1,1,1);R('#ff9aa9',hx-3,dy+2,1,1);R('#ff9aa9',hx+3,dy+2,1,1)}}
   if(ex==='GLASSES'&&!back){if(sd){R(K,X(9)-(flip?3:0),y+6,4,3);R('#a9dcf5',X(10)-(flip?1:0),y+7,1,1)}else{R(K,x+4,y+6,4,3);R(K,x+9,y+6,4,3);R(K,x+8,y+7,1,1);R('#a9dcf5',x+5,y+7,2,1);R('#a9dcf5',x+10,y+7,2,1)}}}};
-const PETS=[['POODLE','dog'],['KITTEN','cat'],['BUNNY','bunny'],['DUCKLING','duck']];
+const PETS=[['POODLE','dog'],['KITTEN','cat'],['BUNNY','bunny'],['DUCKLING','duck'],['PENGUIN','peng'],['PANDA','panda'],['CAPYBARA','capy'],['HAMSTER','ham']];
 const PETC={dog:[['CREAM','#f3e3c3'],['APRICOT','#e8a86a'],['WHITE','#fbf8f2'],['GREY','#a9a6b8'],['BLACK','#4a4258'],['PINK','#ffb3c8']],
  cat:[['GREY','#9a9aa8'],['GINGER','#e8954a'],['WHITE','#fbf8f2'],['BLACK','#4a4258'],['CREAM','#f3e3c3']],
  bunny:[['WHITE','#fffaf0'],['BROWN','#b98a5e'],['GREY','#a9a6b8'],['BLACK','#4a4258']],
+ peng:[['NAVY','#3a4a7a'],['BLACK','#4a4258'],['BLUE','#5a8fd0'],['PINK','#ff9ab8']],
+ panda:[['CLASSIC','#fbf8f2'],['CREAM','#f3e3c3'],['PINK','#ffd0dc']],
+ capy:[['BROWN','#a8764a'],['TAN','#c99a64'],['GREY','#9a948a']],
+ ham:[['GOLDEN','#e8a860'],['WHITE','#fbf8f2'],['GREY','#b8b4c4'],['BROWN','#a8764a']],
  duck:[['YELLOW','#ffd84a'],['WHITE','#fbf8f2'],['PINK','#ffb3c8'],['BLUE','#9fd3f0']]};
 const PETX=[['NONE'],['BOW'],['PARTY'],['CROWN'],['SCARF'],['SHADES'],['FLOWER'],['TOPHAT'],['TOAST'],['HALO'],['CONE'],['BOOT']];
 const shade=(h,f=.78)=>{const n=parseInt(h.slice(1),16);return'#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
-const PM=(rows,c)=>{const P={K,c,d:shade(c),e:K,p:'#ff9aa9',n:'#ff8fb0',w:'#ffffff'};rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch!=='.')R(P[ch],x,y,1,1)}})};
+const PM=(rows,c)=>{const P={K,c,d:shade(c),e:K,p:'#ff9aa9',n:'#ff8fb0',w:'#ffffff',o:'#f08a4a',b:'#3a3445'};rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch!=='.')R(P[ch],x,y,1,1)}})};
 /* small companions: 13 x 11 box facing right, feet on row 10; returns head, neck and eye anchors */
 const PETS_D={
  dog:(c,a,b)=>{PM(['.......KKK...','..K...KcccK..','.KcK.KcccccK.','.KcK.KdcceKKK','..K..KddcccnK','.KKKKKddKKKK.','KcccccccK....','KdcccccdK....',...(a||b?['..KcK.KcK....','.KccKKccK....','..KK..KK.....']:['.KcK.KcK.....','KccK.KccK....','.KK...KK.....'])],c);return[8,0,6,5,9,3]},
  cat:(c,a,b)=>{R(K,0,1,3,6);R(c,1,2,1,4);R(K,2,4,8,4);R(c,3,5,6,2);for(const[lx,o]of[[3,a],[7,b]]){R(K,lx,8,2,3-o);R(c,lx,8,1,1)}D(K,9,4,3);D(c,9,4,2);R(K,7,0,2,3);R(K,10,0,2,3);R('#ff9aa9',7,1,1,1);R('#ff9aa9',11,1,1,1);R(K,10,3,1,1);R('#ff8fb0',12,5,1,1);return[9,0,8,7,10,3]},
  bunny:(c,a,b)=>{const h=a||b?-1:0;g.translate(0,h);PM(['......KK.KK..','.....KpcKpcK.','.....KpcKpcK.','......KcccccK','...KKKccccecK','..KccccccccnK','.KcccccccccK.','KwKccccccKK..','KKKdcccccdK..','..KccccccccK.','..KKKK.KKKK..'],c);g.translate(0,-h);return[9,2+h,7,7+h,10,4+h]},
+ peng:(c,a,b)=>{const h=a||b?-1:0;g.translate(0,h);PM(['....KKKK.....','...KccccK....','..KcccwewK...','..KccwwwwKoo.','..KccwwwwK...','.KccKwwwwK...','.KcKcwwwwK...','..KccwwwwK...','..KccwwwK....','...KKKKK.....',a?'...oo..oo....':'...oo.oo.....'],c);g.translate(0,-h);return[6,h,6,4+h,7,2+h]},
+ panda:(c,a,b)=>{const h=a||b?-1:0;g.translate(0,h);PM(['.......KK.KK.','......KbbKbbK','......KcccccK','.....KccbwccK','.....KccbbcbK','.KKKKKbbbcccK','KcccccbbbccK.','KcccccbbbcK..','.KbbKKbbbK...','.KbbK.KbbK...','..KK...KK....'],c);g.translate(0,-h);return[9,1+h,9,5+h,9,3+h]},
+ capy:(c,a,b)=>{const h=a||b?-1:0;g.translate(0,h);PM(['.............','......KK.....','.....KcK.....','....KccccccK.','.KKKKcceccccK','KcccccccccccK','KccccccccdcK.','KcccccccccK..','KdcccccccdK..','.KcK..KcK....','.KKK..KKK....'],c);g.translate(0,-h);return[8,3+h,5,5+h,7,4+h]},
+ ham:(c,a,b)=>{const h=a||b?-1:0;g.translate(0,h);PM(['.............','....KK.KK....','...KpKKKpK...','..KcccccccK..','.KcccccceccK.','.KccwwwcccnK.','KccwwwwwcpcK.','KcwwwwwwcccK.','KccwwwwcccK..','.KccccccccK..','..KK..KK.....'],c);g.translate(0,-h);return[6,2+h,6,6+h,9,4+h]},
  duck:(c,a,b)=>{D(K,5,6,3);D(c,5,6,2);R(K,1,4,2,2);R(c,1,5,1,1);D(K,9,3,2);D(c,9,3,1);R('#f08a4a',11,3,2,1);R(K,9,2,1,1);R('#f08a4a',4,10-a,2,1);R('#f08a4a',7,10-b,2,1);return[9,0,8,5,9,2]}};
 const petAcc=(x,hx,hy,nx,ny,ex,ey)=>{const P='#ff4f8b',bob=calm?0:Math.round(Math.sin(T/12));
  if(x==='BOW'){R(P,hx-3,hy,2,2);R(P,hx+1,hy,2,2);R(K,hx-1,hy,2,2)}
@@ -624,7 +632,7 @@ const petAcc=(x,hx,hy,nx,ny,ex,ey)=>{const P='#ff4f8b',bob=calm?0:Math.round(Mat
 const petDraw=(k,x,y,flip,step,L=S.petLook||{})=>{const f=PETS_D[k];if(!f)return;const pc=PETC[k],c=pc[(L.c|0)%pc.length][1];g.save();g.translate(flip?x+13:x,y);g.scale(flip?-1:1,1);const an=f(c,step>0?1:0,step<0?1:0);petAcc((PETX[L.x|0]||PETX[0])[0],...an);g.restore()};
 /* companion brain: wanders when she stands still, runs after her when she moves */
 const petMind=()=>({x:null,y:null,f:false,h:[],w:30,tx:null,still:0,mv:0});
-const petTick=(P,hx,hy,moving,ok)=>{if(P.x==null||Math.hypot(hx-P.x,hy-P.y)>140){P.x=hx-12;P.y=hy+2;if(!ok(P.x,P.y)){P.x=hx;P.y=hy}P.h=[];P.tx=null}
+const petTick=(P,hx,hy,moving,ok)=>{if(P.x==null||Math.hypot(hx-P.x,hy-P.y)>140){const sp=[[-12,2],[12,2],[0,10],[-8,-8],[8,-8]].find(([u,v])=>ok(hx+u,hy+v))||[-6,4];P.x=hx+sp[0];P.y=hy+sp[1];P.h=[];P.tx=null}
  const l=P.h.at(-1);if(!l||l[0]!==hx||l[1]!==hy){P.h.push([hx,hy]);if(P.h.length>40)P.h.shift()}
  const far=Math.hypot(hx-P.x,hy-P.y);let gx=null,gy=null,v=0;if(moving){P.still=0;P.tx=null}else P.still++;
  if(moving||far>30){if(far>13){const t=P.h.find(([a,b])=>Math.hypot(a-hx,b-hy)<22)||[hx,hy];[gx,gy]=t;v=far>40?2.8:moving?1.5:1.1}}
@@ -638,7 +646,7 @@ const petDress=()=>open(done=>{const pc=PETC[S.pet],L={c:0,x:0,...(S.petLook||{}
   const dy=124,on=i===2;R(on?INK:'#e8435f',52,dy-2,56,12);mid('DONE',dy,'#fff')},
  key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?2:1))%3;beep(520,.03)}if((k==='left'||k==='right')&&i<2){const r=rows[i],n=opt(r).length;L[r]=(L[r]+(k==='left'?n-1:1))%n;sv();beep(660,.04)}if(k==='a'){if(i<2){i=2;beep(520)}else{tune([523,659,784]);sv();done()}}}}});
 const companion=async()=>{if(S.pet){const nm=PETS.find(q=>q[1]===S.pet)[0],v=await choose('What about your '+nm.toLowerCase()+'?',['DRESS '+nm,'NEW FRIEND','NO FRIEND','ALL GOOD']);if(v===0)return petDress();if(v===2){S.pet=null;save();return}if(v!==1)return}else{const v=await choose('Would you like a companion to follow you around?',['YES PLEASE!','NO THANKS']);if(v===1){S.pet=null;save();return}}
- const p=await open(done=>{let i=0;return{draw(){R('#ffcf3f',0,0,160,144);mid('PICK A FRIEND',6,INK);PETS.forEach(([n,k],j)=>{const x=10+j*37,on=i===j;R(on?INK:'#fff3c4',x,30,34,40);if(on)R('#ffcf3f',x+2,32,30,36);g.save();g.translate(x+4,42);g.scale(2,2);petDraw(k,0,0,false,(T>>3)%2&&on?1:0,{});g.restore()});mid(PETS[i][0],82,INK);mid('PRESS A TO PICK',100,'#8a5a3c')},key(k){if(k==='left'||k==='right'){i=(i+(k==='left'?3:1))%4;live.textContent=PETS[i][0];beep(520)}if(k==='a'){tune([659,784]);done(PETS[i][1])}}}});
+ const p=await open(done=>{let i=0;return{draw(){R('#ffcf3f',0,0,160,144);mid('PICK A FRIEND',4,INK);PETS.forEach(([n,k],j)=>{const x=10+(j%4)*37,y=18+(j>>2)*42,on=i===j;R(on?INK:'#fff3c4',x,y,34,38);if(on)R('#ffcf3f',x+2,y+2,30,34);g.save();g.translate(x+4,y+10);g.scale(2,2);petDraw(k,0,0,false,(T>>3)%2&&on?1:0,{});g.restore()});mid(PETS[i][0],108,INK);mid('PRESS A TO PICK',124,'#8a5a3c')},key(k){if(k==='up'||k==='down'){i=(i+4)%8;live.textContent=PETS[i][0];beep(520)}if(k==='left'||k==='right'){i=(i+(k==='left'?7:1))%8;live.textContent=PETS[i][0];beep(520)}if(k==='a'){tune([659,784]);done(PETS[i][1])}}}});
  if(S.pet!==p)S.petLook={c:0,x:0};S.pet=p;save();if(await choose('Dress up your '+PETS.find(q=>q[1]===p)[0].toLowerCase()+'?',['YES!','MAYBE LATER'])===0)await petDress();await say(PETS.find(q=>q[1]===p)[0]+' will follow you everywhere, even inside!')};
 const dressUp=()=>open(done=>{const L={...(S.look||{hair:0,top:0,bottom:0,style:0,extra:0})},rows=['hair','top','bottom','style','extra'],names=['HAIR','TOP','BOTTOM','STYLE','EXTRA'];let i=0;const t0=T;live.textContent='Dress up! Up and down picks a row, left and right changes it.';
  const save=()=>{S.look={...L};applyLook()};save();
