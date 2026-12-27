@@ -87,9 +87,9 @@ const HUNT={
   {name:"KAROMI CAFE",lat:-37.8097568,lon:144.9627921,     // downstairs in Aurora, 224 La Trobe St. SAMPLE spot
    nearR:40,               // it's right across the road from the clock, so the near clue waits until she's closer
    inside:"karomi",        // she goes downstairs and walks to the counter
-   go:"Your best friend works here. Head out to La Trobe Street and look up at the tall Aurora tower.",
+   go:"Rosie works here. Head out to La Trobe Street and look up at the tall Aurora tower.",
    near:"Press A to go downstairs in the Aurora building. Find the cafe and say hi!",
-   task:{ask:"Ask your best friend for the secret word.",answer:"DOUBLE TARO PURPLE RICE"},
+   task:{ask:"Ask Rosie for the secret word.",answer:"DOUBLE TARO PURPLE RICE"},
    gift:{shape:"bag"},code:"ASI"},
   {name:"QUEEN VIC MARKET",lat:-37.80750,lon:144.95716,   // SAMPLE spot: record the real one at the oyster stall
    go:"Next, walk north-west to the city's big old market. Something fresh from the sea is waiting for you.",
@@ -109,8 +109,8 @@ const HUNT={
    final:true}],
  finalAsk:"Unscramble it all:",
  finalAnswer:"IT'S MY BIRTHDAY!",   // she collects R'Y T!B ASI HMD YIT; spaces show as gaps in the answer box
- prizeX:null,          // where the gift is on the floor plan, e.g. {x:500,y:340} (plan is 677 wide, 1006 tall). null = no X yet
- prize:["Happy birthday!","Your treasure map is hidden right here. Look under the ... (SAMPLE: write where to look)"]
+ prizeX:{x:510,y:200},  // the shiny spot on the floor plan where the map is (plan is 677 wide, 1006 tall). SAMPLE: on the bed
+ prize:["Happy birthday!","Look for the shiny spot!"]
 };
 const cv=document.getElementById('c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FONT="000000000000000038383830300030006c6c6c00000000006cfe6c6c6cfe6c00107cd07c16fc100062a4c810264a8c0070d8d870dacc7e0030303000000000000c18303030180c006030181818306000006c38fe386c00000018187e1818000000000000003030600000007e0000000000000000003030000204081020408000384cc6c6c66438001838181818187e007cc60e3c78e0fe007e0c183c06c67c001c3c6cccfe0c0c00fcc0fc0606c67c003c60c0fcc6c67c00fec60c183030300078cccc78cccc78007cc6c67e060c7800003030003030000000303000303060000c18306030180c000000fe00fe0000006030180c183060007cfec60c380038007c82baaabe807c00386cc6c6fec6c600fcc6c6fcc6c6fc003c66c0c0c0663c00f8ccc6c6c6ccf800fec0c0fcc0c0fe00fec0c0fcc0c0c0003e60c0cec6663e00c6c6c6fec6c6c6007e18181818187e000606060606c67c00c6ccd8f0f8dcce006060606060607e00c6eefed6d6c6c600c6e6f6decec6c6007cc6c6c6c6c67c00fcc6c6c6fcc0c0007cc6c6c6decc7a00fcc6c6cef8dcce007cc6c07c06c67c007e18181818181800c6c6c6c6c6c67c00c6c6c6ee7c381000d6d6d6d6feee4400c6c66c386cc6c6006666663c18181800fe0e1c3870e0fe003c30303030303c0080402010080402007818181818187800386c00000000000000000000000000fe100800000000000000007c067ec67e00c0c0fcc6c6c67c0000007ec0c0c07e0006067ec6c6c67e0000007cc6fec07c000e187e181818180000007ec6c67e067cc0c0fcc6c6c6c6001800381818187e000c001c0c0c0c0c78c0c0c6ccf8ccc6003818181818187e000000fcb6b6b6b6000000fcc6c6c6c60000007cc6c6c67c000000fcc6c6fcc0c000007ec6c67e060600006e706060600000007cc07c06fc0018187e18181818000000c6c6c6c67e0000006666663c18000000d6d6d6d66c000000c66c386cc6000000c6c6c67e067c0000fe1c3870fe000c18183018180c0018181818181818006030301830306000000070ba1c000000";
@@ -254,7 +254,7 @@ const LM=[
 ['男朋友家',9,26,5,3,'Four towers with a cross walkway. He lives in the top right one.',(x,y)=>{F('#e9b98a',x+32,y,16,48);F('#e9b98a',x,y+16,80,16);for(let i=0;i<3;i++)F('#d49e6c',x+39,y+3+i*16,2,8);for(let i=0;i<5;i++)F('#d49e6c',x+3+i*16,y+23,8,2);F('#8fc4e0',x+35,y+20,10,8);
  const tw=(a,b,h,top)=>{const t=b-h;F(K,x+a,t,31,h);F('#3d4a6b',x+a+1,t+1,29,h-1);F('#56658c',x+a+1,t+1,9,h-1);wins('#9fb4dc',x+a+3,t+5,25,h-14,4,5,2,2);F(top,x+a+1,t+1,29,3);F('#5b4a78',x+a+1,b-9,29,8);wins('#ffe9a8',x+a+3,b-7,25,5,6,6,4,5)};
  tw(0,y+16,96,'#9fb4dc');tw(49,y+16,106,'#ffcf3f');if(T%40<26)F('#ffcf3f',x+64,y+16-114,2,6);tw(0,y+48,26,'#9fb4dc');tw(49,y+48,26,'#9fb4dc')}],
-['AURORA + KAROMI',47,17,3,3,'Your best friend works downstairs, in Karomi Cafe.',(x,y)=>{const top=y-70;F(K,x+6,top,36,118);F('#e9ecf2',x+7,top+1,34,116);F('#c9cfdc',x+30,top+1,11,116);for(let j=top+6;j<y+30;j+=5)F('#8fa0c0',x+9,j,20,2),F('#7d8db0',x+31,j,8,2);F('#2b2a45',x+7,top+1,34,4);F(K,x,y+30,48,18);F('#f3e2c4',x+1,y+31,46,16);for(let i=0;i<12;i++)F(i%2?'#3f8f5b':'#fffaf0',x+i*4,y+30,4,5);F('#ffe9a8',x+4,y+37,22,10);F(K,x+30,y+36,9,11);F('#7a4a2c',x+31,y+37,7,10);F('#fffaf0',x+8,y+40,6,5);F('#fffaf0',x+14,y+41,2,3);F('#b5523f',x+9,y+41,4,1)}],
+['AURORA + KAROMI',47,17,3,3,'Rosie works downstairs, in Karomi Cafe.',(x,y)=>{const top=y-70;F(K,x+6,top,36,118);F('#e9ecf2',x+7,top+1,34,116);F('#c9cfdc',x+30,top+1,11,116);for(let j=top+6;j<y+30;j+=5)F('#8fa0c0',x+9,j,20,2),F('#7d8db0',x+31,j,8,2);F('#2b2a45',x+7,top+1,34,4);F(K,x,y+30,48,18);F('#f3e2c4',x+1,y+31,46,16);for(let i=0;i<12;i++)F(i%2?'#3f8f5b':'#fffaf0',x+i*4,y+30,4,5);F('#ffe9a8',x+4,y+37,22,10);F(K,x+30,y+36,9,11);F('#7a4a2c',x+31,y+37,7,10);F('#fffaf0',x+8,y+40,6,5);F('#fffaf0',x+14,y+41,2,3);F('#b5523f',x+9,y+41,4,1)}],
 ['QV',54,26,7,3,'Look up: a red canopy full of round windows.',(x,y)=>{F(K,x,y+6,112,42);F('#d9d2c6',x+1,y+7,110,40);wins('#8fa0b8',x+4,y+10,104,14,6,7,4,4);F(K,x+20,y+24,72,12);F('#e01e2a',x+21,y+25,70,10);for(let i=0;i<9;i++)D('#e9f2f7',x+26+i*8,y+29+(i%2)*2,i%3?1:2);F('#4a4a72',x+1,y+38,110,9);wins('#ffe9a8',x+4,y+39,106,7,10,8,8,7);F(K,x+24,y+36,2,11);F(K,x+86,y+36,2,11)}],
 ['VICTORIA POLICE',1,21,5,4,'Victoria Police Centre, on Spencer Street.',(x,y)=>{const t=y-52;F(K,x+14,t,52,116);F('#cfd8e6',x+15,t+1,50,115);F('#a9b8d0',x+50,t+1,15,115);wins('#3d4f7a',x+18,t+6,44,98,5,6,3,3);for(let i=0;i<13;i++)for(let j=0;j<2;j++)F((i+j)%2?'#fffaf0':'#1f3f8f',x+15+i*4,t+40+j*4,4,4);F('#1f3f8f',x+15,t+1,50,4);F(K,x+38,t-6,4,7);F('#4a78ff',x+38,t-5,4,4);F(K,x,y+40,80,24);F('#e8edf4',x+1,y+41,78,23);F('#1f3f8f',x+1,y+41,78,3);wins('#3d4f7a',x+4,y+47,72,14,8,8,6,6)}],
 ['GPO',45,35,3,3,'The old General Post Office, now shops.',(x,y)=>{F(K,x,y+8,48,40);F('#e9d2a6',x+1,y+9,46,38);F('#f6e6c4',x+1,y+9,46,3);for(let r=0;r<3;r++)cols(x+3,y+14+r*11,8,5.6,8,'#fff3da');F('#c9a878',x+1,y+22,46,2);F('#c9a878',x+1,y+33,46,2);F(K,x+32,y-12,14,22);F('#f6e6c4',x+33,y-11,12,21);clock(x+39,y-3,4);F(K,x+36,y-16,6,5);F('#8d9fb5',x+37,y-15,4,4)}],
@@ -420,7 +420,7 @@ const INSIDE={qv:{title:'UNDER THE CANOPY',scene:()=>qvScene()},market:{title:'T
   R(K,128,96,16,32);R('#c98a5a',129,97,14,30);R('#e8b07a',130,98,4,28);
   D('#00000022',80,88,20);D(K,80,64,17);D('#a54a3a',80,64,16);for(let j=-14;j<15;j+=4)R('#8c3a35',66,64+j,28,1);D('#7a2f2a',80,64,8);D('#5a2420',80,64,5);
   R('#c9a24a',119,18,1,22);D(K,120,47,9);D('#ffcf3f',120,47,8);D('#fffaf0',120,47,6);R(K,120,42,1,5);R(K,120,47,4,1);R('#e0a92a',118,37,5,2);R('#ff6f86',108,40,3,2);R('#9be15d',130,42,3,2)}},
- karomi:{name:'DOWNSTAIRS',title:'KAROMI CAFE',goal:'Find the cafe counter.',spot:[3,2],start:[4,6],look:['There she is!','Your best friend is behind the counter.'],scene:()=>cafeScene(),
+ karomi:{name:'DOWNSTAIRS',title:'KAROMI CAFE',goal:'Find the cafe counter.',spot:[3,2],start:[4,6],look:['There she is!','Rosie is behind the counter.'],scene:()=>cafeScene(),
  m:['SSSSSSSSSS','SCCCCCC..S','S........S','S.tt..tt.S','S........S','S.tt..tt.S','S........S','SSSS..SSSS'],
  draw(){R('#e9d6b8',0,16,160,128);for(let y=1;y<8;y++)for(let x=0;x<10;x++)if((x+y)%2)R('#dcc5a2',x*16,16+y*16,16,16);
   R(K,0,16,160,16);R('#7a4a2c',1,17,158,14);for(let i=0;i<9;i++){R('#5a3420',4+i*17,22,14,1);for(let j=0;j<3;j++)R(['#e23d5b','#ffcf3f','#3f8f5b','#fffaf0'][(i+j)%4],5+i*17+j*4,18,3,4)}
@@ -582,7 +582,7 @@ const planScene=()=>{R('#f6e3b4',0,16,160,128);for(let i=0;i<30;i++)R('#e8cf98',
  O(180,235,95,'#c7a7d8');O(180,210,40,'#fffaf0');O(200,260,30,'#fffaf0');P(265,150,65,170,'#5b9e8f');P(270,155,55,75,'#76b8a8');P(270,240,55,75,'#76b8a8');
  P(40,610,70,270,'#bfb5a6');P(55,680,45,35,'#8fc4e0');O(65,800,22,K);O(90,800,12,'#bfb5a6');O(65,830,10,'#6d6a8c');P(195,635,75,155,'#a8805a');P(130,880,160,65,'#bfb5a6');
  P(430,625,75,45,'#fffaf0');P(540,645,85,100,'#9cc9d9');O(600,790,22,'#fffaf0');P(575,400,50,190,'#cfc4b0');
- const f=HUNT.prizeX;if(f&&T%40<28){const x=X+f.x*s,y=Y+f.y*s;for(let i=-4;i<=4;i++){R(RED,x+i-1,y+i-1,3,3);R(RED,x-i-1,y+i-1,3,3)}}
+ const f=HUNT.prizeX;if(f){const x=X+f.x*s|0,y=Y+f.y*s|0,p=calm?1:(Math.sin(T/8)+1)/2;g.globalAlpha=.35+.3*p;D('#fff36b',x,y,7+p*3|0);g.globalAlpha=1;for(let i=0;i<4;i++){const q=i/4*6.283+(calm?0:T/30),L=6+p*4;for(let r=3;r<L;r++)R(r<L-2?'#ffcf3f':'#fff7c4',x+Math.cos(q)*r,y+Math.sin(q)*r,1,1)}R('#ffffff',x-1,y-4,2,8);R('#ffffff',x-4,y-1,8,2);R('#fff36b',x-1,y-1,2,2);for(let i=0;i<5;i++){const a=i*1.3+T/40,r=9+(i*3)%5;if((T>>3)%5!==i)R('#ffffff',x+Math.cos(a)*r,y+Math.sin(a)*r,1,1)}}
  if(T%40<28)spr(down,HER,X+520*s-6,Y+870*s-10)};
 const prizeScreen=()=>open(done=>({draw(){R('#ffcf3f',0,0,160,144);R(K,20,14,120,86);R('#f6e3b4',22,16,116,82);for(let i=0;i<9;i++)R('#d9bf86',26+i*13,20+i*7%60,8,1);for(let j=0;j<8;j++)R(RED,30+j*10,80-j*6-(j%2)*4,5,2);R(RED,112,26,3,14);R(RED,106,31,14,3);R(K,106,26,1,1);mid('A TREASURE MAP!',108,INK);mid('Press A',126,INK)},key(k){if(k==='a')done()}}));
 const win=async()=>{S.won=1;S.n++;S.open=0;S.near=0;save();tune([523,659,784,1047,1319]);await party();await say(HUNT.prize)};
