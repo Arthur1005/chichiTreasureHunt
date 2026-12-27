@@ -573,9 +573,23 @@ const applyLook=()=>{const L=S.look||(S.look={hair:0,top:0,bottom:0,style:0,extr
   if(ex==='BOW'){const bx=sd?(flip?x+10:x+3):x+10;R(K,bx-1,y,7,4);R('#ff4f8b',bx,y+1,2,2);R('#ff4f8b',bx+3,y+1,2,2);R('#c8285e',bx+2,y+1,1,2)}
   if(ex==='CAP'){const cc=HER.r===LOOK.top[5][1]?'#4a78c0':HER.r;R(K,x+2,y,12,4);R(cc,x+3,y+1,10,3);if(!back){if(sd)R(K,flip?x:x+11,y+3,5,2),R(cc,flip?x+1:x+11,y+3,4,1);else R(K,x+3,y+3,10,2),R(cc,x+4,y+3,8,1)}}
   if(ex==='GLASSES'&&!back){if(sd){R(K,X(9)-(flip?3:0),y+6,4,3);R('#a9dcf5',X(10)-(flip?1:0),y+7,1,1)}else{R(K,x+4,y+6,4,3);R(K,x+9,y+6,4,3);R(K,x+8,y+7,1,1);R('#a9dcf5',x+5,y+7,2,1);R('#a9dcf5',x+10,y+7,2,1)}}}};
+const PETS=[['PUPPY','dog'],['KITTEN','cat'],['BUNNY','bunny'],['DUCKLING','duck']];
+const catCute=(x,y,flip,step)=>{g.save();g.translate(flip?x+15:x,y+3);g.scale(flip?-1:1,1);const f='#9a9aa8',w='#f4efe6',a=step>0?1:0,b=step<0?1:0;
+ R(K,0,-2,2,8);R(f,1,-1,1,6);R(K,1,-3,3,2);R(f,2,-2,1,1);for(const[lx,o]of[[2,a],[4,b],[7,b],[9,a]]){R(K,lx,9,2,3-o);R(w,lx,9,1,1)}R(K,1,5,10,5);R(f,2,6,8,3);R(w,3,8,5,1);for(let i=3;i<9;i+=2)R('#7a7a88',i,6,1,2);
+ R(K,6,-3,3,4);R(f,7,-2,1,2);R('#ff9aa9',7,-1,1,1);R(K,11,-3,3,4);R(f,12,-2,1,2);R('#ff9aa9',12,-1,1,1);R(K,5,0,10,8);R(K,6,-1,8,1);R(f,6,0,8,7);R(f,5,1,1,5);R(w,10,4,4,3);
+ R('#7bd389',9,2,2,2);R(K,10,2,1,2);R('#ff8fb0',13,4,1,1);R(K,14,5,2,1);R(K,14,3,2,1);R('#ff8fb0',7,5,2,1);g.restore()};
+const bunnyCute=(x,y,flip,step)=>{g.save();g.translate(flip?x+15:x,y+3);g.scale(flip?-1:1,1);const f='#fffaf0',hop=step?-1:0;g.translate(0,hop);
+ R(K,8,-6,3,7);R(f,9,-5,1,5);R('#ff9aa9',9,-4,1,3);R(K,11,-6,3,7);R(f,12,-5,1,5);R('#ff9aa9',12,-4,1,3);
+ D(K,6,7,5);D(f,6,7,4);D(K,1,7,2);D(f,1,7,1);R(K,6,1,9,8);R(f,7,2,7,6);R(K,10,3,2,2);R('#ffffff',10,3,1,1);R('#ff8fb0',14,5,1,1);R('#ff8fb0',8,5,2,1);R(K,4,11,3,1);R(K,9,11,3,1);g.restore()};
+const duckCute=(x,y,flip,step)=>{g.save();g.translate(flip?x+15:x,y+3);g.scale(flip?-1:1,1);const f='#ffd84a',a=step>0?1:0;
+ D(K,6,7,5);D(f,6,7,4);R(K,0,4,3,3);R(f,1,5,1,1);D('#f2b93b',5,8,2);D(K,10,2,4);D(f,10,2,3);R(K,13,2,4,3);R('#f08a4a',13,3,3,1);R(K,10,1,2,2);R('#ffffff',10,1,1,1);R('#ff9aa9',8,3,1,1);R('#f08a4a',4,12-a,2,1);R('#f08a4a',8,12-(1-a),2,1);g.restore()};
+const petDraw=(k,x,y,flip,step)=>k==='dog'?dogCute(x,y,DOGC[0],flip,step):k==='cat'?catCute(x,y,flip,step):k==='bunny'?bunnyCute(x,y,flip,step):k==='duck'?duckCute(x,y,flip,step):0;
+const companion=async()=>{const v=await choose('Would you like a companion to follow you around?',['YES PLEASE!','NO THANKS']);if(v===1){S.pet=null;save();return}
+ const p=await open(done=>{let i=0;return{draw(){R('#ffcf3f',0,0,160,144);mid('PICK A FRIEND',6,INK);PETS.forEach(([n,k],j)=>{const x=10+j*37,on=i===j;R(on?INK:'#fff3c4',x,30,34,40);if(on)R('#ffcf3f',x+2,32,30,36);g.save();g.translate(x+5,40);g.scale(1.6,1.6);petDraw(k,0,0,false,(T>>3)%2&&on?1:0);g.restore()});mid(PETS[i][0],82,INK);mid('PRESS A TO PICK',100,'#8a5a3c')},key(k){if(k==='left'||k==='right'){i=(i+(k==='left'?3:1))%4;live.textContent=PETS[i][0];beep(520)}if(k==='a'){tune([659,784]);done(PETS[i][1])}}}});
+ S.pet=p;save();await say(PETS.find(q=>q[1]===p)[0]+' will follow you everywhere!')};
 const dressUp=()=>open(done=>{const L={...(S.look||{hair:0,top:0,bottom:0,style:0,extra:0})},rows=['hair','top','bottom','style','extra'],names=['HAIR','TOP','BOTTOM','STYLE','EXTRA'];let i=0;const t0=T;live.textContent='Dress up! Up and down picks a row, left and right changes it.';
  const save=()=>{S.look={...L};applyLook()};save();
- return{draw(){R('#ffcf3f',0,0,160,144);mid('DRESS UP',4,INK);D('#ff9aa9',80,64,18);R('#ffcf3f',60,64,40,20);R('#e8435f',58,64,44,3);const dir=[down,side,up,side][((T-t0)/60|0)%4],fl=((T-t0)/60|0)%4===3;g.save();g.translate(56,16);g.scale(3,3);spr(dir,HER,0,0,fl,0);g.restore();
+ return{draw(){R('#ffcf3f',0,0,160,144);mid('DRESS UP',4,INK);D('#ff9aa9',80,64,18);R('#ffcf3f',60,64,40,20);R('#e8435f',58,64,44,3);g.save();g.translate(56,16);g.scale(3,3);spr(down,HER,0,0,false,0);g.restore();
   rows.forEach((r,j)=>{const y=74+j*11,on=i===j,o=LOOK[r][L[r]];if(on)R(INK,4,y-2,152,11);txt(names[j],8,y,on?'#fff':INK);txt('<',66,y,on?'#ffcf3f':INK);txt('>',144,y,on?'#ffcf3f':INK);if(o[1]){R(K,90,y-1,36,9);R(o[1],91,y,34,7)}else txt(o[0],108-o[0].length*4,y,on?'#fff':INK)});
   const dy=74+rows.length*11+2,on=i===rows.length;R(on?INK:'#e8435f',52,dy-2,56,12);mid('DONE',dy,'#fff')},
  key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?rows.length:1))%(rows.length+1);beep(520,.03)}if((k==='left'||k==='right')&&i<rows.length){const r=rows[i],n=LOOK[r].length;L[r]=(L[r]+(k==='left'?n-1:1))%n;save();beep(660,.04)}if(k==='a'){if(i<rows.length){i=rows.length;beep(520)}else{tune([523,659,784]);save();done()}}}}});
@@ -633,10 +647,10 @@ const task=async()=>{const s=stop();
  if(t.canopy&&!camOK){await say(['The windows light up one by one.','Remember the order, then light them the same way. Move with the D-pad, press A.']);for(const n of t.canopy){const v=await lights(n);if(v===null)return;if(!v){tune(BAD);return say('Not that one! Press A to try again.')}tune([659,784]);if(n!==t.canopy.at(-1))await say('Nice! Next round...')}}
  if(t.dance){await say("DANCE MACHINE! Watch the arrows, then copy them.");for(const n of t.dance){const v=await dance(n);if(v===null)return;if(!v){tune(BAD);return say("So close! Press A to have another go.")}tune([659,784])}}
  await pass(s)};
-const intro=async()=>{await dressUp();save();await say(HUNT.intro);await say(['Your first clue:',stop().go]);S.met=1;save()};
+const intro=async()=>{await dressUp();S.dressed=1;save();await companion();await say(HUNT.intro);await say(['Your first clue:',stop().go]);S.met=1;save()};
 const gpsScreen=()=>open(done=>({draw(){R(INK,0,0,160,144);mid('MY GPS',6,'#ffcf3f');const p=S.gps&&fix;if(!p){mid(S.gps?(geoErr?'NO SIGNAL':'FINDING YOU...'):'TURN ON LOCATION',60,'#fff');return}
  [['LAT',p.lat.toFixed(6)],['LON',p.lon.toFixed(6)],['ACCURACY',Math.round(p.acc)+' M']].forEach(([a,b],i)=>{txt(a,8,26+i*24,'#ff9aa9');txt(b,8,36+i*24,'#fff')});if(stop()){txt('TO '+stop().name.slice(0,15),8,100,'#ff9aa9');txt(Math.round(away())+' M',8,110,'#fff')}mid('Write it down!',130,'#ffcf3f')},key(k){if(k==='a'||k==='b'||k==='bag')done()}}));
-const showBag=async()=>{const N=GIFTS.length,o=[['READ THE CLUE',lastClue]];if(HUNT.practice){o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['SHOW MY GPS',gpsScreen]);if(S.n>0)o.push(['BACK ONE STOP',async()=>{S.n--;S.near=0;S.open=0;S.won=0;save();await say(['Practice only: back to '+stop().name+'.',stop().go])}]);if(stop())o.push(['SKIP QUESTION',async()=>{await say('Practice only: skipping '+stop().name+'.');stop().final?await win():await pass(stop())}])}o.push(['CHANGE OUTFIT',async()=>{await dressUp();save()}]);o.push(['START OVER',async()=>{if(await choose('Start over? Your gifts and letters will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps,look:S.look};save();await title();await intro()}}]);
+const showBag=async()=>{const N=GIFTS.length,o=[['READ THE CLUE',lastClue]];if(HUNT.practice){o.push([S.gps?'WALK WITH BUTTONS':'USE MY LOCATION',async()=>{S.gps=S.gps?0:1;save();if(S.gps){startGPS();await say('Following your phone now. Allow location if it asks.')}}]);o.push(['SHOW MY GPS',gpsScreen]);if(S.n>0)o.push(['BACK ONE STOP',async()=>{S.n--;S.near=0;S.open=0;S.won=0;save();await say(['Practice only: back to '+stop().name+'.',stop().go])}]);if(stop())o.push(['SKIP QUESTION',async()=>{await say('Practice only: skipping '+stop().name+'.');stop().final?await win():await pass(stop())}])}o.push(['OUTFIT AND PET',async()=>{await dressUp();save();await companion()}]);o.push(['START OVER',async()=>{if(await choose('Start over? Your gifts and letters will be lost.',['NO','YES'])===1){S={...FRESH(),gps:S.gps,look:S.look,pet:S.pet,dressed:1};save();await title();await intro()}}]);
  const v=await open(done=>{let i=0;const y0=67;return{draw(){R('#ffcf3f',0,0,160,144);mid('BAG',6,INK);const w=Math.min(36,156/N|0),q=w-4,x0=80-N*w/2;GIFTS.forEach((s,j)=>{const got=HUNT.stops.indexOf(s)<S.n,x=x0+j*w;R(INK,x+2,20,q,32);R(got?'#ff6f86':'#5a4480',x+4,22,q-4,28);if(got)sil(s.gift?.shape,x+2+q/2-12*q/32,24,1.5*q/32,'#1a1030',null,'#ff6f86');else txt('?',x+q/2-2,32,'#8b78b5');txt(got?s.code:'--',x+2+q/2-(got?s.code:'--').length*4,57,INK)});o.forEach(([s],j)=>{if(i===j)R(INK,4,y0-2+j*11,152,11);txt(s,10,y0+j*11,i===j?'#fff':INK)})},key(k){if(k==='up'||k==='down'){i=(i+(k==='up'?o.length-1:1))%o.length;live.textContent=o[i][0];beep(520)}if(k==='b'||k==='bag')done(-1);if(k==='a')done(i)}}});if(v>=0)await o[v][1]()};
 
 /* the big map: two pixels a tile, with every landmark */
@@ -674,7 +688,7 @@ const interact=()=>run(async()=>{if(!S.met)return intro();if(S.open)return task(
 const geoHelp=()=>say(geoErr==='denied'?"I can't see where you are. Allow location for this site in your browser settings, then reload.":geoErr==='no'?"This browser can't share its location.":"Still looking for your signal. Step into the open for a moment.");
 const run=async f=>{busy=true;try{await f()}finally{busy=false}};
 const press=k=>{if(ui)return ui.key(k);if(busy)return;if(k==='a'&&!walk)interact();if(k==='b'){pan=[0,0]}if(k==='map')run(showMap);if(k==='bag')run(showBag)};
-let hx=null,hy2=null;
+let hx=null,hy2=null;const pet={x:null,y:null,f:false,h:[]};
 const heart=(x,y,c)=>{R(c,x,y+1,7,2);R(c,x+1,y,2,1);R(c,x+4,y,2,1);R(c,x+1,y+3,5,1);R(c,x+2,y+4,3,1);R(c,x+3,y+5,1,1)};
 const frame=()=>{T++;let st=0,px,py;
  if(S.gps){if(hx===null){hx=S.x*16;hy2=S.y*16}if(fix?.to){const dx=fix.to[0]*16-hx,dy=fix.to[1]*16-hy2,d=Math.hypot(dx,dy);if(d>1){const v=d>160?d*.08:Math.min(d,.7+d*.012);hx+=dx/d*v;hy2+=dy/d*v;if(d>4){S.d=Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up';st=(T>>3)%2?1:-1}}const nx=Math.round(hx/16),ny=Math.round(hy2/16);if(nx!==S.x||ny!==S.y){S.x=nx;S.y=ny;save()}}px=hx;py=hy2;if(!ui&&!busy&&held.length){const v=V[held.at(-1)];pan[0]+=v[0]*3;pan[1]+=v[1]*3}}
@@ -684,6 +698,7 @@ const frame=()=>{T++;let st=0,px,py;
  if(S.open&&stop()){const[a,b]=stop().tile?[stop().tile[0]+.5,stop().tile[1]+.5]:toTile(stop().lat,stop().lon),n=nearest(a,b);if(n){const x=n[0]*16-cx,y=n[1]*16-cy-(calm?0:Math.abs(Math.sin(T/12))*4);R(K,x+1,y+3,14,12);R('#e23d5b',x+2,y+4,12,4);R('#b5523f',x+2,y+9,12,5);R('#ffcf3f',x+6,y+6,4,5);if(T%30<15){R('#fff',x-2,y,2,2);R('#fff',x+15,y+2,2,2)}}}
  if(S.gps&&fix?.in){const r=8+(calm?4:(T/6)%12);g.globalAlpha=.35;D('#ff6f86',px-cx+8|0,py-cy+13|0,r|0);g.globalAlpha=1}
  {const fh=faceFromHeading();if(fh&&fh!==S.d){S.d=fh;save()}}
+ if(S.pet){if(!pet.h.length||pet.x==null){pet.x=px;pet.y=py+10}const last=pet.h.at(-1);if(!last||last[0]!==px||last[1]!==py)pet.h.push([px,py]);if(pet.h.length>26)pet.h.shift();const tg=pet.h[0],dx=tg[0]-pet.x,dy=tg[1]-pet.y,dd=Math.hypot(dx,dy),far=Math.hypot(px-pet.x,py-pet.y);let mv=0;if(dd>.5&&far>13){const v=Math.min(dd,far>40?3:1.4);pet.x+=dx/dd*v;pet.y+=dy/dd*v;mv=1;if(Math.abs(dx)>.3)pet.f=dx<0}if(far>120){pet.x=px;pet.y=py;pet.h=[]}petDraw(S.pet,Math.round(pet.x-cx)+1,Math.round(pet.y-cy)+2,pet.f,mv?((T>>3)%2?1:-1):0)}
  spr(S.d==='up'?up:S.d==='down'?down:side,HER,Math.round(px-cx),Math.round(py-cy)-2-(st?1:0),S.d==='left',st);
  const inter=(S.open&&!stop()?.inside||S.near&&!S.open&&stop()?.inside)&&!ui;if(inter&&T%40<28){R(K,Math.round(px-cx)-1,Math.round(py-cy)-16,18,12);R('#ffcf3f',Math.round(px-cx),Math.round(py-cy)-15,16,10);txt('A',Math.round(px-cx)+4,Math.round(py-cy)-14,INK)}
  g.restore();
@@ -712,7 +727,7 @@ let locked=false;addEventListener('pointerdown',async e=>{if(locked||e.pointerTy
 /* fixed 60 steps a second, whatever the display */
 let last=0,acc=0;
 const loop=t=>{acc=Math.min(100,acc+t-last);last=t;while(acc>=16.6){frame();acc-=16.6}requestAnimationFrame(loop)};
-const start=d=>{let s=d&&'met'in d?d:null;const hot=!!s;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s&&'met'in s)S={...FRESH(),...s};if(!free1(S.x,S.y))S.x=ST[0],S.y=ST[1];applyLook();if(hot){if(S.gps)startGPS();if(!S.met)run(intro)}else run(async()=>{await title();if(!S.met)await intro()});requestAnimationFrame(loop)};
+const start=d=>{let s=d&&'met'in d?d:null;const hot=!!s;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s&&'met'in s)S={...FRESH(),...s};if(!free1(S.x,S.y))S.x=ST[0],S.y=ST[1];applyLook();if(hot){if(S.gps)startGPS();if(!S.met)run(intro)}else run(async()=>{await title();if(!S.met)await intro();else if(!S.dressed){await dressUp();S.dressed=1;save();await companion()}});requestAnimationFrame(loop)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }</script>
 </body></html>
