@@ -69,7 +69,7 @@ const HUNT={
  spot:20,              // metres from the exact spot: the question opens. Phone GPS is rarely better than 10 to 20 m.
  imHere:true,          // when GPS is too weak to get that close (indoors), let her say she's at the spot
  start:{name:"AUSTRALIA 108",lat:-37.8229475,lon:144.963998},   // where she begins: 70 Southbank Blvd
- intro:["Happy birthday! We start here, under Australia 108.","Six places in the city are waiting for you. Five of them hide a birthday gift and some secret letters.","Follow each clue. When you get close, I'll tell you exactly where to stand.","Keep them all. At the last place, you'll need to put everything in the right order. Good luck, Birthday Girl!"],
+ intro:["Happy birthday! We start here, under Australia 108.","Six places in the city are waiting for you. Five of them hide a birthday gift and some secret letters.","Follow each clue. When you get close, I'll tell you exactly where to stand.","See the four hearts at the top? They show how close you are to the next place.","One lights up within about 1 km, two within 500 m, three within 250 m. All four means you're there!","Keep them all. At the last place, you'll need to put everything in the right order. Good luck, Birthday Girl!"],
  stops:[
   {name:"QV",lat:-37.81107,lon:144.96468,                  // left (Swanston St) side of QV. SAMPLE spot: record the real one under the canopy
    spotR:35,               // the whole left side of the building counts
@@ -672,7 +672,7 @@ const frame=()=>{T++;let st=0,px,py;
  const inter=(S.open&&!stop()?.inside||S.near&&!S.open&&stop()?.inside)&&!ui;if(inter&&T%40<28){R(K,Math.round(px-cx)-1,Math.round(py-cy)-16,18,12);R('#ffcf3f',Math.round(px-cx),Math.round(py-cy)-15,16,10);txt('A',Math.round(px-cx)+4,Math.round(py-cy)-14,INK)}
  g.restore();
  const IN=S.won?{scene:planScene,title:'TREASURE MAP'}:S.open&&(INSIDE[stop()?.inside]||INSIDE[stop()?.view]);if(IN?.scene){IN.scene();R(INK,0,0,160,16);txt(IN.title,4,4,'#fffaf0');if(!S.won&&!ui&&!busy&&T%50<34){R(K,40,116,80,13);mid('PRESS A',119,'#fffaf0')}if(T%20===0&&!ui&&!busy)check();ui?.draw();return}
- R(INK,0,0,160,16);txt(place().slice(0,15),4,4,'#fffaf0');if(S.met&&stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt('WON',136,4,'#ffcf3f');
+ R(INK,0,0,160,16);txt(place().slice(0,15),4,4,'#fffaf0');if(stop())for(let i=0;i<4;i++)heart(124+i*9,5,i<heat()?'#ff5d7a':'#5a4480');else if(!stop())txt('WON',136,4,'#ffcf3f');
  if(S.gps&&!ui){const m=geoErr==='denied'?'LOCATION IS OFF':geoErr?'NO SIGNAL YET':!fix?'FINDING YOU...':!fix.in?Math.round(fix.far/1000)+' KM FROM CITY':'';if(m){R(INK,0,132,160,12);mid(m,134,'#ffcf3f')}}
  if(T%20===0&&!ui&&!busy)check();
  ui?.draw()};
